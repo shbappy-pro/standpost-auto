@@ -1,0 +1,39 @@
+name: Post approved reels
+
+# Light and quick: only checks Telegram for your ✅ and posts those reels.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: standpost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  approvals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Post approved reels
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py --approvals-only
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "standpost-bot"
+          git config user.email "standpost-bot@users.noreply.github.com"
+          git add data/state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "approved reels posted" && git push)

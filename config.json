@@ -1,8 +1,10 @@
 {
   "_comment": "The Stand Post automation settings. Edit freely - no code changes needed.",
 
-  "post_mode": "draft",
-  "_post_mode_help": "draft = reels wait in Meta Business Suite for your approval | publish = post directly",
+  "approval": "telegram",
+  "_approval_help": "telegram = every reel waits for your ✅ on Telegram (recommended) | none = post automatically after all checks",
+  "approval_expiry_hours": 8,
+  "post_mode": "publish",
 
   "max_posts_per_run": 2,
   "max_posts_per_day": 8,

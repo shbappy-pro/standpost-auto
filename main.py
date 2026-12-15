@@ -61,6 +61,9 @@ def mentions(text, names):
     return [n for n in names if re.search(r"\b" + re.escape(n.lower()) + r"\b", t)]
 
 
+ALL_NEWS = []  # every recent trusted story, used to cross-check news
+
+
 def collect(cfg):
     items, now = [], now_utc()
     big = set(cfg["big_teams"])
@@ -75,7 +78,7 @@ def collect(cfg):
                 print(f"  skip {league} {day}: {e}")
                 continue
             for ev in evs:
-                it = sources.parse_football(ev, lname)
+                it = sources.parse_football(ev, lname, league)
                 if not it:
                     continue
                 start = parse_time(it["date_utc"])
@@ -121,11 +124,14 @@ def collect(cfg):
                 news += sources.espn_news(lg)
             except Exception as e:  # noqa: BLE001
                 print(f"  skip news {lg}: {e}")
-        for sec, sp in (("football", "football"), ("cricket", "cricket")):
+        for name in sources.TRUSTED_RSS:
             try:
-                news += sources.bbc_rss(sec, sp)
+                news += sources.rss(name)
             except Exception as e:  # noqa: BLE001
-                print(f"  skip bbc {sec}: {e}")
+                print(f"  skip {name}: {e}")
+        recent = [n for n in news if not (parse_time(n.get("published")) and
+                                          now - parse_time(n.get("published")) > dt.timedelta(hours=24))]
+        ALL_NEWS[:] = recent
         for n in news:
             if sources.is_rumour(n):
                 continue
@@ -158,89 +164,182 @@ def history_item(cfg, state):
 
 # ---------------- main ----------------
 
+def process_approvals(cfg, state, args):
+    """Post reels you approved on Telegram since the last run."""
+    from standpost import telegram
+    if not telegram.enabled() or args.dry_run:
+        return 0
+    decisions, state["tg_offset"] = telegram.read_decisions(state.get("tg_offset", 0))
+    posted = 0
+    for key, verdict, cb_id, chat_id, msg_id in decisions:
+        p = state.setdefault("pending", {}).pop(key, None)
+        if not p:
+            telegram.answer(cb_id, "এটা আগেই সম্পন্ন বা মেয়াদোত্তীর্ণ।")
+            continue
+        if verdict != "ok":
+            state["posted"][p["id"]] = "rejected"
+            telegram.answer(cb_id, "❌ বাতিল করা হয়েছে, পোস্ট হবে না।", chat_id, msg_id)
+            continue
+        try:
+            from standpost import facebook
+            path = telegram.download(p["file_id"], os.path.join(OUT, key + ".mp4"))
+            vid = facebook.publish_reel(path, p["caption"], mode="publish")
+            mark_posted(state, p["id"], True)
+            telegram.answer(cb_id, f"✅ ফেসবুকে পোস্ট হয়েছে (video id {vid})", chat_id, msg_id)
+            posted += 1
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            state["pending"][key] = p  # keep it, try again next time
+            telegram.answer(cb_id, f"⚠️ পোস্ট করা যায়নি: {e}. পরে আবার চেষ্টা হবে।", chat_id, msg_id)
+    # expire old pending items (news gets stale)
+    for key, p in list(state.get("pending", {}).items()):
+        if now_utc() - parse_time(p["sent"]) > dt.timedelta(hours=cfg.get("approval_expiry_hours", 8)):
+            state["pending"].pop(key)
+            state["posted"][p["id"]] = "expired"
+    return posted
+
+
 def run(args):
     cfg = load_json(os.path.join(ROOT, "config.json"), {})
     state = load_json(STATE, {"posted": {}, "log": []})
+    os.makedirs(OUT, exist_ok=True)
     now = now_utc()
     dhaka = now.astimezone(DHAKA)
 
+    try:
+        n = process_approvals(cfg, state, args)
+        if n:
+            print(f"Posted {n} approved reel(s).")
+    finally:
+        if not args.dry_run:
+            save_json(STATE, prune(state))
+
+    if args.approvals_only:
+        return 0
     q0, q1 = cfg.get("quiet_hours_dhaka", [2, 7])
     if not args.force and q0 <= dhaka.hour < q1:
-        print(f"Quiet hours in Dhaka ({dhaka:%H:%M}) - nothing to do.")
+        print(f"Quiet hours in Dhaka ({dhaka:%H:%M}) - no new reels.")
         return 0
-
-    today_posts = [x for x in state["log"] if x["date"] == dhaka.strftime("%Y-%m-%d") and x.get("posted")]
-    left_today = cfg.get("max_posts_per_day", 8) - len(today_posts)
-    if state["log"] and not args.force:
-        last = parse_time(state["log"][-1]["time"])
-        if last and now - last < dt.timedelta(minutes=cfg.get("min_minutes_between_posts", 45)):
-            print("Posted recently - waiting.")
-            return 0
+    today = dhaka.strftime("%Y-%m-%d")
+    made_today = len([x for x in state["log"] if x["date"] == today])
+    left_today = cfg.get("max_posts_per_day", 8) - made_today - len(state.get("pending", {}))
     if left_today <= 0 and not args.force:
-        print("Daily limit reached.")
+        print("Daily limit reached (posted + waiting for approval).")
         return 0
 
-    if args.fixtures:
-        items = load_json(args.fixtures, [])
-    else:
-        items = collect(cfg)
+    items = load_json(args.fixtures, []) if args.fixtures else collect(cfg)
     h = history_item(cfg, state)
     if h:
         items.append(h)
-
-    fresh = [i for i in items if i["id"] not in state["posted"]]
+    done_ids = set(state["posted"]) | {p["id"] for p in state.get("pending", {}).values()}
+    fresh = [i for i in items if i["id"] not in done_ids]
     fresh.sort(key=lambda i: i.get("score_rank", 0), reverse=True)
     print(f"Found {len(items)} items, {len(fresh)} new.")
-    for i in fresh[:8]:
-        print(f"  [{i.get('score_rank')}] {i['kind']:8} {i['id']}  {i.get('title') or (i.get('home', {}).get('name', '') + ' v ' + i.get('away', {}).get('name', ''))}")
 
-    limit = args.limit or min(cfg.get("max_posts_per_run", 1), left_today if not args.force else 99)
-    os.makedirs(OUT, exist_ok=True)
+    limit = args.limit or min(cfg.get("max_posts_per_run", 2), left_today if not args.force else 99)
     done = 0
-    for it in fresh:
+    for it in fresh[:12]:
         if done >= limit:
             break
         try:
-            done += make_and_post(it, cfg, state, args)
+            done += make_one(it, cfg, state, args)
         except Exception:  # noqa: BLE001 - one bad item must not stop the run
             traceback.print_exc()
             state["posted"][it["id"]] = "error"
         if not args.dry_run:
             save_json(STATE, prune(state))
-    print(f"Done: {done} reel(s).")
+    print(f"Done: {done} reel(s) made.")
     return 0
 
 
-def make_and_post(it, cfg, state, args):
-    from standpost import video, voice
-    print(f"\n>> {it['kind']} {it['id']}")
-    res = writer.write(it)
-    if not res:
-        print("  could not write text (news needs GEMINI_API_KEY) - skipped")
+def make_one(it, cfg, state, args):
+    from standpost import telegram, verify, video, voice
+    title = it.get("title") or (it.get("home", {}).get("name", "") + " v " + it.get("away", {}).get("name", ""))
+    print(f"\n>> {it['kind']} {it['id']}  {title}")
+
+    # ---- check 1: is the information itself confirmed? ----
+    if args.fixtures and it["kind"] in ("result", "upcoming"):
+        ok, report = True, ["(টেস্ট ডেটা: সূত্র যাচাই বাদ)"]
+    elif it["kind"] == "result":
+        ok, report = verify.check_result(it, state)
+    elif it["kind"] == "news":
+        if sources.is_rumour(it):
+            ok, report = False, ["❌ গুজব বা অনুমানভিত্তিক খবর"]
+        else:
+            ok, report = verify.corroborate(it, ALL_NEWS, cfg)
+    elif it["kind"] == "upcoming":
+        ok, report = True, ["✅ ESPN-এর অফিসিয়াল সূচি থেকে নেওয়া ম্যাচ ও সময়"]
+    else:
+        ok, report = True, []
+    for line in report:
+        print("  " + line)
+    if not ok:
+        if "⏳" not in " ".join(report):  # waiting for 2nd confirmation is not a rejection
+            state["posted"][it["id"]] = "rejected"
         return 0
-    card, caption, vo = res
+
+    # ---- write the Bangla text, then check 2: does the text match the facts? ----
+    res, text_report = None, []
+    for attempt in range(2):
+        res = writer.write(it)
+        if not res:
+            print("  could not write text (news needs GEMINI_API_KEY) - skipped")
+            return 0
+        card, caption, vo = res
+        if args.fixtures and not os.environ.get("GEMINI_API_KEY"):
+            ok2, text_report = True, ["(টেস্ট: AI যাচাই বাদ, GEMINI_API_KEY নেই)"]
+        else:
+            ok2, text_report = verify.check_text(it, card, caption)
+        for line in text_report:
+            print("  " + line)
+        if ok2:
+            break
+    if not ok2:
+        state["posted"][it["id"]] = "rejected"
+        if telegram.enabled() and not args.dry_run:
+            telegram.notify(f"🚫 বাদ দেওয়া হলো: {title}\n" + "\n".join(report + text_report))
+        return 0
+    report = report + text_report
+
+    # ---- make the reel ----
     base = os.path.join(OUT, re.sub(r"[^\w-]", "_", it["id"]))
     audio, asec = voice.make_audio(vo, base + ".m4a", ROOT) if not args.no_voice else (None, 0)
     seconds = video.render(card, base + ".mp4", audio_path=audio, audio_seconds=asec)
-    save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo})
+    save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo, "report": report})
     print(f"  video: {base}.mp4 ({seconds:.1f}s)\n  caption:\n" + "\n".join("    " + l for l in caption.splitlines()))
+    if args.dry_run:
+        return 1
 
-    posted = False
-    if not args.dry_run:
-        from standpost import facebook
-        vid = facebook.publish_reel(base + ".mp4", caption, mode=cfg.get("post_mode", "draft"))
-        print(f"  Facebook video id: {vid} ({cfg.get('post_mode')})")
-        posted = True
-    now = now_utc()
-    state["posted"][it["id"]] = now.isoformat()
-    state["log"].append({"id": it["id"], "time": now.isoformat(), "posted": posted,
-                         "date": now.astimezone(DHAKA).strftime("%Y-%m-%d")})
+    # ---- approval or direct post ----
+    if cfg.get("approval", "telegram") == "telegram":
+        if not telegram.enabled():
+            print("  approval is on but Telegram is not set up - NOT posting")
+            return 0
+        key = re.sub(r"[^\w-]", "", it["id"])[-50:]
+        fid = telegram.send_for_approval(key, base + ".mp4", caption, report, title)
+        state.setdefault("pending", {})[key] = {"id": it["id"], "file_id": fid, "caption": caption,
+                                                 "sent": now_utc().isoformat()}
+        print("  sent to Telegram for approval")
+        return 1
+    from standpost import facebook
+    vid = facebook.publish_reel(base + ".mp4", caption, mode=cfg.get("post_mode", "publish"))
+    print(f"  Facebook video id: {vid}")
+    mark_posted(state, it["id"], True)
     return 1
+
+
+def mark_posted(state, item_id, posted):
+    now = now_utc()
+    state["posted"][item_id] = now.isoformat()
+    state["log"].append({"id": item_id, "time": now.isoformat(), "posted": posted,
+                         "date": now.astimezone(DHAKA).strftime("%Y-%m-%d")})
 
 
 def prune(state):
     cutoff = (now_utc() - dt.timedelta(days=10)).isoformat()
-    state["posted"] = {k: v for k, v in state["posted"].items() if k.startswith("history-") or v == "error" or v > cutoff}
+    state["posted"] = {k: v for k, v in state["posted"].items()
+                       if k.startswith("history-") or not v[:1].isdigit() or v > cutoff}
+    state["seen"] = dict(list(state.get("seen", {}).items())[-300:])
     state["log"] = state["log"][-200:]
     return state
 
@@ -252,6 +351,7 @@ if __name__ == "__main__":
     ap.add_argument("--force", action="store_true", help="ignore quiet hours and limits")
     ap.add_argument("--limit", type=int, help="max reels this run")
     ap.add_argument("--no-voice", action="store_true")
+    ap.add_argument("--approvals-only", action="store_true", help="only post reels approved on Telegram")
     ap.add_argument("--check", action="store_true", help="check the Facebook token and exit")
     a = ap.parse_args()
     if a.check:

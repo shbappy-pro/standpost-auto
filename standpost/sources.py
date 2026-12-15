@@ -28,7 +28,7 @@ def football_events(league, date=None):
     return _get(f"{ESPN}/soccer/{league}/scoreboard", params=params).json().get("events", [])
 
 
-def parse_football(ev, league_name):
+def parse_football(ev, league_name, league_code=None):
     c = ev["competitions"][0]
     teams = {x["homeAway"]: x for x in c["competitors"]}
     h, a = teams.get("home"), teams.get("away")
@@ -60,7 +60,7 @@ def parse_football(ev, league_name):
 
     return {
         "id": f"fb-{ev['id']}-{st.get('state')}",
-        "sport": "football", "league": league_name,
+        "sport": "football", "league": league_name, "league_code": league_code,
         "kind": "result" if st.get("completed") else ("upcoming" if st.get("state") == "pre" else "live"),
         "date_utc": ev.get("date"), "status": st.get("detail"),
         "home": team(h), "away": team(a), "goals": goals, "red_cards": reds, "stats": stats,
@@ -125,16 +125,30 @@ def espn_news(league):
     return out
 
 
-def bbc_rss(section, sport):
-    root = ET.fromstring(_get(f"https://feeds.bbci.co.uk/sport/{section}/rss.xml").content)
+TRUSTED_RSS = {
+    # name: (url, sport)
+    "BBC Sport (football)": ("https://feeds.bbci.co.uk/sport/football/rss.xml", "football"),
+    "BBC Sport (cricket)": ("https://feeds.bbci.co.uk/sport/cricket/rss.xml", "cricket"),
+    "Sky Sports": ("https://www.skysports.com/rss/12040", "football"),
+    "The Guardian (football)": ("https://www.theguardian.com/football/rss", "football"),
+    "The Guardian (cricket)": ("https://www.theguardian.com/sport/cricket/rss", "cricket"),
+    "ESPNcricinfo": ("https://www.espncricinfo.com/rss/content/story/feeds/0.xml", "cricket"),
+}
+
+
+def rss(name):
+    url, sport = TRUSTED_RSS[name]
+    root = ET.fromstring(_get(url).content)
+    outlet = name.split(" (")[0]
     out = []
     for it in root.iter("item"):
         title = html.unescape((it.findtext("title") or "").strip())
         link = (it.findtext("link") or "").strip()
+        summary = re.sub(r"<[^>]+>", " ", html.unescape(it.findtext("description") or "")).strip()
         out.append({
-            "id": "news-bbc-" + link.split("?")[0].rstrip("/").split("/")[-1],
-            "sport": sport, "kind": "news", "source": "BBC Sport",
-            "title": title, "summary": html.unescape((it.findtext("description") or "").strip()),
+            "id": "news-" + re.sub(r"\W+", "", outlet.lower()) + "-" + link.split("?")[0].rstrip("/").split("/")[-1][-60:],
+            "sport": sport, "kind": "news", "source": outlet, "link": link,
+            "title": title, "summary": summary[:400],
             "published": it.findtext("pubDate"), "players": [], "teams": [],
         })
     return out
