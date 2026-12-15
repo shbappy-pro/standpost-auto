@@ -1,0 +1,68 @@
+name: Stand Post auto reels
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # every hour at :23 (UTC). Quiet hours are handled in config.json
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only make reels, do not post (yes/no)"
+        default: "no"
+      force:
+        description: "Ignore quiet hours / limits (yes/no)"
+        default: "no"
+
+concurrency:
+  group: standpost
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages (video + Bangla text shaping)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make and post reels
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          VOICEOVER: ${{ vars.VOICEOVER }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "yes" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ github.event.inputs.force }}" = "yes" ]; then ARGS="$ARGS --force"; fi
+          python main.py $ARGS
+
+      - name: Keep reels for 3 days (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-${{ github.run_number }}
+          path: output/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "standpost-bot"
+          git config user.email "standpost-bot@users.noreply.github.com"
+          git add data/state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "update posted state" && git push)

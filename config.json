@@ -1,0 +1,47 @@
+{
+  "_comment": "The Stand Post automation settings. Edit freely - no code changes needed.",
+
+  "post_mode": "draft",
+  "_post_mode_help": "draft = reels wait in Meta Business Suite for your approval | publish = post directly",
+
+  "max_posts_per_run": 2,
+  "max_posts_per_day": 8,
+  "min_minutes_between_posts": 45,
+  "quiet_hours_dhaka": [2, 7],
+
+  "football_leagues": {
+    "fifa.world": "বিশ্বকাপ",
+    "uefa.champions": "চ্যাম্পিয়নস লিগ",
+    "eng.1": "প্রিমিয়ার লিগ",
+    "esp.1": "লা লিগা",
+    "ita.1": "সিরি আ",
+    "ger.1": "বুন্দেসলিগা",
+    "fra.1": "লিগ ওয়ান",
+    "conmebol.america": "কোপা আমেরিকা",
+    "uefa.euro": "ইউরো",
+    "fifa.friendly": "প্রীতি ম্যাচ",
+    "fifa.worldq.conmebol": "বিশ্বকাপ বাছাই",
+    "usa.1": "এমএলএস",
+    "ksa.1": "সৌদি প্রো লিগ"
+  },
+  "news_leagues": ["eng.1", "esp.1", "uefa.champions"],
+
+  "big_teams": ["Argentina", "Brazil", "Portugal", "Spain", "France", "Germany", "England",
+                "Real Madrid", "Barcelona", "Manchester United", "Manchester City", "Liverpool",
+                "Arsenal", "Chelsea", "Bayern Munich", "Paris Saint-Germain", "Inter Miami CF", "Al Nassr",
+                "Juventus", "Inter Milan", "AC Milan"],
+
+  "cricket_teams": ["Bangladesh", "India", "Pakistan", "Sri Lanka", "Australia", "England",
+                    "South Africa", "New Zealand", "Afghanistan", "West Indies"],
+  "cricket_leagues_keyword": ["Bangladesh Premier League", "Indian Premier League", "World Cup", "Asia Cup",
+                              "Champions Trophy", "tour of Bangladesh", "Bangladesh tour"],
+
+  "star_players": ["Messi", "Ronaldo", "Neymar", "Mbappe", "Mbappé", "Haaland", "Yamal", "Vinicius",
+                   "Bellingham", "Salah", "Kane", "De Bruyne", "Lewandowski", "Saka", "Palmer",
+                   "Hamza Choudhury", "Shakib", "Mushfiqur", "Mehidy", "Litton", "Najmul", "Taskin",
+                   "Mustafizur", "Kohli", "Rohit", "Babar", "Bumrah"],
+
+  "history_posts": true,
+  "upcoming_posts": true,
+  "news_posts": true
+}
