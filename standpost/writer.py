@@ -93,16 +93,18 @@ def gemini_call(key, body):
     last = None
     started = time.time()
     for model in list(_candidate_models(key))[:8]:
-        if time.time() - started > 150:
+        if time.time() - started > 180:
             break
         for attempt in range(2):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                  params={"key": key}, json=body, timeout=45)
+                                  params={"key": key}, json=body, timeout=30)
             except requests.RequestException as e:
                 last = f"{model}: {type(e).__name__}"
-                time.sleep(3)
-                continue
+                print(f"    Gemini {model}: {type(e).__name__}")
+                break  # slow model - move on
+            if r.status_code != 200:
+                print(f"    Gemini {model}: HTTP {r.status_code} {r.text[:120]!r}")
             if r.status_code in (403, 404):
                 last = f"{model}: {r.status_code}"
                 break  # not available for this key - next model
