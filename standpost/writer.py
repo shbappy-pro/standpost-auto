@@ -78,11 +78,19 @@ def _candidate_models(key):
     return _MODELS
 
 
+_DEAD = [False]
+
+
 def gemini_call(key, body):
     """Call Gemini. On no-quota / overloaded / timeout, retry once, then try the next model."""
     import time
+    if _DEAD[0]:
+        raise RuntimeError("Gemini unavailable earlier in this run - skipping")
     last = None
+    started = time.time()
     for model in list(_candidate_models(key))[:6]:
+        if time.time() - started > 150:
+            break
         for attempt in range(2):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -101,6 +109,7 @@ def gemini_call(key, body):
             r.raise_for_status()
             text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
             return re.sub(r"^```(json)?|```$", "", text.strip()).strip()
+    _DEAD[0] = True
     raise RuntimeError("no Gemini model answered (" + (last or "none") + ")")
 
 
