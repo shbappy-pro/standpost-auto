@@ -1,0 +1,47 @@
+name: Render story video
+
+# Renders a long-form story (data/stories/*.json) with Bangla voice-over,
+# sends it to Telegram and keeps a copy on the "renders" branch.
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story file"
+        default: "data/stories/ronaldo.json"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+      - run: pip install -r requirements.txt
+      - name: Render
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+        run: |
+          mkdir -p output
+          NAME=$(basename "${{ github.event.inputs.story }}" .json)
+          python -m standpost.story "${{ github.event.inputs.story }}" "output/$NAME.mp4" --telegram
+          echo "NAME=$NAME" >> $GITHUB_ENV
+      - name: Save copy on renders branch
+        run: |
+          git config user.name "standpost-bot"
+          git config user.email "standpost-bot@users.noreply.github.com"
+          cp "output/$NAME.mp4" /tmp/video.mp4
+          git fetch origin renders || true
+          git checkout -B renders origin/renders 2>/dev/null || git checkout --orphan renders
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p videos && cp /tmp/video.mp4 "videos/$NAME.mp4"
+          git add "videos/$NAME.mp4"
+          git commit -m "render $NAME" && git push -f origin renders

@@ -121,9 +121,9 @@ def header(source):
     return img
 
 
-def card_frame(w, h, r=30):
+def card_frame(w, h, r=30, alpha=255):
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(img).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=(6, 8, 7, 255))
+    ImageDraw.Draw(img).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=(6, 8, 7, alpha))
     border = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     ImageDraw.Draw(border).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, outline=GREEN + (255,), width=3)
     fade = np.linspace(1.0, 0.1, h)[:, None].repeat(w, axis=1)
@@ -164,6 +164,29 @@ def background():
         gd.line([0, y, W, y], fill=(255, 255, 255, 7))
     bg.alpha_composite(grid)
     return bg
+
+
+def cover(img):
+    """Scale + center-crop a picture to fill the 1080x1920 frame."""
+    s = max(W / img.width, H / img.height)
+    img = img.resize((int(img.width * s + 0.5), int(img.height * s + 0.5)), Image.LANCZOS)
+    x, y = (img.width - W) // 2, (img.height - H) // 2
+    return img.crop((x, y, x + W, y + H))
+
+
+def photo_shade():
+    """Dark gradient over photos (lighter at the top, darkest behind text) + brand grid."""
+    a = np.concatenate([np.linspace(70, 20, 260), np.linspace(20, 60, 340), np.linspace(60, 215, 500),
+                        np.full(H - 1100, 220.0)])
+    sh = np.zeros((H, W, 4), np.uint8)
+    sh[..., 3] = a[:, None].astype(np.uint8)
+    img = Image.fromarray(sh, "RGBA")
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 60):
+        d.line([x, 0, x, H], fill=(255, 255, 255, 6))
+    for y in range(0, H, 60):
+        d.line([0, y, W, y], fill=(255, 255, 255, 6))
+    return img
 
 
 def glow_layer():
@@ -305,6 +328,10 @@ class Reel:
         self.card = card
         self.bg = background()
         self.glow = glow_layer()
+        self.photo = None
+        if card.get("image") and os.path.exists(card["image"]):
+            self.photo = cover(Image.open(card["image"]).convert("RGB"))
+            self.shade = photo_shade()
         self.hdr = header(card.get("source"))
         self.logo = logo_box()
         self.sfx = []          # (time, kind) for the sound track
@@ -313,7 +340,8 @@ class Reel:
         spare = 1800 - self.bottom
         if spare > 40:
             self.items, self.sfx = [], []
-            self._layout(min(spare // 2, 260))
+            # with a photo: push text to the lower part so the picture shows on top
+            self._layout(min(spare, 900) if self.photo is not None else min(spare // 2, 260))
 
     def at(self, t0, fn, sfx=None):
         self.items.append((t0, fn))
@@ -344,7 +372,7 @@ class Reel:
                 line_specs.append((style, ln, f, lh))
                 inner += lh
         self.card_y, self.card_h = 190 + dy, max(520, inner + 170)
-        self.card_img = card_frame(986, self.card_h)
+        self.card_img = card_frame(986, self.card_h, alpha=175 if c.get("image") else 255)
         self.tab_img = tab(c.get("tag"))
 
         t = 0.0
@@ -380,7 +408,7 @@ class Reel:
                 t += 1.4
         for i, p in enumerate((c.get("points") or [])[:3]):
             row, (bx, by), num, r = fact_row(p, i + 1)
-            if y + row.height > 1640:
+            if y + row.height > (1640 if c.get("question") else 1812):
                 break
             self.at(t, self._make_row(row, bx, by, num, r, y, t), "whoosh")
             y += row.height + 16
@@ -461,12 +489,26 @@ class Reel:
             paste(frame, q, 47, qy, clamp(p * 2), max(0.2, s))
         return draw
 
-    def frame(self, t, duration):
-        fr = self.bg.copy()
-        # breathing glow + slow drift
-        g = self.glow
-        pulse = 0.75 + 0.25 * math.sin(t * 1.6)
-        paste(fr, g, int(30 * math.sin(t * 0.4)), int(-60 + 20 * math.cos(t * 0.3)), pulse)
+    def frame(self, t, duration, progress=None):
+        if self.photo is not None:
+            # Ken Burns: slow zoom in + slight drift
+            z = 1.0 + 0.09 * clamp(t / max(duration, 1))
+            cw, ch = W / z, H / z
+            dx = (W - cw) / 2 + 18 * math.sin(t * 0.25)
+            dy = (H - ch) / 2
+            fr = self.photo.crop((int(dx), int(dy), int(dx + cw), int(dy + ch))).resize((W, H), Image.BILINEAR)
+            fr = fr.convert("RGBA")
+            fr.alpha_composite(self.shade)
+            p = clamp(t / 0.6)  # photo fades in from black
+            if p < 1:
+                fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, p)
+        else:
+            fr = self.bg.copy()
+        # breathing glow + slow drift (not over photos)
+        g = self.glow if self.photo is None else None
+        if g is not None:
+            pulse = 0.75 + 0.25 * math.sin(t * 1.6)
+            paste(fr, g, int(30 * math.sin(t * 0.4)), int(-60 + 20 * math.cos(t * 0.3)), pulse)
         for t0, fn in self.items:
             if t >= t0:
                 fn(fr, t)
@@ -475,7 +517,8 @@ class Reel:
         fnt = F_MED(28)
         foot = "ফলো করুন  •  facebook.com/thestandpost"
         d.text(((W - fnt.getlength(foot)) / 2, 1848), foot, font=fnt, fill=MUTED)
-        d.rectangle([0, H - 10, int(W * clamp(t / duration)), H], fill=GREEN)
+        prog = clamp(t / duration) if progress is None else clamp(progress)
+        d.rectangle([0, H - 10, int(W * prog), H], fill=GREEN)
         return fr
 
 
