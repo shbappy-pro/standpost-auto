@@ -346,7 +346,7 @@ def make_one(it, cfg, state, args):
 
     # ---- make the reel ----
     base = os.path.join(OUT, re.sub(r"[^\w-]", "_", it["id"]))
-    vpath, vsec = voice.make_voice(vo, base + ".voice.mp3") if not args.no_voice else (None, 0)
+    vpath, vsec = voice.make_voice(vo, base + ".voice.mp3", state, cfg) if not args.no_voice else (None, 0)
     seconds = video.render(card, base + ".mp4", voice_path=vpath, voice_seconds=vsec)
     if vpath:
         print(f"  voice-over: {vsec:.1f}s")
