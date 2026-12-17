@@ -52,26 +52,43 @@ def dhaka_time(iso):
 
 # ---------------- Gemini ----------------
 
-_MODEL = None
+_MODELS = None
 
 
-def _gemini_model(key):
-    global _MODEL
-    if _MODEL:
-        return _MODEL
+def _candidate_models(key):
+    """Free-tier friendly order: env override, then stable 'flash' models, then 'flash-lite'."""
+    global _MODELS
+    if _MODELS is not None:
+        return _MODELS
     want = os.environ.get("GEMINI_MODEL")
-    if want:
-        _MODEL = want
-        return _MODEL
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                      params={"key": key, "pageSize": 200}, timeout=20)
     r.raise_for_status()
     names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
              if "generateContent" in m.get("supportedGenerationMethods", [])]
-    flash = [n for n in names if "flash" in n and "lite" not in n and "image" not in n
-             and "tts" not in n and "preview" not in n and "exp" not in n]
-    _MODEL = (sorted(flash, reverse=True) or names)[0]
-    return _MODEL
+    bad = ("image", "tts", "audio", "live", "embedding", "exp", "preview", "omni", "thinking")
+    flash = sorted([n for n in names if "flash" in n and "lite" not in n and not any(x in n for x in bad)], reverse=True)
+    lite = sorted([n for n in names if "flash-lite" in n and not any(x in n for x in bad)], reverse=True)
+    rest = [n for n in names if "flash" in n and n not in flash and n not in lite]
+    _MODELS = ([want] if want else []) + flash + lite + rest
+    print("  Gemini models to try:", ", ".join(_MODELS[:6]))
+    return _MODELS
+
+
+def gemini_call(key, body):
+    """Call Gemini; if a model has no free quota, try the next one."""
+    last = None
+    for model in list(_candidate_models(key))[:6]:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          params={"key": key}, json=body, timeout=90)
+        if r.status_code in (403, 404, 429):
+            last = f"{model}: {r.status_code}"
+            _MODELS.remove(model)
+            continue
+        r.raise_for_status()
+        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        return re.sub(r"^```(json)?|```$", "", text.strip()).strip()
+    raise RuntimeError("no Gemini model available (" + (last or "none") + ")")
 
 
 RULES = """তুমি "The Stand Post" নামে একটি বাংলাদেশি স্পোর্টস ফেসবুক পেজের কনটেন্ট লেখক।
@@ -96,18 +113,12 @@ def gemini_write(facts, kind_hint):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    model = _gemini_model(key)
     body = {
         "contents": [{"parts": [{"text": RULES + f"\n\nপোস্টের ধরন: {kind_hint}\nতথ্য (JSON):\n"
                                  + json.dumps(facts, ensure_ascii=False, default=str)}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6},
     }
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                      params={"key": key}, json=body, timeout=60)
-    r.raise_for_status()
-    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    text = re.sub(r"^```(json)?|```$", "", text.strip()).strip()
-    return json.loads(text)
+    return json.loads(gemini_call(key, body))
 
 
 # ---------------- card building ----------------

@@ -19,7 +19,7 @@ import re
 import requests
 
 from . import sources
-from .writer import _gemini_model
+from .writer import gemini_call
 
 BN2EN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 STOP = set("the a an and of to in for on at with from by is are was were be has have after before as his her their "
@@ -130,16 +130,12 @@ def ai_audit(card, caption, facts):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return False, ["❌ AI যাচাই করা যায়নি (GEMINI_API_KEY নেই)"]
-    model = _gemini_model(key)
     post = json.dumps({"video_text": card, "caption": caption}, ensure_ascii=False)
     body = {"contents": [{"parts": [{"text": AUDIT + "\n\nFACTS:\n" + json.dumps(facts, ensure_ascii=False, default=str)
                                      + "\n\nPOST:\n" + post}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
     try:
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                          params={"key": key}, json=body, timeout=60)
-        r.raise_for_status()
-        out = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        out = json.loads(gemini_call(key, body))
     except Exception as e:  # noqa: BLE001
         return False, [f"❌ AI যাচাই ব্যর্থ ({e})"]
     if out.get("ok") is True and not out.get("issues"):
