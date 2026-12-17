@@ -92,6 +92,7 @@ def collect(cfg):
         except Exception as e:  # noqa: BLE001
             print(f"  skip football-data.org: {e}")
             fd = []
+        print(f"  football-data.org: {len(fd)} matches (yesterday-tomorrow)")
         for it in fd:
             start = parse_time(it["date_utc"])
             is_big = is_big_team(it["home"]["name"], cfg) or is_big_team(it["away"]["name"], cfg)
@@ -269,6 +270,10 @@ def run(args):
     h = history_item(cfg, state)
     if h:
         items.append(h)
+    uniq = {}
+    for i in items:
+        uniq.setdefault(i["id"], i)
+    items = list(uniq.values())
     done_ids = set(state["posted"]) | {p["id"] for p in state.get("pending", {}).values()}
     fresh = [i for i in items if i["id"] not in done_ids]
     fresh.sort(key=lambda i: i.get("score_rank", 0), reverse=True)
@@ -321,7 +326,7 @@ def make_one(it, cfg, state, args):
     for attempt in range(2):
         res = writer.write(it)
         if not res:
-            print("  could not write text (news needs GEMINI_API_KEY) - skipped")
+            print("  Bangla text could not be written now (Gemini busy) - will try again next run")
             return 0
         card, caption, vo = res
         if args.fixtures and not os.environ.get("GEMINI_API_KEY"):

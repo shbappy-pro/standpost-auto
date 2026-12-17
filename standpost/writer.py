@@ -79,19 +79,29 @@ def _candidate_models(key):
 
 
 def gemini_call(key, body):
-    """Call Gemini; if a model has no free quota, try the next one."""
+    """Call Gemini. On no-quota / overloaded / timeout, retry once, then try the next model."""
+    import time
     last = None
     for model in list(_candidate_models(key))[:6]:
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                          params={"key": key}, json=body, timeout=90)
-        if r.status_code in (403, 404, 429):
-            last = f"{model}: {r.status_code}"
-            _MODELS.remove(model)
-            continue
-        r.raise_for_status()
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        return re.sub(r"^```(json)?|```$", "", text.strip()).strip()
-    raise RuntimeError("no Gemini model available (" + (last or "none") + ")")
+        for attempt in range(2):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, json=body, timeout=45)
+            except requests.RequestException as e:
+                last = f"{model}: {type(e).__name__}"
+                time.sleep(3)
+                continue
+            if r.status_code in (403, 404):
+                last = f"{model}: {r.status_code}"
+                break  # not available for this key - next model
+            if r.status_code == 429 or r.status_code >= 500:
+                last = f"{model}: {r.status_code}"
+                time.sleep(5)
+                continue
+            r.raise_for_status()
+            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return re.sub(r"^```(json)?|```$", "", text.strip()).strip()
+    raise RuntimeError("no Gemini model answered (" + (last or "none") + ")")
 
 
 RULES = """তুমি "The Stand Post" নামে একটি বাংলাদেশি স্পোর্টস ফেসবুক পেজের কনটেন্ট লেখক।
