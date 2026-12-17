@@ -6,7 +6,7 @@ import os
 import random
 import subprocess
 
-VOICE = os.environ.get("TTS_VOICE", "bn-BD-PradeepNeural")  # or bn-BD-NabanitaNeural (female)
+VOICE = os.environ.get("TTS_VOICE") or "bn-BD-PradeepNeural"  # or bn-BD-NabanitaNeural (female)
 
 
 def duration(path):
