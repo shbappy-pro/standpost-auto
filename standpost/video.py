@@ -569,7 +569,7 @@ SR = 44100
 
 def _env(n, attack, release):
     e = np.ones(n)
-    a, r = int(attack * SR), int(release * SR)
+    a, r = min(int(attack * SR), n // 2), min(int(release * SR), n // 2)
     if a:
         e[:a] = np.linspace(0, 1, a)
     if r:
