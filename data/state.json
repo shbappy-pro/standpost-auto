@@ -4,9 +4,17 @@
   "news-bbcsport-cm702pze6r5no": "rejected",
   "news-espncricinfo-1567408.html": "rejected",
   "news-bbcsport-cx5y1nl0439lo": "rejected",
-  "news-bbcsport-cqvg2jnmw42no": "rejected"
+  "news-bbcsport-cqvg2jnmw42no": "rejected",
+  "news-bbcsport-c8p3vv946kdvo": "2026-12-17T09:49:46.803272+00:00"
  },
- "log": [],
+ "log": [
+  {
+   "id": "news-bbcsport-c8p3vv946kdvo",
+   "time": "2026-12-17T09:49:46.803272+00:00",
+   "posted": false,
+   "date": "2026-12-17"
+  }
+ ],
  "tg_offset": 0,
  "seen": {}
 }
