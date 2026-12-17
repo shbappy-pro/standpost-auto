@@ -716,6 +716,36 @@ def render(card, out_path, voice_path=None, voice_seconds=0.0, min_seconds=12.0)
     return seconds
 
 
+IMG_W, IMG_H = 1080, 1350  # 4:5 photo post for the Facebook feed
+
+
+def image_post(card, out_path):
+    """Static 4:5 photo post with the same brand layout as the reels (final frame, no animation)."""
+    reel = Reel(card)
+    reel.items, reel.sfx = [], []
+    reel._layout(0)                       # content starts right under the header
+    room = IMG_H - 90
+    if reel.photo is None and reel.bottom + 40 < room:  # short card: centre it in the space
+        reel.items, reel.sfx = [], []
+        reel._layout(max(0, (room - reel.bottom - 40) // 2 - 40))
+    t = reel.end_t + 5
+    fr = reel.frame(t, t + 1, progress=0).convert("RGB")
+    foot = fr.crop((0, 1830, W, 1890))
+    body_h = min(reel.bottom + 40, 1820)
+    if reel.photo is None and body_h <= room:
+        out = fr.crop((0, 0, IMG_W, IMG_H))
+    else:  # too tall (or a photo behind): shrink the whole block to fit
+        body = fr.crop((0, 0, W, body_h))
+        scale = min(1.0, room / body_h)
+        body = body.resize((int(W * scale), int(body_h * scale)), Image.LANCZOS)
+        out = reel.bg.convert("RGB").crop((0, 0, IMG_W, IMG_H)) if reel.photo is None else \
+            Image.new("RGB", (IMG_W, IMG_H), BG)
+        out.paste(body, ((IMG_W - body.width) // 2, 0))
+    out.paste(foot, (0, IMG_H - foot.height - 10))
+    out.save(out_path, quality=92)
+    return out_path
+
+
 def still(card, out_png, at=None):
     reel = Reel(card)
     dur = reel.end_t + 3.5

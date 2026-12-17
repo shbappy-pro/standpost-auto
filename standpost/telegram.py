@@ -26,17 +26,27 @@ def enabled():
     return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
 
 
+def _send_media(chat, path, head):
+    """Sends a reel (.mp4) or an image post (.jpg/.png). Returns (message, file_id)."""
+    with open(path, "rb") as fh:
+        if path.lower().endswith((".jpg", ".jpeg", ".png")):
+            # as a document too would keep full quality, but a photo previews best on the phone
+            msg = _api("sendPhoto", data={"chat_id": chat, "caption": head[:1000]}, files={"photo": fh})
+            return msg, msg["photo"][-1]["file_id"]
+        msg = _api("sendVideo", data={"chat_id": chat, "caption": head[:1000], "supports_streaming": "true"},
+                   files={"video": fh})
+        return msg, msg["video"]["file_id"]
+
+
 def send_for_approval(key, video_path, caption, report, title):
     chat = os.environ["TELEGRAM_CHAT_ID"]
     head = f"🆕 অনুমোদনের অপেক্ষায়: {title}\n\n🔎 যাচাই রিপোর্ট:\n" + "\n".join(report)
-    with open(video_path, "rb") as fh:
-        msg = _api("sendVideo", data={"chat_id": chat, "caption": head[:1000], "supports_streaming": "true"},
-                   files={"video": fh})
+    msg, fid = _send_media(chat, video_path, head)
     buttons = {"inline_keyboard": [[{"text": "✅ পোস্ট করুন", "callback_data": f"ok|{key}"[:64]},
                                     {"text": "❌ বাতিল", "callback_data": f"no|{key}"[:64]}]]}
     _api("sendMessage", data={"chat_id": chat, "text": "📝 ফেসবুক ক্যাপশন:\n\n" + caption[:3800],
                               "reply_to_message_id": msg["message_id"], "reply_markup": json.dumps(buttons)})
-    return msg["video"]["file_id"]
+    return fid
 
 
 def read_decisions(offset):
@@ -86,11 +96,12 @@ def download(file_id, out_path):
 
 
 def send_manual(video_path, caption, report, title):
-    """Manual-post mode: send the finished reel + caption for you to post yourself."""
+    """Manual-post mode: send the finished reel or image + caption for you to post yourself."""
     chat = os.environ["TELEGRAM_CHAT_ID"]
-    head = (f"📲 পোস্টের জন্য প্রস্তুত: {title}\n\n🔎 যাচাই রিপোর্ট:\n" + "\n".join(report)
-            + "\n\n👉 ভিডিওটা সেভ করুন, নিচের ক্যাপশন কপি করে ফেসবুকে রিল হিসেবে পোস্ট করুন।")
-    with open(video_path, "rb") as fh:
-        msg = _api("sendVideo", data={"chat_id": chat, "caption": head[:1000], "supports_streaming": "true"},
-                   files={"video": fh})
+    is_img = video_path.lower().endswith((".jpg", ".jpeg", ".png"))
+    how = ("👉 ছবিটা সেভ করুন, নিচের ক্যাপশন কপি করে ফেসবুকে ছবির পোস্ট দিন।" if is_img else
+           "👉 ভিডিওটা সেভ করুন, নিচের ক্যাপশন কপি করে ফেসবুকে রিল হিসেবে পোস্ট করুন।")
+    head = (("🖼️" if is_img else "🎬") + f" পোস্টের জন্য প্রস্তুত: {title}\n\n🔎 যাচাই রিপোর্ট:\n"
+            + "\n".join(report) + "\n\n" + how)
+    msg, _ = _send_media(chat, video_path, head)
     _api("sendMessage", data={"chat_id": chat, "text": caption[:4000], "reply_to_message_id": msg["message_id"]})

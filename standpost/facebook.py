@@ -51,6 +51,16 @@ def publish_reel(video_path, description, mode="publish", schedule_unix=None):
     return vid
 
 
+def publish_photo(image_path, caption):
+    """Static image post on the Page feed. Returns the post id."""
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    with open(image_path, "rb") as fh:
+        res = _check(requests.post(f"{GRAPH}/{page}/photos", data={"caption": caption, "published": "true",
+                                                                    "access_token": token},
+                                   files={"source": fh}, timeout=120))
+    return res.get("post_id") or res.get("id")
+
+
 def check_token():
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     return _check(requests.get(f"{GRAPH}/{page}", params={"fields": "name,followers_count", "access_token": token},

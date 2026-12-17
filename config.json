@@ -9,6 +9,9 @@
   "approval_expiry_hours": 8,
   "post_mode": "publish",
 
+  "post_format": "auto",
+  "_post_format_help": "auto = items that could go viral (Bangladesh, star players, two big teams, upsets, big wins, big tournaments, On This Day) become video reels; everything else becomes a 4:5 image post | reel = all reels | image = all image posts",
+
   "elevenlabs_reel_chars_per_month": 8000,
   "_elevenlabs_help": "Auto reels use the ElevenLabs Bangla voice (secret ELEVENLABS_API_KEY + variable ELEVENLABS_VOICE_ID) up to this many characters a month (~150 per reel), then the free Microsoft voice. Story videos need ~1,700 per video, keep room for them.",
 

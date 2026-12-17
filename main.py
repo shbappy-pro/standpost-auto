@@ -184,6 +184,41 @@ def collect(cfg):
     return items
 
 
+def _int(x):
+    m = re.match(r"\s*(\d+)", str(x or ""))
+    return int(m.group(1)) if m else None
+
+
+def reel_reason(it, cfg):
+    """Why this item could go viral (-> video reel), or None (-> static image post)."""
+    kind = it.get("kind")
+    if kind == "history":
+        return "আজকের দিনে ইতিহাস"
+    home, away = it.get("home") or {}, it.get("away") or {}
+    names = [home.get("name", ""), away.get("name", "")]
+    text = " ".join([it.get("title", ""), it.get("summary", "")] + names + list(it.get("players") or []))
+    if re.search(r"\bBangladesh\b", text):
+        return "বাংলাদেশ"
+    stars = mentions(text, cfg.get("star_players", []))
+    if stars:
+        return "তারকা খেলোয়াড়: " + ", ".join(stars[:2])
+    if kind in ("result", "upcoming") and it.get("sport", "football") == "football":
+        hb, ab = is_big_team(names[0], cfg), is_big_team(names[1], cfg)
+        if hb and ab:
+            return "বড় দুই দলের লড়াই"
+        big_cup = it.get("league_code") in ("WC", "EC") or it.get("league") in ("বিশ্বকাপ", "ইউরো", "কোপা আমেরিকা")
+        if big_cup and (hb or ab):
+            return "বড় টুর্নামেন্ট"
+        if kind == "result":
+            hs, as_ = _int(home.get("score")), _int(away.get("score"))
+            if hs is not None and as_ is not None:
+                if (hb and hs < as_) or (ab and as_ < hs):
+                    return "অঘটন: বড় দল হেরেছে"
+                if (hb or ab) and abs(hs - as_) >= 4:
+                    return "বড় ব্যবধানের জয়"
+    return None
+
+
 def history_item(cfg, state):
     if not cfg.get("history_posts"):
         return None
@@ -217,8 +252,12 @@ def process_approvals(cfg, state, args):
             continue
         try:
             from standpost import facebook
-            path = telegram.download(p["file_id"], os.path.join(OUT, key + ".mp4"))
-            vid = facebook.publish_reel(path, p["caption"], mode="publish")
+            if p.get("media") == "photo":
+                path = telegram.download(p["file_id"], os.path.join(OUT, key + ".jpg"))
+                vid = facebook.publish_photo(path, p["caption"])
+            else:
+                path = telegram.download(p["file_id"], os.path.join(OUT, key + ".mp4"))
+                vid = facebook.publish_reel(path, p["caption"], mode="publish")
             mark_posted(state, p["id"], True)
             telegram.answer(cb_id, f"✅ ফেসবুকে পোস্ট হয়েছে (video id {vid})", chat_id, msg_id)
             posted += 1
@@ -291,7 +330,7 @@ def run(args):
             state["posted"][it["id"]] = "error"
         if not args.dry_run:
             save_json(STATE, prune(state))
-    print(f"Done: {done} reel(s) made.")
+    print(f"Done: {done} post(s) made.")
     return 0
 
 
@@ -344,14 +383,24 @@ def make_one(it, cfg, state, args):
         return 0
     report = report + text_report
 
-    # ---- make the reel ----
+    # ---- reel (could go viral) or static image (everything else) ----
+    fmt = cfg.get("post_format", "auto")
+    reason = reel_reason(it, cfg) if fmt == "auto" else None
+    is_reel = fmt == "reel" or (fmt == "auto" and reason is not None)
+    report = report + ["🎬 রিল: " + reason if reason else ("🎬 রিল" if is_reel else "🖼️ ছবির পোস্ট (সাধারণ খবর)")]
     base = os.path.join(OUT, re.sub(r"[^\w-]", "_", it["id"]))
-    vpath, vsec = voice.make_voice(vo, base + ".voice.mp3", state, cfg) if not args.no_voice else (None, 0)
-    seconds = video.render(card, base + ".mp4", voice_path=vpath, voice_seconds=vsec)
-    if vpath:
-        print(f"  voice-over: {vsec:.1f}s")
+    if is_reel:
+        vpath, vsec = voice.make_voice(vo, base + ".voice.mp3", state, cfg) if not args.no_voice else (None, 0)
+        seconds = video.render(card, base + ".mp4", voice_path=vpath, voice_seconds=vsec)
+        if vpath:
+            print(f"  voice-over: {vsec:.1f}s")
+        media = base + ".mp4"
+        print(f"  video: {media} ({seconds:.1f}s)")
+    else:
+        media = video.image_post(card, base + ".jpg")
+        print(f"  image: {media}")
     save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo, "report": report})
-    print(f"  video: {base}.mp4 ({seconds:.1f}s)\n  caption:\n" + "\n".join("    " + l for l in caption.splitlines()))
+    print("  caption:\n" + "\n".join("    " + l for l in caption.splitlines()))
     if args.dry_run:
         return 1
 
@@ -360,7 +409,7 @@ def make_one(it, cfg, state, args):
         if not telegram.enabled():
             print("  Telegram is not set up - nowhere to send the reel")
             return 0
-        telegram.send_manual(base + ".mp4", caption, report, title)
+        telegram.send_manual(media, caption, report, title)
         mark_posted(state, it["id"], False)
         print("  sent to Telegram for manual posting")
         return 1
@@ -371,14 +420,18 @@ def make_one(it, cfg, state, args):
             print("  approval is on but Telegram is not set up - NOT posting")
             return 0
         key = re.sub(r"[^\w-]", "", it["id"])[-50:]
-        fid = telegram.send_for_approval(key, base + ".mp4", caption, report, title)
+        fid = telegram.send_for_approval(key, media, caption, report, title)
         state.setdefault("pending", {})[key] = {"id": it["id"], "file_id": fid, "caption": caption,
+                                                 "media": "reel" if is_reel else "photo",
                                                  "sent": now_utc().isoformat()}
         print("  sent to Telegram for approval")
         return 1
     from standpost import facebook
-    vid = facebook.publish_reel(base + ".mp4", caption, mode=cfg.get("post_mode", "publish"))
-    print(f"  Facebook video id: {vid}")
+    if is_reel:
+        vid = facebook.publish_reel(media, caption, mode=cfg.get("post_mode", "publish"))
+    else:
+        vid = facebook.publish_photo(media, caption)
+    print(f"  Facebook post id: {vid}")
     mark_posted(state, it["id"], True)
     return 1
 
