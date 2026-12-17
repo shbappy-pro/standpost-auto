@@ -9,7 +9,15 @@
   "news-bbcsport-c623jjm2lgy8o": "rejected",
   "news-bbcsport-c6pqrrevpzw1o": "rejected",
   "news-bbcsport-c980y7n38qro": "rejected",
-  "news-espncricinfo-1567457.html": "rejected"
+  "news-espncricinfo-1567457.html": "rejected",
+  "history-12-18-2026": "2026-12-17T18:42:16.922734+00:00",
+  "news-bbcsport-cm78224qvzq5o": "rejected",
+  "news-bbcsport-cq4gnnez1928o": "rejected",
+  "news-bbcsport-ck7822nvnxq8o": "rejected",
+  "news-skysports-ester-united-make-contact-with-al-nassr-over-french-defender": "rejected",
+  "news-bbcsport-cqevrr0mgnj7o": "rejected",
+  "news-bbcsport-crn800443g1yo": "rejected",
+  "news-bbcsport-ckd6112259v1o": "2026-12-17T18:43:49.735980+00:00"
  },
  "log": [
   {
@@ -17,6 +25,18 @@
    "time": "2026-12-17T09:49:46.803272+00:00",
    "posted": false,
    "date": "2026-12-17"
+  },
+  {
+   "id": "history-12-18-2026",
+   "time": "2026-12-17T18:42:16.922734+00:00",
+   "posted": false,
+   "date": "2026-12-18"
+  },
+  {
+   "id": "news-bbcsport-ckd6112259v1o",
+   "time": "2026-12-17T18:43:49.735980+00:00",
+   "posted": false,
+   "date": "2026-12-18"
   }
  ],
  "tg_offset": 0,
