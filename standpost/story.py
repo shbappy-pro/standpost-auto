@@ -52,13 +52,14 @@ def render_story(story_path, out_path):
 
     # voice-over first: its length decides each scene's length
     recorded = all(sc.get("voice_file") for sc in scenes)
-    rates = ("+0%", "+5%", "+10%", "+15%", "+20%") if recorded else ("+8%", "+16%", "+24%")
+    rates = ("+0%", "+5%", "+10%", "+14%", "+18%", "+22%", "+26%") if recorded else ("+8%", "+16%", "+24%")
     for rate in rates:
         voices = tts_all(scenes, work, rate)
         reels = [video.Reel(sc["card"]) for sc in scenes]
         lens = []
         for reel, (vpath, vsec) in zip(reels, voices):
-            lens.append(max(reel.end_t + 1.6, vsec + 1.4 if vpath else reel.end_t + 3.0, 6.0))
+            pad = 1.0 if recorded else 1.4
+            lens.append(max(reel.end_t + 1.6, vsec + pad if vpath else reel.end_t + 3.0, 6.0))
         if sum(lens) <= MAX_SECONDS or not any(v[0] for v in voices):
             break
         print(f"  {sum(lens):.0f}s is too long - speaking faster")
