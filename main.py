@@ -64,13 +64,47 @@ def mentions(text, names):
 ALL_NEWS = []  # every recent trusted story, used to cross-check news
 
 
+ALIASES = {"Manchester United": ["Man United", "Manchester United"], "Manchester City": ["Man City", "Manchester City"],
+           "Bayern Munich": ["Bayern"], "Paris Saint-Germain": ["Paris Saint-Germain", "PSG"],
+           "Inter Milan": ["Internazionale", "Inter"], "AC Milan": ["Milan"], "Barcelona": ["Barcelona", "Barça"],
+           "Real Madrid": ["Real Madrid"]}
+
+
+def is_big_team(name, cfg):
+    n = (name or "").lower()
+    for b in cfg["big_teams"]:
+        for a in ALIASES.get(b, [b]):
+            if a.lower() == n or re.search(r"\b" + re.escape(a.lower()) + r"\b", n):
+                return True
+    return False
+
+
 def collect(cfg):
     items, now = [], now_utc()
     big = set(cfg["big_teams"])
     weights = {"fifa.world": 60, "uefa.champions": 45, "uefa.euro": 55, "conmebol.america": 55,
                "eng.1": 30, "esp.1": 30, "ita.1": 20, "ger.1": 20, "fra.1": 15}
 
-    for league, lname in cfg["football_leagues"].items():
+    fd_weights = {"WC": 60, "EC": 55, "CL": 45, "PL": 30, "PD": 30, "SA": 20, "BL1": 20, "FL1": 15}
+    if os.environ.get("FOOTBALL_DATA_API_KEY"):
+        try:
+            fd = sources.fd_matches(sources.today_ymd(-1, dash=True), sources.today_ymd(1, dash=True))
+        except Exception as e:  # noqa: BLE001
+            print(f"  skip football-data.org: {e}")
+            fd = []
+        for it in fd:
+            start = parse_time(it["date_utc"])
+            is_big = is_big_team(it["home"]["name"], cfg) or is_big_team(it["away"]["name"], cfg)
+            base = fd_weights.get(it["league_code"], 10) + (60 if is_big else 0)
+            if it["kind"] == "result" and start and now - start < dt.timedelta(hours=14):
+                it["score_rank"] = base + 20
+                items.append(it)
+            elif (it["kind"] == "upcoming" and cfg.get("upcoming_posts") and is_big and start
+                  and dt.timedelta(hours=1) < start - now < dt.timedelta(hours=9)):
+                it["score_rank"] = base - 10
+                items.append(it)
+    football_leagues = {} if os.environ.get("FOOTBALL_DATA_API_KEY") else cfg["football_leagues"]
+    for league, lname in football_leagues.items():
         for day in (sources.today_ymd(-1), sources.today_ymd(0), sources.today_ymd(1)):
             try:
                 evs = sources.football_events(league, day)

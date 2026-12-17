@@ -30,6 +30,9 @@ STOP = set("the a an and of to in for on at with from by is are was were be has 
 
 def refetch_score(item):
     """Fetch the event again and return (home_score, away_score, completed)."""
+    if item["id"].startswith("fd-"):
+        m = sources.fd_match(item["id"].split("-")[1])
+        return str(m["home"]["score"]), str(m["away"]["score"]), m["kind"] == "result"
     if item["sport"] == "football":
         league = item.get("league_code")
         ev_id = item["id"].split("-")[1]
@@ -64,7 +67,8 @@ def check_result(item, state):
     if (hs, as_) != (str(item["home"].get("score")), str(item["away"].get("score"))):
         return False, [f"❌ স্কোর মিলছে না: প্রথমবার {item['home'].get('score')}-{item['away'].get('score')}, "
                        f"আবার দেখার পর {hs}-{as_}"]
-    rep.append(f"✅ ESPN অফিসিয়াল ডেটায় ম্যাচ শেষ, স্কোর {hs}-{as_} (দুবার যাচাই করা)")
+    src = "football-data.org" if item["id"].startswith("fd-") else "ESPN"
+    rep.append(f"✅ {src}-এর অফিসিয়াল ডেটায় ম্যাচ শেষ, স্কোর {hs}-{as_} (আবার এনে মিলানো)")
     if key not in seen:
         seen[key] = f"{hs}-{as_}"
         return False, rep + ["⏳ পরের রানে আরেকবার মিলিয়ে তারপর পাঠানো হবে"]

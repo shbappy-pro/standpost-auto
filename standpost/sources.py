@@ -69,6 +69,67 @@ def parse_football(ev, league_name, league_code=None):
     }
 
 
+# ---------------- football-data.org (official free API, needs FOOTBALL_DATA_API_KEY) ----------------
+
+FD = "https://api.football-data.org/v4"
+FD_LEAGUES = {"WC": "বিশ্বকাপ", "CL": "চ্যাম্পিয়নস লিগ", "EC": "ইউরো", "PL": "প্রিমিয়ার লিগ", "PD": "লা লিগা",
+              "SA": "সিরি আ", "BL1": "বুন্দেসলিগা", "FL1": "লিগ ওয়ান", "DED": "এরেডিভিসি",
+              "PPL": "প্রিমেইরা লিগা", "ELC": "চ্যাম্পিয়নশিপ", "BSA": "ব্রাজিলিয়ান লিগ"}
+
+
+_FD_LAST = [0.0]
+
+
+def _fd_get(path, **params):
+    import os
+    import time
+    wait = 6.5 - (time.time() - _FD_LAST[0])  # free tier: 10 calls per minute
+    if wait > 0:
+        time.sleep(wait)
+    _FD_LAST[0] = time.time()
+    r = requests.get(FD + path, params=params, timeout=20,
+                     headers={"X-Auth-Token": os.environ["FOOTBALL_DATA_API_KEY"]})
+    r.raise_for_status()
+    return r.json()
+
+
+def clean_team(name):
+    return re.sub(r"^(FC|AFC|CF|SSC|AC|AS|RC|SC)\s+|\s+(FC|AFC|CF|SC)$", "", name or "").strip()
+
+
+def parse_fd(m):
+    code = (m.get("competition") or {}).get("code")
+    st = m.get("status")
+    kind = "result" if st == "FINISHED" else ("upcoming" if st in ("TIMED", "SCHEDULED") else "live")
+    sc = m.get("score") or {}
+    ft = sc.get("fullTime") or {}
+    pens = sc.get("penalties") or {}
+
+    def team(t, side):
+        return {"name": clean_team(t.get("name")), "short": t.get("shortName"), "abbr": t.get("tla"),
+                "colors": [], "score": ft.get(side) if kind == "result" else None,
+                "winner": sc.get("winner") == ("HOME_TEAM" if side == "home" else "AWAY_TEAM")}
+
+    item = {"id": f"fd-{m['id']}-{kind}", "sport": "football", "league": FD_LEAGUES.get(code, code),
+            "league_code": code, "kind": kind, "date_utc": m.get("utcDate"), "status": st,
+            "stage": m.get("stage"), "home": team(m["homeTeam"], "home"), "away": team(m["awayTeam"], "away"),
+            "goals": [], "source": "football-data.org"}
+    if sc.get("duration") == "EXTRA_TIME":
+        item["note"] = "অতিরিক্ত সময়ে"
+    elif sc.get("duration") == "PENALTY_SHOOTOUT" and pens.get("home") is not None:
+        item["penalties"] = {"home": pens.get("home"), "away": pens.get("away")}
+    return item
+
+
+def fd_matches(date_from, date_to):
+    data = _fd_get("/matches", dateFrom=date_from, dateTo=date_to)
+    return [parse_fd(m) for m in data.get("matches", [])]
+
+
+def fd_match(match_id):
+    return parse_fd(_fd_get(f"/matches/{match_id}"))
+
+
 # ---------------- cricket ----------------
 
 def cricket_scorepanel(date=None):
@@ -158,5 +219,5 @@ def is_rumour(item):
     return bool(RUMOUR.search(item.get("title", "") + " " + item.get("summary", "")))
 
 
-def today_ymd(offset_days=0):
-    return (dt.datetime.utcnow() + dt.timedelta(days=offset_days)).strftime("%Y%m%d")
+def today_ymd(offset_days=0, dash=False):
+    return (dt.datetime.utcnow() + dt.timedelta(days=offset_days)).strftime("%Y-%m-%d" if dash else "%Y%m%d")

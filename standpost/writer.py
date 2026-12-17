@@ -30,7 +30,10 @@ BN_NAMES = {
     "Tottenham Hotspur": "টটেনহ্যাম", "Newcastle United": "নিউক্যাসল", "Aston Villa": "অ্যাস্টন ভিলা",
     "Bayern Munich": "বায়ার্ন মিউনিখ", "Borussia Dortmund": "ডর্টমুন্ড", "Paris Saint-Germain": "পিএসজি",
     "Juventus": "জুভেন্টাস", "Inter Milan": "ইন্টার মিলান", "AC Milan": "এসি মিলান", "Napoli": "নাপোলি",
-    "Inter Miami CF": "ইন্টার মায়ামি", "Al Nassr": "আল নাসর", "Hull City": "হাল সিটি",
+    "Inter Miami CF": "ইন্টার মায়ামি", "Inter Miami": "ইন্টার মায়ামি",
+    "Bayern München": "বায়ার্ন মিউনিখ", "Internazionale Milano": "ইন্টার মিলান", "Milan": "এসি মিলান",
+    "Paris Saint-Germain": "পিএসজি", "Atlético de Madrid": "অ্যাতলেতিকো মাদ্রিদ", "Club Atlético de Madrid": "অ্যাতলেতিকো মাদ্রিদ",
+    "Real Madrid": "রিয়াল মাদ্রিদ", "Barcelona": "বার্সেলোনা", "Al Nassr": "আল নাসর", "Hull City": "হাল সিটি",
 }
 
 
