@@ -21,6 +21,9 @@ def tts_all(scenes, workdir, rate):
     out = []
     for i, sc in enumerate(scenes):
         path, sec = (None, 0)
+        if sc.get("voice_file") and os.path.exists(sc["voice_file"]):  # e.g. ElevenLabs recording
+            out.append((sc["voice_file"], voice.duration(sc["voice_file"])))
+            continue
         if sc.get("voice") and os.environ.get("VOICEOVER", "on") != "off":
             try:
                 import asyncio
@@ -64,6 +67,7 @@ def render_story(story_path, out_path):
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k", "-pix_fmt", "yuv420p", tmp]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         n = int(round(ln * video.FPS))
+        reel.start_clip(ln)
         for f in range(n):
             t = f / video.FPS
             fr = reel.frame(t, ln, progress=(offset + t) / total)
@@ -73,6 +77,8 @@ def render_story(story_path, out_path):
                 fr = video.Image.blend(video.Image.new("RGBA", fr.size, (0, 0, 0, 255)), fr, max(0, (ln - t) / 0.25))
             proc.stdin.write(fr.convert("RGB").tobytes())
         proc.stdin.close()
+        if reel.clip:
+            reel.clip.close()
         if proc.wait() != 0:
             raise RuntimeError("ffmpeg failed on scene %d" % i)
         os.replace(tmp, part)
@@ -100,7 +106,8 @@ def render_story(story_path, out_path):
         start += int(round(ln * video.FPS)) / video.FPS
     vwav = os.path.join(work, "voice.wav")
     video.write_wav(vwav, np.clip(vtrack, -1, 1))
-    mix = video.soundtrack(offset, sfx, vwav if any(p for p, _ in voices) else None, voice_delay=0.0)
+    mix = video.soundtrack(offset, sfx, vwav if any(p for p, _ in voices) else None, voice_delay=0.0,
+                           music_path=story.get("music"))
     awav = os.path.join(work, "mix.wav")
     video.write_wav(awav, mix)
     tmp = out_path[:-4] + ".tmp.mp4"

@@ -174,6 +174,32 @@ def cover(img):
     return img.crop((x, y, x + W, y + H))
 
 
+class ClipReader:
+    """Streams a video clip as 1080x1920 frames, stretched (slow motion) to `seconds`."""
+
+    def __init__(self, path, seconds):
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                   capture_output=True, text=True).stdout.strip() or seconds)
+        factor = max(1.0, seconds / max(dur, 0.1))
+        vf = (f"setpts={factor:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
+              f"crop={W}:{H}")
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-an",
+                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.last = Image.new("RGB", (W, H), BG)
+
+    def next(self):
+        raw = self.proc.stdout.read(W * H * 3)
+        if len(raw) == W * H * 3:
+            self.last = Image.frombytes("RGB", (W, H), raw)
+        return self.last
+
+    def close(self):
+        try:
+            self.proc.kill()
+        except Exception:  # noqa: BLE001
+            pass
+
+
 def photo_shade():
     """Dark gradient over photos (lighter at the top, darkest behind text) + brand grid."""
     a = np.concatenate([np.linspace(70, 20, 260), np.linspace(20, 60, 340), np.linspace(60, 215, 500),
@@ -329,7 +355,11 @@ class Reel:
         self.bg = background()
         self.glow = glow_layer()
         self.photo = None
-        if card.get("image") and os.path.exists(card["image"]):
+        self.clip = None
+        if card.get("video") and os.path.exists(card["video"]):
+            self.photo = Image.new("RGB", (W, H), BG)  # placeholder: layout as a photo scene
+            self.shade = photo_shade()
+        elif card.get("image") and os.path.exists(card["image"]):
             self.photo = cover(Image.open(card["image"]).convert("RGB"))
             self.shade = photo_shade()
         self.hdr = header(card.get("source"))
@@ -489,8 +519,18 @@ class Reel:
             paste(frame, q, 47, qy, clamp(p * 2), max(0.2, s))
         return draw
 
+    def start_clip(self, seconds):
+        if self.card.get("video") and os.path.exists(self.card["video"]):
+            self.clip = ClipReader(self.card["video"], seconds)
+
     def frame(self, t, duration, progress=None):
-        if self.photo is not None:
+        if self.clip is not None:
+            fr = self.clip.next().convert("RGBA")
+            fr.alpha_composite(self.shade)
+            p = clamp(t / 0.4)
+            if p < 1:
+                fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, p)
+        elif self.photo is not None:
             # Ken Burns: slow zoom in + slight drift
             z = 1.0 + 0.09 * clamp(t / max(duration, 1))
             cw, ch = W / z, H / z
@@ -537,7 +577,17 @@ def _env(n, attack, release):
     return e
 
 
-def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9):
+def load_audio(path, n):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    if len(a) == 0:
+        return np.zeros(n)
+    reps = int(np.ceil(n / len(a)))
+    return np.tile(a, reps)[:n]
+
+
+def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9, music_path=None):
     n = int(duration * SR)
     out = np.zeros(n)
     t = np.arange(n) / SR
@@ -586,7 +636,10 @@ def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9):
             seg = (np.sin(2 * np.pi * 70 * mt) * np.exp(-mt * 9) * 0.5
                    + rng.standard_normal(m) * np.exp(-mt * 25) * 0.12)
         out[i:i + m] += seg[:max(0, min(m, n - i))]
-    out *= _env(n, 0.3, 0.8)
+    if music_path and os.path.exists(music_path):  # licensed / royalty-free track instead of the synth bed
+        m = load_audio(music_path, n)
+        out = m / (np.abs(m).max() + 1e-9) * 0.5
+    out *= _env(n, 0.3, 1.5)
     music = out / (np.abs(out).max() + 1e-9) * 0.55
 
     if voice_path:
