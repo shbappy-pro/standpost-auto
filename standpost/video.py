@@ -177,15 +177,36 @@ def cover(img):
 class ClipReader:
     """Streams a video clip as 1080x1920 frames, stretched (slow motion) to `seconds`."""
 
+    MAX_SLOW = 1.35  # more slow-motion than this looks choppy
+
     def __init__(self, path, seconds):
-        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                                   capture_output=True, text=True).stdout.strip() or seconds)
-        factor = max(1.0, seconds / max(dur, 0.1))
+        dur = self._dur(path) or seconds
+        if seconds > dur * self.MAX_SLOW:
+            # forward + backward (ping-pong) so a short clip can fill a long scene without heavy slow-motion
+            pp = path.rsplit(".", 1)[0] + ".pingpong.mp4"
+            if not os.path.exists(pp):
+                tmp = pp[:-4] + ".tmp.mp4"
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-filter_complex",
+                                "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-an",
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", tmp],
+                               check=True)
+                os.replace(tmp, pp)
+            path, dur = pp, self._dur(pp) or dur * 2
+        factor = min(self.MAX_SLOW, max(1.0, seconds / max(dur, 0.1)))
         vf = (f"setpts={factor:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
               f"crop={W}:{H}")
-        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-an",
-                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", path, "-vf", vf, "-an",
+                                      "-t", f"{seconds + 1:.2f}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                     stdout=subprocess.PIPE)
         self.last = Image.new("RGB", (W, H), BG)
+
+    @staticmethod
+    def _dur(path):
+        try:
+            return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                         path], capture_output=True, text=True).stdout.strip())
+        except ValueError:
+            return 0.0
 
     def next(self):
         raw = self.proc.stdout.read(W * H * 3)
@@ -618,6 +639,10 @@ def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9, music_path=None)
         if j < n:
             out[j:j + len(hat)] += 0.07 * hat[:max(0, min(len(hat), n - j))]
         b += beat
+    use_track = bool(music_path and os.path.exists(music_path))
+    if use_track:  # licensed / royalty-free track instead of the synth bed; effects still go on top
+        m = load_audio(music_path, n)
+        out = m / (np.abs(m).max() + 1e-9) * 0.5
     # effects
     for st, kind in sfx:
         i = int(st * SR)
@@ -635,11 +660,8 @@ def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9, music_path=None)
             mt = np.arange(m) / SR
             seg = (np.sin(2 * np.pi * 70 * mt) * np.exp(-mt * 9) * 0.5
                    + rng.standard_normal(m) * np.exp(-mt * 25) * 0.12)
-        out[i:i + m] += seg[:max(0, min(m, n - i))]
-    if music_path and os.path.exists(music_path):  # licensed / royalty-free track instead of the synth bed
-        m = load_audio(music_path, n)
-        out = m / (np.abs(m).max() + 1e-9) * 0.5
-    out *= _env(n, 0.3, 1.5)
+        out[i:i + m] += seg[:max(0, min(m, n - i))] * (0.6 if use_track else 1.0)
+    out *= _env(n, 0.3, 2.5 if use_track else 1.5)
     music = out / (np.abs(out).max() + 1e-9) * 0.55
 
     if voice_path:
@@ -651,7 +673,7 @@ def soundtrack(duration, sfx, voice_path=None, voice_delay=0.9, music_path=None)
         vv[vi:vi + len(v)] = v[:max(0, n - vi)]
         # duck the music under the voice
         envv = np.convolve(np.abs(vv), np.ones(4410) / 4410, "same")
-        duck = 1 - 0.65 * np.clip(envv / (envv.max() + 1e-9) * 3, 0, 1)
+        duck = 1 - (0.72 if use_track else 0.65) * np.clip(envv / (envv.max() + 1e-9) * 3, 0, 1)
         mix = music * duck * 0.7 + vv * 1.25
     else:
         mix = music

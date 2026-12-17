@@ -22,7 +22,13 @@ def tts_all(scenes, workdir, rate):
     for i, sc in enumerate(scenes):
         path, sec = (None, 0)
         if sc.get("voice_file") and os.path.exists(sc["voice_file"]):  # e.g. ElevenLabs recording
-            out.append((sc["voice_file"], voice.duration(sc["voice_file"])))
+            path = sc["voice_file"]
+            tempo = 1 + int(rate.strip("+%")) / 100
+            if tempo != 1:  # same voice, a little faster (pitch kept)
+                path = os.path.join(workdir, f"v{i}_{rate.strip('+%')}.wav")
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", sc["voice_file"], "-af", f"atempo={tempo:.2f}",
+                                path], check=True)
+            out.append((path, voice.duration(path)))
             continue
         if sc.get("voice") and os.environ.get("VOICEOVER", "on") != "off":
             try:
@@ -45,7 +51,9 @@ def render_story(story_path, out_path):
     os.makedirs(work, exist_ok=True)
 
     # voice-over first: its length decides each scene's length
-    for rate in ("+8%", "+16%", "+24%"):
+    recorded = all(sc.get("voice_file") for sc in scenes)
+    rates = ("+0%", "+5%", "+10%", "+15%", "+20%") if recorded else ("+8%", "+16%", "+24%")
+    for rate in rates:
         voices = tts_all(scenes, work, rate)
         reels = [video.Reel(sc["card"]) for sc in scenes]
         lens = []
