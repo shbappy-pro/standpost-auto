@@ -310,6 +310,16 @@ def make_one(it, cfg, state, args):
     if args.dry_run:
         return 1
 
+    # ---- manual posting (no Facebook API yet) ----
+    if cfg.get("publish_via", "manual") == "manual":
+        if not telegram.enabled():
+            print("  Telegram is not set up - nowhere to send the reel")
+            return 0
+        telegram.send_manual(base + ".mp4", caption, report, title)
+        mark_posted(state, it["id"], False)
+        print("  sent to Telegram for manual posting")
+        return 1
+
     # ---- approval or direct post ----
     if cfg.get("approval", "telegram") == "telegram":
         if not telegram.enabled():

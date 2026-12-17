@@ -83,3 +83,14 @@ def download(file_id, out_path):
     with open(out_path, "wb") as fh:
         fh.write(r.content)
     return out_path
+
+
+def send_manual(video_path, caption, report, title):
+    """Manual-post mode: send the finished reel + caption for you to post yourself."""
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    head = (f"📲 পোস্টের জন্য প্রস্তুত: {title}\n\n🔎 যাচাই রিপোর্ট:\n" + "\n".join(report)
+            + "\n\n👉 ভিডিওটা সেভ করুন, নিচের ক্যাপশন কপি করে ফেসবুকে রিল হিসেবে পোস্ট করুন।")
+    with open(video_path, "rb") as fh:
+        msg = _api("sendVideo", data={"chat_id": chat, "caption": head[:1000], "supports_streaming": "true"},
+                   files={"video": fh})
+    _api("sendMessage", data={"chat_id": chat, "text": caption[:4000], "reply_to_message_id": msg["message_id"]})

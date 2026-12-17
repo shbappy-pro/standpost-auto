@@ -84,6 +84,7 @@ aistudio.google.com → **Get API key → Create API key**। এটাই **GEM
 
 | সেটিং | মানে |
 |---|---|
+| `publish_via` | `"manual"` দিলে যাচাই করা রিল আর ক্যাপশন Telegram-এ আসবে, আপনি নিজে পোস্ট করবেন (Meta Developer অ্যাকাউন্ট লাগে না)। Facebook token পাওয়ার পর `"facebook_api"` দিন, তখন ✅ চাপলেই অটো পোস্ট হবে। |
 | `approval` | `"telegram"` দিলে প্রতিটা রিল আপনার ✅-এর অপেক্ষায় থাকবে (শুরুতে এটাই রাখুন)। `"none"` দিলে সব যাচাই পার হওয়া রিল নিজে থেকে পোস্ট হবে। |
 | `approval_expiry_hours` | কত ঘণ্টা পর অনুমোদন না পাওয়া রিল বাতিল হবে |
 | `max_posts_per_day` | দিনে সর্বোচ্চ কয়টা রিল যাবে (এখন ৮) |
