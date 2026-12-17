@@ -346,8 +346,10 @@ def make_one(it, cfg, state, args):
 
     # ---- make the reel ----
     base = os.path.join(OUT, re.sub(r"[^\w-]", "_", it["id"]))
-    audio, asec = voice.make_audio(vo, base + ".m4a", ROOT) if not args.no_voice else (None, 0)
-    seconds = video.render(card, base + ".mp4", audio_path=audio, audio_seconds=asec)
+    vpath, vsec = voice.make_voice(vo, base + ".voice.mp3") if not args.no_voice else (None, 0)
+    seconds = video.render(card, base + ".mp4", voice_path=vpath, voice_seconds=vsec)
+    if vpath:
+        print(f"  voice-over: {vsec:.1f}s")
     save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo, "report": report})
     print(f"  video: {base}.mp4 ({seconds:.1f}s)\n  caption:\n" + "\n".join("    " + l for l in caption.splitlines()))
     if args.dry_run:
