@@ -73,7 +73,11 @@ def _candidate_models(key):
     flash = sorted([n for n in names if "flash" in n and "lite" not in n and not any(x in n for x in bad)], reverse=True)
     lite = sorted([n for n in names if "flash-lite" in n and not any(x in n for x in bad)], reverse=True)
     rest = [n for n in names if "flash" in n and n not in flash and n not in lite]
-    _MODELS = ([want] if want else []) + flash + lite + rest
+    # mix stronger and lighter models so one exhausted quota doesn't block the run
+    mixed = []
+    for a, b in zip(flash + [None] * len(lite), lite + [None] * len(flash)):
+        mixed += [m for m in (a, b) if m]
+    _MODELS = ([want] if want else []) + mixed + rest
     print("  Gemini models to try:", ", ".join(_MODELS[:6]))
     return _MODELS
 
@@ -88,7 +92,7 @@ def gemini_call(key, body):
         raise RuntimeError("Gemini unavailable earlier in this run - skipping")
     last = None
     started = time.time()
-    for model in list(_candidate_models(key))[:6]:
+    for model in list(_candidate_models(key))[:8]:
         if time.time() - started > 150:
             break
         for attempt in range(2):
@@ -102,7 +106,10 @@ def gemini_call(key, body):
             if r.status_code in (403, 404):
                 last = f"{model}: {r.status_code}"
                 break  # not available for this key - next model
-            if r.status_code == 429 or r.status_code >= 500:
+            if r.status_code == 429:
+                last = f"{model}: 429 (free quota used up)"
+                break  # quota is per model - try the next one right away
+            if r.status_code >= 500:
                 last = f"{model}: {r.status_code}"
                 time.sleep(5)
                 continue
