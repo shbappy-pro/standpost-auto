@@ -61,7 +61,7 @@ def render_story(story_path, out_path):
         tmp = part[:-4] + ".tmp.mp4"
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", f"{video.W}x{video.H}", "-r", str(video.FPS), "-i", "-",
-               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", tmp]
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k", "-pix_fmt", "yuv420p", tmp]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         n = int(round(ln * video.FPS))
         for f in range(n):
