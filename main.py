@@ -216,6 +216,10 @@ def run(args):
 
     if args.approvals_only:
         return 0
+    missing = [k for k in ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if not os.environ.get(k)]
+    if missing and not args.dry_run and not args.fixtures:
+        print("Setup not finished - missing secrets: " + ", ".join(missing) + ". Nothing done.")
+        return 0
     q0, q1 = cfg.get("quiet_hours_dhaka", [2, 7])
     if not args.force and q0 <= dhaka.hour < q1:
         print(f"Quiet hours in Dhaka ({dhaka:%H:%M}) - no new reels.")
