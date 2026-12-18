@@ -23,7 +23,9 @@
   "news-bbcsport-c8vg22q2z269o": "rejected",
   "news-bbcsport-c9m2jjklrxe6o": "rejected",
   "news-skysports-ton-play-man-city-liverpool-draw-crystal-palace-in-last-four": "2026-12-18T07:18:05.990964+00:00",
-  "news-skysports-579049": "rejected"
+  "news-skysports-579049": "rejected",
+  "fd-565894-upcoming": "2026-12-18T13:58:55.241353+00:00",
+  "fd-558486-upcoming": "2026-12-18T14:00:05.822909+00:00"
  },
  "log": [
   {
@@ -59,6 +61,18 @@
   {
    "id": "news-skysports-ton-play-man-city-liverpool-draw-crystal-palace-in-last-four",
    "time": "2026-12-18T07:18:05.990964+00:00",
+   "posted": false,
+   "date": "2026-12-18"
+  },
+  {
+   "id": "fd-565894-upcoming",
+   "time": "2026-12-18T13:58:55.241353+00:00",
+   "posted": false,
+   "date": "2026-12-18"
+  },
+  {
+   "id": "fd-558486-upcoming",
+   "time": "2026-12-18T14:00:05.822909+00:00",
    "posted": false,
    "date": "2026-12-18"
   }
