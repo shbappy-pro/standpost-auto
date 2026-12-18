@@ -19,7 +19,11 @@
   "news-bbcsport-crn800443g1yo": "rejected",
   "news-bbcsport-ckd6112259v1o": "2026-12-17T18:43:49.735980+00:00",
   "news-bbcsport-cklyeeld5eg3o": "2026-12-18T01:41:52.606009+00:00",
-  "news-bbcsport-cxlyll07zm1qo": "2026-12-18T01:42:29.030772+00:00"
+  "news-bbcsport-cxlyll07zm1qo": "2026-12-18T01:42:29.030772+00:00",
+  "news-bbcsport-c8vg22q2z269o": "rejected",
+  "news-bbcsport-c9m2jjklrxe6o": "rejected",
+  "news-skysports-ton-play-man-city-liverpool-draw-crystal-palace-in-last-four": "2026-12-18T07:18:05.990964+00:00",
+  "news-skysports-579049": "rejected"
  },
  "log": [
   {
@@ -49,6 +53,12 @@
   {
    "id": "news-bbcsport-cxlyll07zm1qo",
    "time": "2026-12-18T01:42:29.030772+00:00",
+   "posted": false,
+   "date": "2026-12-18"
+  },
+  {
+   "id": "news-skysports-ton-play-man-city-liverpool-draw-crystal-palace-in-last-four",
+   "time": "2026-12-18T07:18:05.990964+00:00",
    "posted": false,
    "date": "2026-12-18"
   }
