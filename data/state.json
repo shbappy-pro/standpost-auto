@@ -32,7 +32,10 @@
   "news-bbcsport-cm70221j90ypo": "rejected",
   "news-bbcsport-cm4gnnn93nzgo": "rejected",
   "news-bbcsport-cmewvvdgnk5ko": "rejected",
-  "news-bbcsport-ck1wrrvxx89eo": "2026-12-18T18:49:12.297314+00:00"
+  "news-bbcsport-ck1wrrvxx89eo": "2026-12-18T18:49:12.297314+00:00",
+  "fd-560696-upcoming": "2026-12-19T13:04:28.783535+00:00",
+  "fd-564791-upcoming": "rejected",
+  "fd-560700-upcoming": "2026-12-19T13:07:36.329277+00:00"
  },
  "log": [
   {
@@ -92,6 +95,18 @@
   {
    "id": "news-bbcsport-ck1wrrvxx89eo",
    "time": "2026-12-18T18:49:12.297314+00:00",
+   "posted": false,
+   "date": "2026-12-19"
+  },
+  {
+   "id": "fd-560696-upcoming",
+   "time": "2026-12-19T13:04:28.783535+00:00",
+   "posted": false,
+   "date": "2026-12-19"
+  },
+  {
+   "id": "fd-560700-upcoming",
+   "time": "2026-12-19T13:07:36.329277+00:00",
    "posted": false,
    "date": "2026-12-19"
   }
