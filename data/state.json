@@ -43,7 +43,15 @@
   "news-espncricinfo-1567721.html": "rejected",
   "fd-560695-result": "rejected",
   "fd-564793-result": "2026-12-20T07:51:13.437363+00:00",
-  "fd-558481-result": "2026-12-20T07:52:27.292620+00:00"
+  "fd-558481-result": "2026-12-20T07:52:27.292620+00:00",
+  "news-espncricinfo-1567766.html": "rejected",
+  "news-bbcsport-c60md3zxl27do": "rejected",
+  "news-bbcsport-crq5v57611yzo": "rejected",
+  "news-bbcsport-cw055jgm3dn2o": "2026-12-20T14:59:34.455492+00:00",
+  "news-skysports-559594": "rejected",
+  "news-skysports-south-africa-vs-england-first-test-day-four-highlights": "rejected",
+  "news-skysports-575843": "rejected",
+  "news-skysports-charlton-0-3-arsenal-wsl-highlights": "2026-12-20T15:02:17.264825+00:00"
  },
  "log": [
   {
@@ -133,6 +141,18 @@
   {
    "id": "fd-558481-result",
    "time": "2026-12-20T07:52:27.292620+00:00",
+   "posted": false,
+   "date": "2026-12-20"
+  },
+  {
+   "id": "news-bbcsport-cw055jgm3dn2o",
+   "time": "2026-12-20T14:59:34.455492+00:00",
+   "posted": false,
+   "date": "2026-12-20"
+  },
+  {
+   "id": "news-skysports-charlton-0-3-arsenal-wsl-highlights",
+   "time": "2026-12-20T15:02:17.264825+00:00",
    "posted": false,
    "date": "2026-12-20"
   }
