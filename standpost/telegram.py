@@ -108,3 +108,18 @@ def send_manual(video_path, caption, report, title):
             + "\n".join(report) + "\n\n" + how)
     msg, _ = _send_media(chat, video_path, head)
     _api("sendMessage", data={"chat_id": chat, "text": caption[:4000], "reply_to_message_id": msg["message_id"]})
+
+
+def send_posted(post_id, title, report, is_reel):
+    """After an automatic post: a short note with the Facebook link and a delete button."""
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    pid = str(post_id)
+    link = f"https://www.facebook.com/{pid}" if "_" in pid else f"https://www.facebook.com/reel/{pid}"
+    text = (("🎬" if is_reel else "🖼️") + f" অটো পোস্ট হয়েছে: {title}\n{link}\n\n🔎 যাচাই রিপোর্ট:\n"
+            + "\n".join(report)[:3000] + "\n\nভুল থাকলে নিচের বাটনে চাপুন, সাথে সাথে Facebook থেকে মুছে যাবে।")
+    buttons = {"inline_keyboard": [[{"text": "🗑️ Facebook থেকে মুছে দিন", "callback_data": f"del|{pid}"[:64]}]]}
+    try:
+        _api("sendMessage", data={"chat_id": chat, "text": text[:4000], "reply_markup": json.dumps(buttons),
+                                  "disable_web_page_preview": "true"})
+    except Exception as e:  # noqa: BLE001
+        print("  telegram notify failed:", e)

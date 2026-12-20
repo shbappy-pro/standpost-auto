@@ -34,8 +34,15 @@ def _handle(cb, expiry_hours):
     chat = str((msg.get("chat") or {}).get("id"))
     if chat != str(os.environ["TELEGRAM_CHAT_ID"]):
         return  # only your own chat can approve
-    verdict = (cb.get("data") or "").split("|", 1)[0]
+    verdict, _, arg = (cb.get("data") or "").partition("|")
     cb_id, msg_id = cb["id"], msg.get("message_id")
+    if verdict == "del":
+        try:
+            facebook.delete_post(arg)
+            telegram.answer(cb_id, "🗑️ Facebook থেকে মুছে দেওয়া হয়েছে।", chat, msg_id)
+        except Exception as e:  # noqa: BLE001
+            telegram.answer(cb_id, f"⚠️ মুছতে পারিনি: {str(e)[:150]}", chat, msg_id)
+        return
     if verdict != "ok":
         telegram.answer(cb_id, "❌ বাতিল করা হয়েছে, পোস্ট হবে না।", chat, msg_id)
         return

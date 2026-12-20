@@ -450,6 +450,8 @@ def make_one(it, cfg, state, args):
         vid = facebook.publish_photo(media, caption)
     print(f"  Facebook post id: {vid}")
     mark_posted(state, it["id"], True)
+    if telegram.enabled():
+        telegram.send_posted(vid, title, report, is_reel)
     return 1
 
 

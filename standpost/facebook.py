@@ -61,6 +61,12 @@ def publish_photo(image_path, caption):
     return res.get("post_id") or res.get("id")
 
 
+def delete_post(post_id):
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    r = requests.delete(f"{GRAPH}/{post_id}", params={"access_token": token}, timeout=60)
+    return _check(r)
+
+
 def check_token():
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     return _check(requests.get(f"{GRAPH}/{page}", params={"fields": "name,followers_count", "access_token": token},
