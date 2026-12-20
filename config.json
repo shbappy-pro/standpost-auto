@@ -7,6 +7,8 @@
   "approval": "telegram",
   "_approval_help": "telegram = every reel waits for your ✅ on Telegram (recommended) | none = post automatically after all checks",
   "approval_expiry_hours": 8,
+  "approval_listener": true,
+  "_approval_listener_help": "true = the always-on 'Telegram listener' workflow posts the moment you tap ✅ (and starts the auto-reel run every 15 min)",
   "post_mode": "publish",
 
   "post_format": "auto",

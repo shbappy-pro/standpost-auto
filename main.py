@@ -239,6 +239,12 @@ def process_approvals(cfg, state, args):
     from standpost import telegram
     if not telegram.enabled() or args.dry_run:
         return 0
+    if cfg.get("approval_listener"):  # the always-on listener posts approvals; only tidy up old entries here
+        for key, p in list(state.get("pending", {}).items()):
+            if now_utc() - parse_time(p["sent"]) > dt.timedelta(hours=cfg.get("approval_expiry_hours", 8)):
+                state["pending"].pop(key)
+                state["posted"][p["id"]] = "expired"
+        return 0
     decisions, state["tg_offset"] = telegram.read_decisions(state.get("tg_offset", 0))
     posted = 0
     for key, verdict, cb_id, chat_id, msg_id in decisions:
@@ -428,6 +434,10 @@ def make_one(it, cfg, state, args):
             return 0
         key = re.sub(r"[^\w-]", "", it["id"])[-50:]
         fid = telegram.send_for_approval(key, media, caption, report, title)
+        if cfg.get("approval_listener"):
+            mark_posted(state, it["id"], False)  # sent; the listener posts it when you tap ✅
+            print("  sent to Telegram for approval")
+            return 1
         state.setdefault("pending", {})[key] = {"id": it["id"], "file_id": fid, "caption": caption,
                                                  "media": "reel" if is_reel else "photo",
                                                  "sent": now_utc().isoformat()}
@@ -469,7 +479,13 @@ if __name__ == "__main__":
     ap.add_argument("--approvals-only", action="store_true", help="only post reels approved on Telegram")
     ap.add_argument("--check", action="store_true", help="check the Facebook token and exit")
     ap.add_argument("--tg-debug", action="store_true", help="show Telegram webhook / queued updates and exit")
+    ap.add_argument("--listen", action="store_true", help="always-on Telegram listener (GitHub job)")
     a = ap.parse_args()
+    if a.listen:
+        from standpost import listener
+        c = load_json(os.path.join(ROOT, "config.json"), {})
+        listener.run(expiry_hours=c.get("approval_expiry_hours", 8))
+        sys.exit(0)
     if a.tg_debug:
         from standpost import telegram
         info = telegram._api("getWebhookInfo")

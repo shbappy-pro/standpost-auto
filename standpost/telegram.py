@@ -70,6 +70,9 @@ def read_decisions(offset):
 def answer(callback_id, text, chat_id=None, message_id=None):
     try:
         _api("answerCallbackQuery", data={"callback_query_id": callback_id, "text": text[:190]})
+    except Exception:  # noqa: BLE001 - already answered / too old: still update the message
+        pass
+    try:
         if chat_id and message_id:
             _api("editMessageReplyMarkup", data={"chat_id": chat_id, "message_id": message_id,
                                                  "reply_markup": json.dumps({"inline_keyboard": []})})
