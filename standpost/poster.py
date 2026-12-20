@@ -93,7 +93,11 @@ def _chrome(img, tag, source, date_text=None):
     dt_txt = date_text or _date_bn()
     d.text((x1 - fd.getlength(dt_txt), 124), dt_txt, font=fd, fill=MUTED)
     d.line([M, 182, W - M, 182], fill=LINE, width=1)
-    # footer
+    # footer (+ photo credit just above it)
+    credit = img.info.get("credit")
+    if credit:
+        fc = F_MED(17)
+        d.text((W - M - fc.getlength(credit), H - 132), credit, font=fc, fill=(150, 158, 152))
     d.line([M, H - 104, W - M, H - 104], fill=LINE, width=1)
     fs = F_MED(24)
     src = "সূত্র: " + (clean(source) or "দ্য স্ট্যান্ড পোস্ট ডেস্ক")
@@ -165,10 +169,7 @@ def _hero(img, photo, height, focus_y=0.35, dim=0.35, credit=None):
     top.putalpha(Image.fromarray(np.repeat(np.linspace(200, 0, 220).astype(np.uint8)[:, None], W, axis=1)))
     ph.alpha_composite(top)
     img.alpha_composite(ph, (0, 0))
-    if credit:
-        d = ImageDraw.Draw(img)
-        f = F_MED(17)
-        d.text((W - M - f.getlength(credit), height - 150), credit, font=f, fill=(200, 205, 200))
+    img.info["credit"] = credit  # printed above the footer by _chrome
 
 
 def _flag_split(fh, fa, height):
@@ -291,9 +292,10 @@ def _question(img, d, q, bottom):
     if not q:
         return
     f = fit(q, F_BOLD, 34, W - 2 * M - 80, 1, 26)
-    y = bottom - 84
+    y = bottom - 96
     d.rounded_rectangle([M, y, W - M, y + 74], radius=37, fill=(6, 38, 22), outline=GREEN, width=2)
     _in_box(d, [M, y, W - M, y + 74], q, f, WHITE)
+
 
 
 # ---------------- layouts ----------------
