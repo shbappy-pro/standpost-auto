@@ -20,6 +20,11 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: python scripts/preview_posts.py /tmp/previews
       - run: python scripts/voice_samples.py /tmp/previews/voices
+      - run: sudo apt-get install -y -qq ffmpeg
+      - run: python scripts/gemini_voice_samples.py /tmp/previews/voices
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Save to the previews branch
         run: |
           cd /tmp/previews
