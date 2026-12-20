@@ -255,15 +255,20 @@ def _football(card, item, path):
             head = clean(t)
     if upcoming:
         head = head if head and "বাংলাদেশ সময়" not in head else "কে জিতবে আজ?"
+    pts = [p for p in (card.get("points") or []) if not clean(p).startswith("গোল:")]
     y = bottom + 50
+    if head and not pts:  # nothing else to show: give the headline the room, centred
+        f = fit(head, F_XBOLD, 80, W - 2 * M, 2, 48)
+        n = len(wrap(head, f, W - 2 * M)[:2])
+        area = (H - 130 - (100 if card.get("question") else 0)) - bottom
+        y = bottom + max(40, (area - n * int(f.size * 1.28) - 40) // 2)
     if head:
-        f = fit(head, F_XBOLD, 66, W - 2 * M, 2, 44)
+        f = fit(head, F_XBOLD, 80 if not pts else 66, W - 2 * M, 2, 44)
         for ln in wrap(head, f, W - 2 * M)[:2]:
             _center(d, W / 2, y, ln, f, WHITE)
             y += int(f.size * 1.28)
         d.rectangle([W / 2 - 40, y + 8, W / 2 + 40, y + 14], fill=GREEN)
         y += 46
-    pts = [p for p in (card.get("points") or []) if not clean(p).startswith("গোল:")]
     bottom_area = H - 130 - (100 if card.get("question") else 0)
     _fact_rows(img, d, pts, y, bottom_area)
     _question(img, d, card.get("question"), H - 130)
