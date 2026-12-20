@@ -1,7 +1,7 @@
 {
   "_comment": "The Stand Post automation settings. Edit freely - no code changes needed.",
 
-  "publish_via": "manual",
+  "publish_via": "facebook_api",
   "_publish_via_help": "manual = verified reels come to your Telegram, you post them yourself | facebook_api = posted to the Page automatically (needs FB_PAGE_ID + FB_PAGE_TOKEN)",
 
   "approval": "telegram",

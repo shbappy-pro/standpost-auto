@@ -65,3 +65,29 @@ def check_token():
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     return _check(requests.get(f"{GRAPH}/{page}", params={"fields": "name,followers_count", "access_token": token},
                                timeout=30))
+
+
+NEEDED = {"pages_manage_posts", "pages_read_engagement", "pages_show_list"}
+
+
+def check_report():
+    """Plain-Bangla report on the Page token: which Page, permissions, expiry. Never prints the token."""
+    import datetime as _dt
+    page, token = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+    if not page or not token:
+        return "❌ GitHub Secrets-এ FB_PAGE_ID বা FB_PAGE_TOKEN নেই।"
+    info = check_token()
+    dbg = _check(requests.get(f"{GRAPH}/debug_token", params={"input_token": token, "access_token": token},
+                              timeout=30)).get("data", {})
+    scopes = set(dbg.get("scopes") or [])
+    missing = NEEDED - scopes
+    exp = dbg.get("expires_at") or 0
+    exp_txt = "কখনো শেষ হবে না" if not exp else _dt.datetime.utcfromtimestamp(exp).strftime("%Y-%m-%d") + " তারিখে শেষ হবে"
+    lines = [f"পেজ: {info.get('name')} (ফলোয়ার {info.get('followers_count', '?')})",
+             f"টোকেনের ধরন: {dbg.get('type', '?')}, মেয়াদ: {exp_txt}"]
+    if dbg.get("type") != "PAGE":
+        lines.append("⚠️ এটা পেজ টোকেন নয় — /me/accounts থেকে পেজের টোকেন নিন।")
+    if missing:
+        lines.append("⚠️ অনুমতি নেই: " + ", ".join(sorted(missing)))
+    ok = dbg.get("is_valid") and not missing and dbg.get("type") == "PAGE"
+    return ("✅ Facebook সংযোগ ঠিক আছে\n" if ok else "❌ Facebook সংযোগে সমস্যা\n") + "\n".join(lines)

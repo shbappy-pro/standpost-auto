@@ -404,8 +404,11 @@ def make_one(it, cfg, state, args):
     if args.dry_run:
         return 1
 
-    # ---- manual posting (no Facebook API yet) ----
-    if cfg.get("publish_via", "manual") == "manual":
+    # ---- manual posting (no Facebook API yet, or its secrets are missing) ----
+    fb_ready = bool(os.environ.get("FB_PAGE_ID") and os.environ.get("FB_PAGE_TOKEN"))
+    if cfg.get("publish_via", "manual") != "manual" and not fb_ready:
+        print("  FB_PAGE_ID / FB_PAGE_TOKEN not set - falling back to manual posting")
+    if cfg.get("publish_via", "manual") == "manual" or not fb_ready:
         if not telegram.enabled():
             print("  Telegram is not set up - nowhere to send the reel")
             return 0
@@ -463,7 +466,13 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true", help="check the Facebook token and exit")
     a = ap.parse_args()
     if a.check:
-        from standpost import facebook
-        print(facebook.check_token())
-        sys.exit(0)
+        from standpost import facebook, telegram
+        try:
+            msg = facebook.check_report()
+        except Exception as e:  # noqa: BLE001
+            msg = f"❌ Facebook সংযোগ কাজ করছে না: {e}"
+        print(msg)
+        if telegram.enabled():
+            telegram.notify(msg)
+        sys.exit(0 if msg.startswith("✅") else 1)
     sys.exit(run(a))
