@@ -12,7 +12,10 @@ import datetime as dt
 import os
 import re
 
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from standpost import media
 
 from standpost.video import (BG, BN, F_BLACK, F_BOLD, F_LATIN, F_MED, F_SEMI, F_XBOLD, GREEN, MUTED, WHITE, clean,
                              fit, logo_box, wrap)
@@ -104,7 +107,7 @@ def _chrome(img, tag, source, date_text=None):
 def _panel(img, box, r=34):
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
-    ld.rounded_rectangle(box, radius=r, fill=PANEL + (255,), outline=(255, 255, 255, 18), width=2)
+    ld.rounded_rectangle(box, radius=r, fill=PANEL + (228,), outline=(255, 255, 255, 26), width=2)
     ld.rounded_rectangle([box[0] + 60, box[1] - 1, box[2] - 60, box[1] + 3], radius=2, fill=GREEN + (255,))
     img.alpha_composite(layer)
 
@@ -135,8 +138,101 @@ def _badge(team, size=150):
     return im.resize((size, size), Image.LANCZOS)
 
 
+# ---------------- pictures ----------------
+
+def _fade(h, start=0.35, end=1.0, power=1.6):
+    """Alpha ramp (top->bottom) used to melt a photo into the black page."""
+    a = np.linspace(0, 1, h) ** power * (end - start) + start
+    return (a * 255).astype(np.uint8)
+
+
+def _cover(photo, w, h, focus_y=0.4):
+    s = max(w / photo.width, h / photo.height)
+    p = photo.resize((int(photo.width * s + 0.5), int(photo.height * s + 0.5)), Image.LANCZOS)
+    x = (p.width - w) // 2
+    y = int(max(0, min(p.height - h, (p.height - h) * focus_y)))
+    return p.crop((x, y, x + w, y + h))
+
+
+def _hero(img, photo, height, focus_y=0.35, dim=0.35, credit=None):
+    """Full-width photo at the top that fades into the page; brand-green tint; optional credit."""
+    ph = _cover(photo.convert("RGB"), W, height, focus_y)
+    ph = Image.blend(ph, Image.new("RGB", ph.size, (0, 40, 22)), 0.12).convert("RGBA")
+    shade = Image.new("RGBA", (W, height), BG + (0,))
+    shade.putalpha(Image.fromarray(np.repeat(_fade(height, dim)[:, None], W, axis=1)))
+    ph.alpha_composite(shade)
+    top = Image.new("RGBA", (W, 220), (0, 0, 0, 0))   # keep the logo/date readable
+    top.putalpha(Image.fromarray(np.repeat(np.linspace(200, 0, 220).astype(np.uint8)[:, None], W, axis=1)))
+    ph.alpha_composite(top)
+    img.alpha_composite(ph, (0, 0))
+    if credit:
+        d = ImageDraw.Draw(img)
+        f = F_MED(17)
+        d.text((W - M - f.getlength(credit), height - 150), credit, font=f, fill=(200, 205, 200))
+
+
+def _flag_split(fh, fa, height):
+    """Both national flags side by side with a diagonal cut, blurred - a match 'versus' backdrop."""
+    left = _cover(fh.convert("RGB"), W, height, 0.5).filter(ImageFilter.GaussianBlur(3))
+    right = _cover(fa.convert("RGB"), W, height, 0.5).filter(ImageFilter.GaussianBlur(3))
+    mask = Image.new("L", (W, height), 0)
+    ImageDraw.Draw(mask).polygon([(W * 0.58, 0), (W, 0), (W, height), (W * 0.42, height)], fill=255)
+    out = Image.composite(right, left, mask)
+    d = ImageDraw.Draw(out)
+    d.line([(W * 0.58, 0), (W * 0.42, height)], fill=GREEN, width=6)
+    return out
+
+
+def _color_split(h, a, height):
+    ch = _hex((h.get("colors") or [None])[0], (40, 60, 50))
+    ca = _hex((a.get("colors") or [None])[0], (40, 50, 60))
+    out = Image.new("RGB", (W, height), ch)
+    mask = Image.new("L", (W, height), 0)
+    ImageDraw.Draw(mask).polygon([(W * 0.58, 0), (W, 0), (W, height), (W * 0.42, height)], fill=255)
+    out = Image.composite(Image.new("RGB", (W, height), ca), out, mask)
+    return out.filter(ImageFilter.GaussianBlur(2))
+
+
+def _match_backdrop(item):
+    """(picture, credit): flags for national teams, else a free stadium photo, else the team colours."""
+    h, a = item["home"], item["away"]
+    fh, fa = media.flag(h.get("name")), media.flag(a.get("name"))
+    if fh and fa:
+        return _flag_split(fh, fa, 860), None
+    got = media.wiki_photo(item.get("venue")) if item.get("venue") else None
+    if got:
+        return got
+    return _color_split(h, a, 860), None
+
+
+def _emblem(team, size=150):
+    """National flag in a ring, else the real club crest, else a colour badge."""
+    fl = media.flag(team.get("name"))
+    if fl:
+        s = size * 3
+        disc = ImageOps.fit(fl.convert("RGB"), (s, s), Image.LANCZOS).convert("RGBA")
+        mask = Image.new("L", (s, s), 0)
+        ImageDraw.Draw(mask).ellipse([10, 10, s - 11, s - 11], fill=255)
+        out = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        ImageDraw.Draw(out).ellipse([0, 0, s - 1, s - 1], fill=(255, 255, 255, 255))
+        out.paste(disc, (0, 0), mask)
+        return out.resize((size, size), Image.LANCZOS)
+    cr = media.crest(team)
+    if cr is not None:
+        box = cr.getbbox()
+        cr = cr.crop(box) if box else cr
+        cr.thumbnail((int(size * 0.92), int(size * 0.92)), Image.LANCZOS)
+        out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse([8, 8, size - 8, size - 8], fill=(255, 255, 255, 40))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(12)))
+        out.alpha_composite(cr, ((size - cr.width) // 2, (size - cr.height) // 2))
+        return out
+    return _badge(team, size)
+
+
 def _team_block(img, d, team, name_bn, cx, top):
-    img.alpha_composite(_badge(team), (int(cx - 75), top))
+    img.alpha_composite(_emblem(team), (int(cx - 75), top))
     f = fit(name_bn, F_BOLD, 40, 300, 2, 28)
     y = top + 172
     for ln in wrap(name_bn, f, 300)[:2]:
@@ -207,6 +303,8 @@ def _football(card, item, path):
     h, a = item["home"], item["away"]
     hn, an = card.get("home_bn") or h["name"], card.get("away_bn") or a["name"]
     upcoming = item["kind"] == "upcoming"
+    pic, credit = _match_backdrop(item)
+    _hero(img, pic, 860, 0.5, 0.32, credit)
     _chrome(img, item.get("league") or card.get("tag"), item.get("source") or card.get("source"))
     d = ImageDraw.Draw(img)
 
@@ -278,6 +376,9 @@ def _football(card, item, path):
 def _cricket(card, item, path):
     img = _base()
     h, a = item["home"], item["away"]
+    fh, fa = media.flag(h.get("name")), media.flag(a.get("name"))
+    if fh and fa:
+        _hero(img, _flag_split(fh, fa, 760), 760, 0.5, 0.55)
     hn, an = card.get("home_bn") or h["name"], card.get("away_bn") or a["name"]
     _chrome(img, card.get("tag") or item.get("league"), item.get("source") or card.get("source"))
     d = ImageDraw.Draw(img)
@@ -289,7 +390,7 @@ def _cricket(card, item, path):
         y0 = top + i * 190
         _panel(img, [M, y0, W - M, y0 + 166], r=28)
         d = ImageDraw.Draw(img)
-        img.alpha_composite(_badge(team, 106), (M + 30, y0 + 30))
+        img.alpha_composite(_emblem(team, 106), (M + 30, y0 + 30))
         fn = fit(name, F_BOLD, 44, 420, 1, 30)
         d.text((M + 160, y0 + 50), name, font=fn, fill=WHITE)
         sc = clean(team.get("score") or "")
@@ -319,11 +420,14 @@ def _cricket(card, item, path):
 
 def _editorial(card, item, path):
     img = _base()
-    date_text = None
-    _chrome(img, card.get("tag"), item.get("source") or card.get("source"), date_text)
+    got = media.wiki_photo(item.get("photo_of")) if item.get("photo_of") else None
+    y = 236
+    if got:
+        _hero(img, got[0], 700, 0.22, 0.15, got[1])
+        y = 540
+    _chrome(img, card.get("tag"), item.get("source") or card.get("source"))
     d = ImageDraw.Draw(img)
     lines = [(clean(t), s) for t, s in (card.get("lines") or []) if clean(t)]
-    y = 236
     # kicker (first white line when the card has 3 lines, e.g. a date in history posts)
     if len(lines) >= 3 and lines[0][1] == "w":
         d.text((M + 34, y), lines[0][0], font=F_BOLD(34), fill=MUTED)

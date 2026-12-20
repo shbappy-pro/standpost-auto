@@ -53,7 +53,7 @@ def parse_football(ev, league_name, league_code=None):
 
     def team(x):
         t = x["team"]
-        return {"name": t["displayName"], "abbr": t.get("abbreviation"),
+        return {"name": t["displayName"], "abbr": t.get("abbreviation"), "crest": t.get("logo"),
                 "colors": ["#" + t["color"]] if t.get("color") else [],
                 "alt": "#" + t["alternateColor"] if t.get("alternateColor") else None,
                 "score": x.get("score"), "winner": x.get("winner")}
@@ -107,13 +107,14 @@ def parse_fd(m):
 
     def team(t, side):
         return {"name": clean_team(t.get("name")), "short": t.get("shortName"), "abbr": t.get("tla"),
+                "crest": t.get("crest"),
                 "colors": [], "score": ft.get(side) if kind == "result" else None,
                 "winner": sc.get("winner") == ("HOME_TEAM" if side == "home" else "AWAY_TEAM")}
 
     item = {"id": f"fd-{m['id']}-{kind}", "sport": "football", "league": FD_LEAGUES.get(code, code),
             "league_code": code, "kind": kind, "date_utc": m.get("utcDate"), "status": st,
             "stage": m.get("stage"), "home": team(m["homeTeam"], "home"), "away": team(m["awayTeam"], "away"),
-            "goals": [], "source": "football-data.org"}
+            "goals": [], "source": "football-data.org", "venue": m.get("venue")}
     if sc.get("duration") == "EXTRA_TIME":
         item["note"] = "অতিরিক্ত সময়ে"
     elif sc.get("duration") == "PENALTY_SHOOTOUT" and pens.get("home") is not None:
@@ -151,7 +152,7 @@ def parse_cricket(ev, league_name):
 
     def team(x):
         t = x["team"]
-        return {"name": t["displayName"], "abbr": t.get("abbreviation"),
+        return {"name": t["displayName"], "abbr": t.get("abbreviation"), "crest": t.get("logo"),
                 "colors": ["#" + t["color"]] if t.get("color") else [],
                 "score": x.get("score"), "winner": str(x.get("winner")).lower() == "true"}
 

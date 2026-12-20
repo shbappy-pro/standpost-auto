@@ -397,6 +397,10 @@ def make_one(it, cfg, state, args):
         media = base + ".mp4"
         print(f"  video: {media} ({seconds:.1f}s)")
     else:
+        text = " ".join([it.get("title", ""), it.get("summary", "")] + list(it.get("players") or []))
+        stars = mentions(text, cfg.get("star_players", []))
+        if stars:
+            it["photo_of"] = cfg.get("player_wiki", {}).get(stars[0], stars[0])
         media = poster.render(card, it, base + ".jpg")
         print(f"  image: {media}")
     save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo, "report": report})
