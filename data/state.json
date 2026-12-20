@@ -35,7 +35,13 @@
   "news-bbcsport-ck1wrrvxx89eo": "2026-12-18T18:49:12.297314+00:00",
   "fd-560696-upcoming": "2026-12-19T13:04:28.783535+00:00",
   "fd-564791-upcoming": "rejected",
-  "fd-560700-upcoming": "2026-12-19T13:07:36.329277+00:00"
+  "fd-560700-upcoming": "2026-12-19T13:07:36.329277+00:00",
+  "fd-560696-result": "rejected",
+  "news-bbcsport-ck868ee7wx5no": "rejected",
+  "news-skysports-559601": "2026-12-20T02:02:57.722869+00:00",
+  "news-espncricinfo-1567719.html": "rejected",
+  "news-espncricinfo-1567721.html": "rejected",
+  "fd-560695-result": "rejected"
  },
  "log": [
   {
@@ -109,8 +115,21 @@
    "time": "2026-12-19T13:07:36.329277+00:00",
    "posted": false,
    "date": "2026-12-19"
+  },
+  {
+   "id": "news-skysports-559601",
+   "time": "2026-12-20T02:02:57.722869+00:00",
+   "posted": false,
+   "date": "2026-12-20"
   }
  ],
  "tg_offset": 0,
- "seen": {}
+ "seen": {
+  "fd-564791-result": "0-2",
+  "fd-560700-result": "2-1",
+  "fd-564793-result": "3-0",
+  "fd-558479-result": "1-1",
+  "fd-558481-result": "0-3",
+  "fd-564797-result": "4-0"
+ }
 }
