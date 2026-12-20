@@ -335,7 +335,7 @@ def run(args):
 
 
 def make_one(it, cfg, state, args):
-    from standpost import telegram, verify, video, voice
+    from standpost import poster, telegram, verify, video, voice
     title = it.get("title") or (it.get("home", {}).get("name", "") + " v " + it.get("away", {}).get("name", ""))
     print(f"\n>> {it['kind']} {it['id']}  {title}")
 
@@ -397,7 +397,7 @@ def make_one(it, cfg, state, args):
         media = base + ".mp4"
         print(f"  video: {media} ({seconds:.1f}s)")
     else:
-        media = video.image_post(card, base + ".jpg")
+        media = poster.render(card, it, base + ".jpg")
         print(f"  image: {media}")
     save_json(base + ".json", {"card": card, "caption": caption, "voiceover": vo, "report": report})
     print("  caption:\n" + "\n".join("    " + l for l in caption.splitlines()))

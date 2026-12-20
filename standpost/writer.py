@@ -237,6 +237,7 @@ def write(item):
     if kind in ("result", "upcoming"):
         h, a = item["home"], item["away"]
         hn, an = txt.get("home_bn") or bn_name(h["name"]), txt.get("away_bn") or bn_name(a["name"])
+        card["home_bn"], card["away_bn"] = hn, an
         if kind == "upcoming":
             tm, day = dhaka_time(item["date_utc"])
             card["lines"] = [[f"{hn} বনাম {an}", "w"], [tm, "g"], [f"{day} • বাংলাদেশ সময়", "w"]]
