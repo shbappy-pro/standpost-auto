@@ -468,7 +468,17 @@ if __name__ == "__main__":
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--approvals-only", action="store_true", help="only post reels approved on Telegram")
     ap.add_argument("--check", action="store_true", help="check the Facebook token and exit")
+    ap.add_argument("--tg-debug", action="store_true", help="show Telegram webhook / queued updates and exit")
     a = ap.parse_args()
+    if a.tg_debug:
+        from standpost import telegram
+        info = telegram._api("getWebhookInfo")
+        print("webhook set:", bool(info.get("url")), "| host:", (info.get("url") or "").split("/")[2:3],
+              "| pending updates:", info.get("pending_update_count"), "| last error:", info.get("last_error_message"))
+        if not info.get("url"):
+            ups = telegram._api("getUpdates", data={"offset": 0, "timeout": 0})
+            print("queued updates:", len(ups), [list(u.keys())[1] for u in ups][:10])
+        sys.exit(0)
     if a.check:
         from standpost import facebook, telegram
         try:
