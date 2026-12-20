@@ -61,7 +61,11 @@
   "news-bbcsport-c5kgg2nlpw38o": "rejected",
   "news-bbcsport-cmkggw12wrzpo": "2026-12-20T18:04:22.063155+00:00",
   "fd-564795-result": "2026-12-20T18:08:36.650790+00:00",
-  "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test": "2026-12-20T18:09:04.405770+00:00"
+  "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test": "2026-12-20T18:09:04.405770+00:00",
+  "news-bbcsport-ckj00827ge0do": "rejected",
+  "fd-560697-result": "rejected",
+  "fd-560693-result": "2026-12-20T18:23:53.326057+00:00",
+  "fd-560694-result": "2026-12-20T18:24:02.898493+00:00"
  },
  "log": [
   {
@@ -193,6 +197,18 @@
   {
    "id": "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test",
    "time": "2026-12-20T18:09:04.405770+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "fd-560693-result",
+   "time": "2026-12-20T18:23:53.326057+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "fd-560694-result",
+   "time": "2026-12-20T18:24:02.898493+00:00",
    "posted": true,
    "date": "2026-12-21"
   }
