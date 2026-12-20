@@ -51,7 +51,8 @@
   "news-skysports-559594": "rejected",
   "news-skysports-south-africa-vs-england-first-test-day-four-highlights": "rejected",
   "news-skysports-575843": "rejected",
-  "news-skysports-charlton-0-3-arsenal-wsl-highlights": "2026-12-20T15:02:17.264825+00:00"
+  "news-skysports-charlton-0-3-arsenal-wsl-highlights": "2026-12-20T15:02:17.264825+00:00",
+  "news-bbcsport-cmz773q30djlo": "2026-12-20T15:29:09.774561+00:00"
  },
  "log": [
   {
@@ -155,6 +156,12 @@
    "time": "2026-12-20T15:02:17.264825+00:00",
    "posted": false,
    "date": "2026-12-20"
+  },
+  {
+   "id": "news-bbcsport-cmz773q30djlo",
+   "time": "2026-12-20T15:29:09.774561+00:00",
+   "posted": true,
+   "date": "2026-12-20"
   }
  ],
  "tg_offset": 0,
@@ -164,7 +171,8 @@
   "fd-564793-result": "3-0",
   "fd-558479-result": "1-1",
   "fd-558481-result": "0-3",
-  "fd-564797-result": "4-0"
+  "fd-564797-result": "4-0",
+  "fd-564795-result": "3-2"
  },
  "pending": {
   "fd-560699-upcoming": {
