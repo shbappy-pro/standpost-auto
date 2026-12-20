@@ -1,17 +1,23 @@
 """Bangla voice-over for the auto reels.
 
-1. ElevenLabs (the same voice as the story videos) when ELEVENLABS_API_KEY and
-   ELEVENLABS_VOICE_ID are set, up to a monthly character limit (config.json).
-2. Otherwise, or if ElevenLabs fails / runs out of credit: free Microsoft Edge TTS.
+1. ElevenLabs (Snigdha) only if ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID are set, within a monthly limit.
+2. Google Gemini TTS, voice "Leda", told to speak warm Dhaka-accent Bangla (free tier, GEMINI_API_KEY).
+3. If both fail: free Microsoft Edge TTS (Nabanita, soft).
 """
 import asyncio
+import base64
 import datetime as dt
 import os
 import subprocess
 
 import requests
 
-VOICE = os.environ.get("TTS_VOICE") or "bn-BD-PradeepNeural"  # or bn-BD-NabanitaNeural (female)
+VOICE = os.environ.get("TTS_VOICE") or "bn-BD-NabanitaNeural"
+GEMINI_VOICE = os.environ.get("GEMINI_VOICE") or "Leda"
+GEMINI_TTS_MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+STYLE = ("Read this in natural Bangladeshi Bangla (Dhaka accent, not Kolkata, no English accent), "
+         "like a warm, expressive female sports presenter on Bangladeshi TV - emotional and engaging, "
+         "clear pronunciation, natural pauses:\n\n")
 EL_MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
 
 
@@ -39,6 +45,42 @@ def _elevenlabs(text, out_path):
     return True
 
 
+def _gemini(text, out_path):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return False
+    body = {"contents": [{"parts": [{"text": STYLE + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}}}
+    for model in GEMINI_TTS_MODELS:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=120)
+        except requests.RequestException as e:
+            print(f"  Gemini TTS {model}: {type(e).__name__}")
+            continue
+        if r.status_code != 200:
+            print(f"  Gemini TTS {model}: HTTP {r.status_code} {r.text[:120]!r}")
+            continue
+        try:
+            part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+        except (KeyError, IndexError):
+            continue
+        raw = out_path + ".pcm"
+        with open(raw, "wb") as fh:
+            fh.write(base64.b64decode(part["data"]))
+        rate = "24000"
+        m = __import__("re").search(r"rate=(\d+)", part.get("mimeType", ""))
+        if m:
+            rate = m.group(1)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", rate, "-ac", "1", "-i", raw,
+                        "-b:a", "160k", out_path], check=True)
+        os.remove(raw)
+        print(f"  voice: Gemini {model} / {GEMINI_VOICE}")
+        return True
+    return False
+
+
 def make_voice(text, out_path, state=None, cfg=None):
     """Returns (voice_mp3_path, seconds) or (None, 0) if voice-over is off or fails."""
     if not text or os.environ.get("VOICEOVER", "on") == "off":
@@ -57,10 +99,15 @@ def make_voice(text, out_path, state=None, cfg=None):
         except Exception as e:  # noqa: BLE001
             print("  ElevenLabs error, using Microsoft voice:", e)
     elif os.environ.get("ELEVENLABS_API_KEY"):
-        print(f"  ElevenLabs monthly limit reached ({used}/{limit}) - using Microsoft voice")
+        print(f"  ElevenLabs monthly limit reached ({used}/{limit})")
+    try:
+        if _gemini(text, out_path):
+            return out_path, duration(out_path)
+    except Exception as e:  # noqa: BLE001
+        print("  Gemini TTS error:", e)
     try:
         import edge_tts
-        asyncio.run(edge_tts.Communicate(text, VOICE, rate="+6%").save(out_path))
+        asyncio.run(edge_tts.Communicate(text, VOICE, rate="-4%", pitch="-3Hz").save(out_path))
         print("  voice: Microsoft", VOICE)
         return out_path, duration(out_path)
     except Exception as e:  # noqa: BLE001
