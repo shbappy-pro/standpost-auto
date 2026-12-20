@@ -59,7 +59,9 @@
   "news-skysports-goal-c-tzolis-7-arsenal-1-0-manchester-utd": "rejected",
   "news-bbcsport-ckx22e43vdl7o": "rejected",
   "news-bbcsport-c5kgg2nlpw38o": "rejected",
-  "news-bbcsport-cmkggw12wrzpo": "2026-12-20T18:04:22.063155+00:00"
+  "news-bbcsport-cmkggw12wrzpo": "2026-12-20T18:04:22.063155+00:00",
+  "fd-564795-result": "2026-12-20T18:08:36.650790+00:00",
+  "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test": "2026-12-20T18:09:04.405770+00:00"
  },
  "log": [
   {
@@ -181,6 +183,18 @@
    "time": "2026-12-20T18:04:22.063155+00:00",
    "posted": true,
    "date": "2026-12-21"
+  },
+  {
+   "id": "fd-564795-result",
+   "time": "2026-12-20T18:08:36.650790+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test",
+   "time": "2026-12-20T18:09:04.405770+00:00",
+   "posted": true,
+   "date": "2026-12-21"
   }
  ],
  "tg_offset": 0,
@@ -191,7 +205,11 @@
   "fd-558479-result": "1-1",
   "fd-558481-result": "0-3",
   "fd-564797-result": "4-0",
-  "fd-564795-result": "3-2"
+  "fd-564795-result": "3-2",
+  "fd-560694-result": "2-1",
+  "fd-560697-result": "2-2",
+  "fd-560693-result": "4-0",
+  "fd-564794-result": "0-2"
  },
  "pending": {
   "fd-560699-upcoming": {
