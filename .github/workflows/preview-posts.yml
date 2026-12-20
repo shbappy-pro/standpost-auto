@@ -19,6 +19,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 libfribidi0 libharfbuzz0b libcairo2
       - run: pip install -q -r requirements.txt
       - run: python scripts/preview_posts.py /tmp/previews
+      - run: python scripts/voice_samples.py /tmp/previews/voices
       - name: Save to the previews branch
         run: |
           cd /tmp/previews
