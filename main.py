@@ -395,6 +395,8 @@ def make_one(it, cfg, state, args):
     is_reel = fmt == "reel" or (fmt == "auto" and reason is not None)
     report = report + ["🎬 রিল: " + reason if reason else ("🎬 রিল" if is_reel else "🖼️ ছবির পোস্ট (সাধারণ খবর)")]
     base = os.path.join(OUT, re.sub(r"[^\w-]", "_", it["id"]))
+    if is_reel and not args.no_voice and "AI দিয়ে তৈরি" not in caption:
+        caption = caption.rstrip() + "\n\n🎙️ ভয়েসওভার AI দিয়ে তৈরি"
     if is_reel:
         vpath, vsec = voice.make_voice(vo, base + ".voice.mp3", state, cfg) if not args.no_voice else (None, 0)
         seconds = video.render(card, base + ".mp4", voice_path=vpath, voice_seconds=vsec)

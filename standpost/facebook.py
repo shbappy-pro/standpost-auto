@@ -18,8 +18,9 @@ def _check(r):
     return r.json()
 
 
-def publish_reel(video_path, description, mode="publish", schedule_unix=None):
-    """mode: publish | draft | schedule. Returns the video id."""
+def publish_reel(video_path, description, mode="publish", schedule_unix=None, ai_label=True):
+    """mode: publish | draft | schedule. Returns the video id.
+    ai_label: Meta requires the "AI info" label on reels narrated with a realistic AI voice."""
     page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
     start = _check(requests.post(f"{GRAPH}/{page}/video_reels",
                                  data={"upload_phase": "start", "access_token": token}, timeout=60))
@@ -37,7 +38,20 @@ def publish_reel(video_path, description, mode="publish", schedule_unix=None):
         finish["scheduled_publish_time"] = str(int(schedule_unix))
     else:
         finish["video_state"] = "PUBLISHED"
-    _check(requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60))
+    if ai_label:
+        finish["is_ai_generated"] = "true"
+    r = requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60)
+    if r.status_code >= 400 and ai_label and "is_ai_generated" in r.text:
+        print("  AI label not accepted by this API version - publishing without it; add it in the app")
+        finish.pop("is_ai_generated")
+        r = requests.post(f"{GRAPH}/{page}/video_reels", data=finish, timeout=60)
+    _check(r)
+    if ai_label:
+        try:  # second way Meta documents for video labels; harmless if already set
+            requests.post(f"{GRAPH}/{vid}", data={"video_labels": '["LABELED_AI_GENERATED"]',
+                                                   "access_token": token}, timeout=30)
+        except requests.RequestException:
+            pass
     # wait for processing so failures show up in the log
     for _ in range(30):
         st = _check(requests.get(f"{GRAPH}/{vid}", params={"fields": "status", "access_token": token}, timeout=30))
