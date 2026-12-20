@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get install -y -q libraqm0 >/dev/null 2>&1 || true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 libfribidi0 libharfbuzz0b libcairo2
       - run: pip install -q -r requirements.txt
       - run: python scripts/preview_posts.py /tmp/previews
       - name: Save to the previews branch
