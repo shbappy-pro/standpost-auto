@@ -52,7 +52,14 @@
   "news-skysports-south-africa-vs-england-first-test-day-four-highlights": "rejected",
   "news-skysports-575843": "rejected",
   "news-skysports-charlton-0-3-arsenal-wsl-highlights": "2026-12-20T15:02:17.264825+00:00",
-  "news-bbcsport-cmz773q30djlo": "2026-12-20T15:29:09.774561+00:00"
+  "news-bbcsport-cmz773q30djlo": "2026-12-20T15:29:09.774561+00:00",
+  "news-skysports-goal-b-fernandes-52-arsenal-3-2-manchester-utd": "rejected",
+  "news-skysports-goal-b-fernandes-pen-arsenal-2-1-manchester-utd": "rejected",
+  "news-skysports-goal-p-hincapie-32-arsenal-2-0-manchester-utd": "2026-12-20T18:03:39.929975+00:00",
+  "news-skysports-goal-c-tzolis-7-arsenal-1-0-manchester-utd": "rejected",
+  "news-bbcsport-ckx22e43vdl7o": "rejected",
+  "news-bbcsport-c5kgg2nlpw38o": "rejected",
+  "news-bbcsport-cmkggw12wrzpo": "2026-12-20T18:04:22.063155+00:00"
  },
  "log": [
   {
@@ -162,6 +169,18 @@
    "time": "2026-12-20T15:29:09.774561+00:00",
    "posted": true,
    "date": "2026-12-20"
+  },
+  {
+   "id": "news-skysports-goal-p-hincapie-32-arsenal-2-0-manchester-utd",
+   "time": "2026-12-20T18:03:39.929975+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "news-bbcsport-cmkggw12wrzpo",
+   "time": "2026-12-20T18:04:22.063155+00:00",
+   "posted": true,
+   "date": "2026-12-21"
   }
  ],
  "tg_offset": 0,
