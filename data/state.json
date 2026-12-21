@@ -74,7 +74,15 @@
   "news-bbcsport-c6744jql9z4eo": "2026-12-21T01:05:39.093989+00:00",
   "news-espncricinfo-1567875.html": "rejected",
   "fd-560701-upcoming": "2026-12-21T15:15:21.424726+00:00",
-  "news-skysports-ive-updates-and-latest-on-deals-signings-loans-and-contracts": "2026-12-21T16:07:42.542653+00:00"
+  "news-skysports-ive-updates-and-latest-on-deals-signings-loans-and-contracts": "2026-12-21T16:07:42.542653+00:00",
+  "news-bbcsport-cwp99rp8emgzo": "rejected",
+  "news-bbcsport-cvp86877252eo": "rejected",
+  "news-bbcsport-cmdxx6kdr9p7o": "rejected",
+  "news-bbcsport-c6177gn1ppw9o": "rejected",
+  "news-bbcsport-c39wwjej42jjo": "rejected",
+  "news-bbcsport-c6p99rexd8kvo": "rejected",
+  "news-skysports-tel-fully-supports-british-players-wanting-to-play-for-india": "rejected",
+  "news-skysports-south-africa-analysed-by-michael-atherton-and-james-anderson": "2026-12-21T17:08:38.321072+00:00"
  },
  "log": [
   {
@@ -242,6 +250,12 @@
   {
    "id": "news-skysports-ive-updates-and-latest-on-deals-signings-loans-and-contracts",
    "time": "2026-12-21T16:07:42.542653+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "news-skysports-south-africa-analysed-by-michael-atherton-and-james-anderson",
+   "time": "2026-12-21T17:08:38.321072+00:00",
    "posted": true,
    "date": "2026-12-21"
   }
