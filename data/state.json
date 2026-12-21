@@ -73,7 +73,8 @@
   "news-bbcsport-cvgll2n49dwyo": "rejected",
   "news-bbcsport-c6744jql9z4eo": "2026-12-21T01:05:39.093989+00:00",
   "news-espncricinfo-1567875.html": "rejected",
-  "fd-560701-upcoming": "2026-12-21T15:15:21.424726+00:00"
+  "fd-560701-upcoming": "2026-12-21T15:15:21.424726+00:00",
+  "news-skysports-ive-updates-and-latest-on-deals-signings-loans-and-contracts": "2026-12-21T16:07:42.542653+00:00"
  },
  "log": [
   {
@@ -235,6 +236,12 @@
   {
    "id": "fd-560701-upcoming",
    "time": "2026-12-21T15:15:21.424726+00:00",
+   "posted": true,
+   "date": "2026-12-21"
+  },
+  {
+   "id": "news-skysports-ive-updates-and-latest-on-deals-signings-loans-and-contracts",
+   "time": "2026-12-21T16:07:42.542653+00:00",
    "posted": true,
    "date": "2026-12-21"
   }
