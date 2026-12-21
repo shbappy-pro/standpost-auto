@@ -114,7 +114,7 @@ def send_posted(post_id, title, report, is_reel):
     """After an automatic post: a short note with the Facebook link and a delete button."""
     chat = os.environ["TELEGRAM_CHAT_ID"]
     pid = str(post_id)
-    link = f"https://www.facebook.com/{pid}" if "_" in pid else f"https://www.facebook.com/reel/{pid}"
+    link = (f"https://www.facebook.com/{pid.split('_')[0]}/posts/{pid.split('_')[1]}" if "_" in pid else f"https://www.facebook.com/reel/{pid}")
     text = (("🎬" if is_reel else "🖼️") + f" অটো পোস্ট হয়েছে: {title}\n{link}\n\n🔎 যাচাই রিপোর্ট:\n"
             + "\n".join(report)[:3000] + "\n\nভুল থাকলে নিচের বাটনে চাপুন, সাথে সাথে Facebook থেকে মুছে যাবে।")
     buttons = {"inline_keyboard": [[{"text": "🗑️ Facebook থেকে মুছে দিন", "callback_data": f"del|{pid}"[:64]}]]}

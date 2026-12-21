@@ -310,6 +310,21 @@ def run(args):
     if left_today <= 0 and not args.force:
         print("Daily limit reached (posted + waiting for approval).")
         return 0
+    # keep the day spread out: a cap for the night hours, and a minimum gap between posts
+    todays = [x for x in state["log"] if x["date"] == today]
+    n0, n1 = cfg.get("night_hours_dhaka", [0, 9])
+    if not args.force and n0 <= dhaka.hour < n1:
+        night = [x for x in todays if n0 <= parse_time(x["time"]).astimezone(DHAKA).hour < n1]
+        if len(night) >= cfg.get("max_night_posts", 3):
+            print(f"Night limit reached ({len(night)} posts before {n1}:00) - saving the rest of today's posts for the day.")
+            return 0
+    gap = cfg.get("min_minutes_between_posts", 25)
+    if todays and not args.force:
+        last = max(parse_time(x["time"]) for x in todays)
+        mins = (now - last).total_seconds() / 60
+        if mins < gap:
+            print(f"Last post {mins:.0f} min ago - waiting {gap} min between posts.")
+            return 0
 
     items = load_json(args.fixtures, []) if args.fixtures else collect(cfg)
     h = history_item(cfg, state)
