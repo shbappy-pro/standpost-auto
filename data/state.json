@@ -82,7 +82,10 @@
   "news-bbcsport-c39wwjej42jjo": "rejected",
   "news-bbcsport-c6p99rexd8kvo": "rejected",
   "news-skysports-tel-fully-supports-british-players-wanting-to-play-for-india": "rejected",
-  "news-skysports-south-africa-analysed-by-michael-atherton-and-james-anderson": "2026-12-21T17:08:38.321072+00:00"
+  "news-skysports-south-africa-analysed-by-michael-atherton-and-james-anderson": "2026-12-21T17:08:38.321072+00:00",
+  "news-skysports-wsl-news-transfers-rumours-gossip-and-womens-football-latest": "rejected",
+  "news-skysports--they-seek-to-turn-failing-womens-super-league-season-around": "rejected",
+  "news-espncricinfo-1567916.html": "2026-12-21T18:08:28.765421+00:00"
  },
  "log": [
   {
@@ -258,6 +261,12 @@
    "time": "2026-12-21T17:08:38.321072+00:00",
    "posted": true,
    "date": "2026-12-21"
+  },
+  {
+   "id": "news-espncricinfo-1567916.html",
+   "time": "2026-12-21T18:08:28.765421+00:00",
+   "posted": true,
+   "date": "2026-12-22"
   }
  ],
  "tg_offset": 0,
