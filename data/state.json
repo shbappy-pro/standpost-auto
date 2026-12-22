@@ -87,7 +87,9 @@
   "news-skysports--they-seek-to-turn-failing-womens-super-league-season-around": "rejected",
   "news-espncricinfo-1567916.html": "2026-12-21T18:08:28.765421+00:00",
   "news-skysports-559598": "rejected",
-  "news-espncricinfo-1567936.html": "rejected"
+  "news-espncricinfo-1567936.html": "rejected",
+  "fd-560701-result": "rejected",
+  "news-bbcsport-cx7vv5vzr7reo": "2026-12-22T01:03:47.515015+00:00"
  },
  "log": [
   {
@@ -269,6 +271,12 @@
    "time": "2026-12-21T18:08:28.765421+00:00",
    "posted": true,
    "date": "2026-12-22"
+  },
+  {
+   "id": "news-bbcsport-cx7vv5vzr7reo",
+   "time": "2026-12-22T01:03:47.515015+00:00",
+   "posted": true,
+   "date": "2026-12-22"
   }
  ],
  "tg_offset": 0,
@@ -285,7 +293,8 @@
   "fd-560693-result": "4-0",
   "fd-564794-result": "0-2",
   "fd-560699-result": "3-2",
-  "fd-564796-result": "0-3"
+  "fd-564796-result": "0-3",
+  "fd-564788-result": "2-1"
  },
  "pending": {}
 }
