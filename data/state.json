@@ -114,7 +114,10 @@
   "news-skysports-real-concerns-and-are-not-nfl-powerhouses-says-neil-reynolds": "rejected",
   "news-skysports-s-one-of-the-most-fun-players-to-watch-in-the-premier-league": "2026-12-22T14:19:53.705744+00:00",
   "news-skysports-senal-bottom-of-the-pile-in-sky-sports-wsl-mid-season-grades": "rejected",
-  "news-skysports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games": "2026-12-22T16:30:29.253920+00:00"
+  "news-skysports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games": "2026-12-22T16:30:29.253920+00:00",
+  "news-skysports--targets-as-united-consider-january-move-for-al-ahli-forward": "rejected",
+  "news-bbcsport-c63rrl4p4zlyo": "rejected",
+  "news-skysports-cord-womens-goalscorer-rejoins-on-three-and-a-half-year-deal": "2026-12-22T17:21:46.281383+00:00"
  },
  "log": [
   {
@@ -360,6 +363,12 @@
   {
    "id": "news-skysports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games",
    "time": "2026-12-22T16:30:29.253920+00:00",
+   "posted": true,
+   "date": "2026-12-22"
+  },
+  {
+   "id": "news-skysports-cord-womens-goalscorer-rejoins-on-three-and-a-half-year-deal",
+   "time": "2026-12-22T17:21:46.281383+00:00",
    "posted": true,
    "date": "2026-12-22"
   }
