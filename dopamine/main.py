@@ -303,13 +303,20 @@ def run_clip(state, cfg, file_id, kind, note, dry):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--force", choices=["image", "reel"])
+    ap.add_argument("--force", choices=["image", "reel", "check"])
     ap.add_argument("--clip-file")
     ap.add_argument("--clip-kind", default="video")
     ap.add_argument("--clip-note", default="")
     args = ap.parse_args()
     cfg = load(CFG, {})
     state = load(STATE, {"log": []})
+    if args.force == "check":
+        with dd_page():
+            rep = facebook.check_report()
+        print(rep)
+        if telegram.enabled():
+            telegram.notify("💿 Dopamine Disk টোকেন যাচাই:\n" + rep)
+        return 0
     if args.clip_file:
         try:
             run_clip(state, cfg, args.clip_file, args.clip_kind, args.clip_note, args.dry_run)
