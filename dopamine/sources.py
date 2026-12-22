@@ -17,7 +17,7 @@ def _strip(s):
     return re.sub(r"<[^>]+>", "", s or "").strip()
 
 
-def looks_right(img, subject):
+def looks_right(img, subject, strict=False):
     """Ask Gemini (vision) whether the photo shows the whole subject clearly - not a close-up part,
     not a diagram, no big text. Returns True when unsure (no key / error)."""
     key = os.environ.get("GEMINI_API_KEY")
@@ -51,7 +51,8 @@ def looks_right(img, subject):
             return ok
         except Exception as e:  # noqa: BLE001
             print("   vision check error:", str(e)[:80])
-    return True
+    print("   vision check unavailable ->", "reject" if strict else "accept")
+    return not strict
 
 
 def video_looks_right(path, subject):
@@ -60,7 +61,7 @@ def video_looks_right(path, subject):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3", "-i", path, "-frames:v", "1", frame])
     if not os.path.exists(frame):
         return False
-    return looks_right(Image.open(frame).convert("RGB"), subject)
+    return looks_right(Image.open(frame).convert("RGB"), subject, strict=True)
 
 
 def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
@@ -76,8 +77,6 @@ def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
         print(f"  commons video search failed ({query}): {e}")
         return None
     print(f"  commons video '{query}': {len(pages)} results")
-    if not pages and len(query.split()) > 2:
-        return commons_video(" ".join(query.split()[:2]), used, rnd, max_mb, subject, checks)
     rnd.shuffle(pages)
     for p in pages:
         vi = (p.get("videoinfo") or [{}])[0]

@@ -40,9 +40,7 @@ def overlay(card, path, when=None):
             d.text((84, y), line, font=sf, fill=(70, 45, 30))
             y += int(sf.size * 1.45)
         d.rectangle((60, y0 + 4, 66, y - 8), fill=MAROON)
-    if card.get("source"):
-        src = "সোর্স: " + card["source"]
-        d.text((60, TOP - 52), src[:80], font=BN_B(26), fill=(120, 95, 75))
+
     # torn-edge shadow under the card
     sh = Image.new("RGBA", (W, 40), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle((0, 0, W, 14), fill=(0, 0, 0, 120))
@@ -52,12 +50,14 @@ def overlay(card, path, when=None):
     d.rectangle((0, by, W, H), fill=MAROON + (255,))
     d.rectangle((0, by, W, by + 8), fill=MUSTARD + (255,))
     q = card.get("question") or "আপনার স্মৃতি কমেন্টে লিখুন"
-    qf, ql = _fit(d, q, BN_B, W - 140, 2, 44, 32)
-    yy = by + 46
+    qf, ql = _fit(d, q, BN_B, W - 140, 2, 42, 32)
+    yy = by + 36
     for line in ql:
         d.text((W // 2, yy + qf.size * 0.6), line, font=qf, fill=CREAM, anchor="mm")
         yy += int(qf.size * 1.4)
-    d.text((W // 2, H - 58), "Where Memories Play Again  •  fb.com/DopamineDisk", font=TYPE(28),
+    if card.get("source"):
+        d.text((W // 2, H - 96), ("সোর্স: " + card["source"])[:70], font=BN_B(26), fill=(240, 205, 170), anchor="mm")
+    d.text((W // 2, H - 50), "Where Memories Play Again  •  fb.com/DopamineDisk", font=TYPE(28),
            fill=(240, 200, 160), anchor="mm")
     img.save(path)
     return path
