@@ -33,8 +33,7 @@ def write(topic=None, fact=None, clip_note=None):
     else:
         brief = f"বিষয়: {topic['topic']}। এটা সবার পরিচিত সাধারণ স্মৃতি — নির্দিষ্ট তথ্য ছাড়াই আবেগ দিয়ে লেখো।"
     body = {"contents": [{"parts": [{"text": RULES + "\n\n" + brief}]}],
-            "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json",
-                                 "thinkingConfig": {"thinkingBudget": 0}}}
+            "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}
     try:
         out = json.loads(gemini_call(key, body))
         if isinstance(out, list):

@@ -132,21 +132,23 @@ def run_image(state, rnd, today, dry):
 def run_reel(state, rnd, today, dry):
     topics = load(os.path.join(HERE, "topics.json"), [])
     recent = state.get("used_topics", [])[-25:]
-    t = next((x for x in rnd.sample(topics, len(topics)) if x["id"] not in recent), topics[0])
-    footage, credit = None, ""
-    clip = sources.pexels_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
-    if clip:
-        footage, credit = clip["path"], clip["credit"]
-        state.setdefault("used_videos", []).append(clip["id"])
-    else:
+    footage, credit, t = None, "", None
+    for t in [x for x in rnd.sample(topics, len(topics)) if x["id"] not in recent][:8]:
+        clip = sources.pexels_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
+        if clip:
+            footage, credit = clip["path"], clip["credit"]
+            state.setdefault("used_videos", []).append(clip["id"])
+            break
         ph = sources.commons_photo(t["commons"], set(state.get("used_photos", [])), rnd=rnd)
-        if not ph:
-            raise RuntimeError("no footage")
-        os.makedirs(OUT, exist_ok=True)
-        footage = os.path.join(OUT, "reel_photo.jpg")
-        ph["img"].save(footage, quality=95)
-        credit = ph["credit"]
-        state.setdefault("used_photos", []).append(ph["title"])
+        if ph:
+            os.makedirs(OUT, exist_ok=True)
+            footage = os.path.join(OUT, "reel_photo.jpg")
+            ph["img"].save(footage, quality=95)
+            credit = ph["credit"]
+            state.setdefault("used_photos", []).append(ph["title"])
+            break
+    if not footage:
+        raise RuntimeError("no footage")
     copy = writer.write(topic=t)
     copy["pillar"] = t["pillar"]
     copy["source"] = credit.split(": ", 1)[-1]

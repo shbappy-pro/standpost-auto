@@ -68,6 +68,13 @@ jobs:
           path: output/dopamine/
           retention-days: 3
           if-no-files-found: ignore
+      - name: Save previews (dry runs) to the dd-previews branch
+        if: always() && github.event.inputs.dry_run == 'yes'
+        run: |
+          mkdir -p /tmp/pv && cp output/dopamine/*.jpg output/dopamine/*.mp4 /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b dd-previews
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -qm "previews $(date -u +%F-%H%M)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd-previews
       - name: Save state
         if: always()
         run: |
