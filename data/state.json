@@ -107,7 +107,8 @@
   "news-skysports-new-england-patriots-kansas-city-chiefs-nfl-highlights": "rejected",
   "news-bbcsport-c64gnnegex0lo": "rejected",
   "news-bbcsport-cjr4gy66nn0eo": "rejected",
-  "news-bbcsport-c6wyy9n9ppveo": "rejected"
+  "news-bbcsport-c6wyy9n9ppveo": "rejected",
+  "fd-567385-upcoming": "2026-12-22T11:55:51.185728+00:00"
  },
  "log": [
   {
@@ -329,6 +330,12 @@
   {
    "id": "fd-567383-result",
    "time": "2026-12-22T07:15:49.658787+00:00",
+   "posted": true,
+   "date": "2026-12-22"
+  },
+  {
+   "id": "fd-567385-upcoming",
+   "time": "2026-12-22T11:55:51.185728+00:00",
    "posted": true,
    "date": "2026-12-22"
   }
