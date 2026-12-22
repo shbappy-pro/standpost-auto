@@ -164,9 +164,30 @@ def _dispatch_inputs(workflow, inputs):
     return r.status_code
 
 
+DD_MODE = os.environ.get("LISTENER_MODE") == "dopamine"
+
+
+def dd_status_text():
+    state = _repo_json("dopamine/state.json")
+    now = dt.datetime.now(DHAKA)
+    today = now.strftime("%Y-%m-%d")
+    done = [x for x in state.get("log", []) if x.get("date") == today]
+    lines = [f"💿 Dopamine Disk ({now:%I:%M %p})", f"আজ তৈরি হয়েছে: {len(done)}টা ({', '.join(x['slot'] for x in done) or 'এখনো কিছু না'})",
+             "রোজ: দুপুর ১:৩০ ছবি, রাত ৮:৩০ রিল — অনুমোদনের জন্য এখানে আসবে।",
+             "নিজের ক্লিপ/ছবি পাঠান, ক্যাপশনে: বিষয় | সোর্স। নিজের ডিজাইন হলে শুরুতে ready, এখনই চাইলে now।"]
+    return "\n".join(lines)
+
+
 def _on_text(msg):
     if str(msg.get("chat", {}).get("id")) != str(os.environ.get("TELEGRAM_CHAT_ID")):
         return  # only answer the owner's chat
+    has_media = msg.get("video") or msg.get("photo") or msg.get("document")
+    if not DD_MODE:
+        if has_media:
+            telegram.notify("💿 Dopamine Disk-এর ক্লিপ/ছবি এখন আলাদা bot-এ পাঠান। এই bot শুধু The Stand Post-এর।")
+        else:
+            telegram.notify(status_text())
+        return
     note = msg.get("caption") or ""
     media = None
     if msg.get("video"):
@@ -192,7 +213,7 @@ def _on_text(msg):
                         "ক্যাপশনে লিখুন: বিষয় | সোর্স (যেমন: ৯০ দশকের হরলিক্সের বিজ্ঞাপন | বিটিভি)। "
                         "এখনই পোস্ট চাইলে শেষে now লিখুন।")
         return
-    telegram.notify(status_text())
+    telegram.notify(dd_status_text())
 
 
 def run(minutes=340, autopost_every=15, expiry_hours=8):
@@ -203,12 +224,12 @@ def run(minutes=340, autopost_every=15, expiry_hours=8):
     print(f"Listening on Telegram for {minutes} minutes...")
     while time.time() < end:
         if time.time() >= next_auto:
-            _dispatch("autopost.yml")
-            next_auto = time.time() + autopost_every * 60
-            runs = getattr(run, "_n", 0) + 1
-            run._n = runs
-            if runs % 4 == 1:  # Dopamine Disk checks its slots about once an hour
-                _dispatch("dopamine.yml")
+            if DD_MODE:
+                _dispatch("dopamine.yml")  # Dopamine Disk checks its slots about once an hour
+                next_auto = time.time() + 60 * 60
+            else:
+                _dispatch("autopost.yml")
+                next_auto = time.time() + autopost_every * 60
         try:
             ups = telegram._api("getUpdates", data={"offset": offset, "timeout": 50,
                                                     "allowed_updates": '["callback_query","message"]'})
@@ -233,4 +254,4 @@ def run(minutes=340, autopost_every=15, expiry_hours=8):
         telegram._api("getUpdates", data={"offset": offset, "timeout": 0})
     except Exception:  # noqa: BLE001
         pass
-    _dispatch("telegram-listener.yml")
+    _dispatch("dopamine-listener.yml" if DD_MODE else "telegram-listener.yml")

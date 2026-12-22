@@ -1,0 +1,38 @@
+name: Dopamine Disk bot
+
+# Always-on listener for the Dopamine Disk Telegram bot: ✅/❌/🗑️ buttons, clips you send,
+# and an hourly check of the posting slots. Restarts itself every ~5h40m.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 */6 * * *"
+
+concurrency:
+  group: dopamine-listener
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Listen
+        env:
+          LISTENER_MODE: dopamine
+          TELEGRAM_BOT_TOKEN: ${{ secrets.DD_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DD_FB_PAGE_ID: "1171773739352927"
+          DD_FB_PAGE_TOKEN: ${{ secrets.DD_FB_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "DD_TELEGRAM_BOT_TOKEN secret is missing"; exit 0; fi
+          python -u -c "from standpost import listener; listener.run()"
