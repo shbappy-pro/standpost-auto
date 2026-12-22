@@ -82,6 +82,26 @@ def short_credit(credit):
     return c.split(" / ", 1)[-1] if " / " in c else c
 
 
+CAPTION_HEAD = "📝 ক্যাপশন:"
+
+
+def send_for_review(media, raw, copy, cap, kind):
+    """Approval mode: the finished post + a ✅/❌ choice, and the raw photo + texts to design it yourself."""
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    if raw and os.path.exists(raw):
+        pack = (f"🎨 নিজে ডিজাইন করতে চাইলে (মূল ছবি + লেখা):\n\nশিরোনাম: {copy.get('headline','')}\n"
+                f"উপশিরোনাম: {copy.get('sub','')}\nপ্রশ্ন: {copy.get('question','')}\n\n"
+                "ডিজাইন করে এখানে পাঠান, ক্যাপশনে লিখুন: ready + আপনার ক্যাপশন (এখনই চাইলে now)।")
+        with open(raw, "rb") as fh:
+            telegram._api("sendDocument", data={"chat_id": chat, "caption": pack[:1000]}, files={"document": fh})
+    head = f"💿 Dopamine Disk — অনুমোদনের অপেক্ষায় ({'রিল' if kind == 'reel' else 'ছবি'}):\n{copy.get('headline','')}"
+    msg, _ = telegram._send_media(chat, media, head)
+    buttons = {"inline_keyboard": [[{"text": "✅ পোস্ট করুন", "callback_data": "ddok|1"},
+                                    {"text": "❌ বাদ দিন", "callback_data": "ddno|1"}]]}
+    telegram._api("sendMessage", data={"chat_id": chat, "text": CAPTION_HEAD + "\n\n" + cap[:3800],
+                                       "reply_to_message_id": msg["message_id"], "reply_markup": json.dumps(buttons)})
+
+
 def caption_with_credit(copy, credit):
     cap = copy.get("caption", "").strip()
     if credit:
@@ -130,6 +150,9 @@ def run_image(state, rnd, today, dry):
         fh.write(cap)
     if dry:
         return out, cap
+    if load(CFG, {}).get("approval", True):
+        send_for_review(out, raw, copy, cap, "image")
+        return "review", cap
     with dd_page():
         pid = publish_photo(out, cap)
     notify(pid, copy["headline"], "image")
@@ -171,6 +194,9 @@ def run_reel(state, rnd, today, dry):
         fh.write(cap)
     if dry:
         return out, cap
+    if load(CFG, {}).get("approval", True):
+        send_for_review(out, footage if footage.endswith(".jpg") else None, copy, cap, "reel")
+        return "review", cap
     with dd_page():
         vid = facebook.publish_reel(out, cap, mode="publish", ai_label=bool(vpath))
     notify(vid, copy["headline"], "reel")
@@ -204,10 +230,31 @@ def next_clip_time(state, cfg, now):
 
 def run_clip(state, cfg, file_id, kind, note, dry):
     now = dt.datetime.now(DHAKA)
+    import re
+    ready = bool(re.search(r"(^|\s)(ready|রেডি)(\s|$)", note or "", re.I))
+    note = re.sub(r"(^|\s)(ready|রেডি)(\s|$)", " ", note or "", flags=re.I).strip()
     clip_note, now_flag = parse_note(note)
     os.makedirs(OUT, exist_ok=True)
     ext = ".jpg" if kind == "photo" else ".mp4"
     src_path = telegram.download(file_id, os.path.join(OUT, "clip" + ext))
+    if ready:  # your own finished design: post as it is
+        cap = re.sub(r"(^|\s)(now|এখনই)(\s|$)", " ", note, flags=re.I).strip()
+        if "#DopamineDisk" not in cap:
+            cap += "\n\n#DopamineDisk #নস্টালজিয়া #৯০দশক"
+        when = None if now_flag else next_clip_time(state, cfg, now)
+        if dry:
+            return src_path
+        with dd_page():
+            if kind == "photo":
+                pid = publish_photo(src_path, cap, when.timestamp() if when else None)
+            else:
+                pid = facebook.publish_reel(src_path, cap, mode="schedule" if when else "publish",
+                                            schedule_unix=when.timestamp() if when else None, ai_label=False)
+        if when:
+            state.setdefault("clip_days", []).append(str(when.date()))
+        notify(pid, cap.split("\n")[0][:60], "reel" if kind != "photo" else "image",
+               f"⏰ পোস্ট হবে: {when:%d %b, %I:%M %p}" if when else "✅ এখনই পোস্ট হয়েছে")
+        return pid
     copy = writer.write(clip_note=clip_note)
     copy["pillar"] = "স্মৃতির ঝাঁপি"
     copy["source"] = clip_note["source"] or "সংগৃহীত"

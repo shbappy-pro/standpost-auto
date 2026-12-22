@@ -37,6 +37,32 @@ def _handle(cb, expiry_hours):
         return  # only your own chat can approve
     verdict, _, arg = (cb.get("data") or "").partition("|")
     cb_id, msg_id = cb["id"], msg.get("message_id")
+    if verdict in ("ddok", "ddno"):
+        if verdict == "ddno":
+            telegram.answer(cb_id, "❌ বাদ দেওয়া হলো।", chat, msg_id)
+            return
+        text = msg.get("text") or ""
+        caption = text.split("📝 ক্যাপশন:", 1)[-1].strip()
+        media = msg.get("reply_to_message") or {}
+        telegram._api("answerCallbackQuery", data={"callback_query_id": cb_id, "text": "⏳ পোস্ট হচ্ছে..."})
+        old = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+        try:
+            os.environ["FB_PAGE_ID"] = os.environ.get("DD_FB_PAGE_ID") or "1171773739352927"
+            os.environ["FB_PAGE_TOKEN"] = os.environ.get("DD_FB_PAGE_TOKEN", "")
+            if media.get("photo"):
+                path = telegram.download(media["photo"][-1]["file_id"], os.path.join(OUT, f"dd_{msg_id}.jpg"))
+                pid = facebook.publish_photo(path, caption)
+            elif media.get("video"):
+                path = telegram.download(media["video"]["file_id"], os.path.join(OUT, f"dd_{msg_id}.mp4"))
+                pid = facebook.publish_reel(path, caption, mode="publish")
+            else:
+                raise RuntimeError("ছবি/ভিডিওটা খুঁজে পাওয়া যায়নি")
+            telegram.answer(cb_id, f"✅ Dopamine Disk-এ পোস্ট হয়েছে (id {pid})", chat, msg_id)
+        except Exception as e:  # noqa: BLE001
+            telegram.notify(f"⚠️ Dopamine Disk-এ পোস্ট করা যায়নি: {str(e)[:300]}")
+        finally:
+            os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"] = old[0] or "", old[1] or ""
+        return
     if verdict == "ddel":
         old = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
         try:

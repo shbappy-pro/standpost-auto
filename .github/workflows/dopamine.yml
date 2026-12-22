@@ -39,7 +39,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+      - run: timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg libraqm0 libfribidi0 libharfbuzz0b || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b)
       - run: pip install -q -r requirements.txt
       - name: Run
         env:
