@@ -91,100 +91,81 @@ def _vignette(size, strength=170):
     return ImageOps.invert(m).point(lambda v: v * strength // 255)
 
 
+def _tape(w=150, h=46, angle=0):
+    t = Image.new("RGBA", (w, h), (232, 214, 170, 170))
+    td = ImageDraw.Draw(t)
+    for x in range(0, w, 6):
+        td.line((x, 0, x, h), fill=(255, 255, 255, 18))
+    return t.rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
 def render(card, photo_path, out_path, when=None):
-    """card: {pillar, headline, sub, question}."""
-    when = when or dt.date.today()
+    """Scrapbook page: the whole photo (never cropped) as a taped print, the words on the paper below it."""
     rnd = random.Random(card.get("headline", ""))
-    canvas = Image.new("RGB", (W, H), PAPER)
-
-    # paper texture
-    canvas = _grain(canvas, 30)
-
-    # the photo print, slightly rotated like an album photo
-    pw, ph = 960, 950
-    photo = _film_look(_cover(Image.open(photo_path).convert("RGB"), pw, ph, card.get("focus_y", 0.55)))
-    shade = Image.new("RGB", photo.size, (20, 12, 8))
-    photo = Image.composite(shade, photo, _vignette(photo.size, 120))
-    # dark fade at the top of the photo for the headline
-    fade = Image.linear_gradient("L").resize((pw, ph)).point(lambda v: max(0, 235 - int(v * 1.55)))
-    photo = Image.composite(Image.new("RGB", photo.size, (22, 14, 9)), photo, fade)
-    photo = _grain(photo, 22)
-
-    border = 26
-    print_img = Image.new("RGB", (pw + border * 2, ph + border * 2 + 60), CREAM)
-    print_img.paste(photo, (border, border))
-    pd = ImageDraw.Draw(print_img)
-
-    # film-camera orange date stamp, bottom-right of the photo
-    stamp = f"'{card.get('stamp_year', 95):02d} {when:%m} {when:%d}"
-    sf = _f("SpecialElite.ttf", 40)
-    sx, sy = border + pw - pd.textlength(stamp, font=sf) - 30, border + ph - 66
-    glow = Image.new("RGBA", print_img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).text((sx, sy), stamp, font=sf, fill=STAMP + (200,))
-    glow = glow.filter(ImageFilter.GaussianBlur(4))
-    print_img.paste(glow, (0, 0), glow)
-    pd.text((sx, sy), stamp, font=sf, fill=(255, 176, 90))
-
-    # handwritten-style caption on the white strip
-    if card.get("source"):
-        pd.text((border + 6, border + ph + 18), ("সোর্স: " + card["source"])[:60], font=BN_B(26), fill=(110, 80, 60))
-    else:
-        pd.text((border + 6, border + ph + 12), "Where Memories Play Again", font=LAT(34), fill=(110, 80, 60))
-    handle = "fb.com/DopamineDisk"
-    hf = TYPE(28)
-    pd.text((border + pw - pd.textlength(handle, font=hf), border + ph + 18), handle, font=hf, fill=(120, 90, 70))
-
-    # shadow + rotation
-    angle = rnd.uniform(-1.6, 1.6)
-    rot = print_img.convert("RGBA").rotate(angle, resample=Image.BICUBIC, expand=True)
-    shadow = Image.new("RGBA", rot.size, (0, 0, 0, 0))
-    shadow.paste((0, 0, 0, 130), (0, 0), rot.split()[3])
-    shadow = shadow.filter(ImageFilter.GaussianBlur(18))
-    ox, oy = (W - rot.width) // 2, 92
-    canvas.paste(shadow, (ox + 10, oy + 16), shadow)
-    canvas.paste(rot, (ox, oy), rot)
-
+    canvas = _grain(Image.new("RGB", (W, H), PAPER), 30)
     d = ImageDraw.Draw(canvas)
-    # top bar: logo text + pillar chip
-    d.text((60, 26), "Dopamine Disk", font=LAT(46), fill=MAROON)
+
+    # header
+    d.text((60, 34), "Dopamine Disk", font=LAT(48), fill=MAROON)
     chip = card.get("pillar", "স্মৃতির পাতা")
     cf = BN_B(30)
     cw = d.textlength(chip, font=cf) + 44
-    d.rounded_rectangle((W - 60 - cw, 30, W - 60, 82), radius=26, fill=MAROON)
-    d.text((W - 60 - cw + 22, 56), chip, font=cf, fill=CREAM, anchor="lm")
+    d.rounded_rectangle((W - 60 - cw, 38, W - 60, 90), radius=26, fill=MAROON)
+    d.text((W - 60 - cw + 22, 64), chip, font=cf, fill=CREAM, anchor="lm")
 
-    # headline + sub over the dark top of the photo
-    x0, maxw = ox + 70, pw - 130
-    hf, hl = _fit(d, card["headline"], BN, maxw, 3, 74, 50)
-    y = oy + 80
+    # measure the text block first so the photo gets the rest of the page
+    maxw = W - 150
+    hf, hl = _fit(d, card["headline"], BN, maxw, 2, 64, 46)
+    sf, sl = _fit(d, card.get("sub", ""), BN_B, maxw, 2, 36, 28) if card.get("sub") else (BN_B(34), [])
+    q = card.get("question", "")
+    qf, ql = _fit(d, q, BN_B, W - 220, 2, 36, 28) if q else (BN_B(34), [])
+    text_h = len(hl) * int(hf.size * 1.3) + len(sl) * int(sf.size * 1.45) + 40
+    q_h = (36 + len(ql) * int(qf.size * 1.4)) if ql else 0
+    top, bottom_reserved = 130, text_h + q_h + 120
+    box_w, box_h = W - 160, H - top - bottom_reserved - 40
+
+    # the whole photo, fitted (no crop), warm film grade, inside a cream print border
+    photo = _film_look(Image.open(photo_path).convert("RGB"))
+    photo = ImageOps.contain(photo, (box_w - 44, box_h - 44), Image.LANCZOS)
+    photo = _grain(photo, 16)
+    border = 22
+    pr = Image.new("RGB", (photo.width + border * 2, photo.height + border * 2), CREAM)
+    pr.paste(photo, (border, border))
+    angle = rnd.uniform(-2.2, 2.2)
+    rot = pr.convert("RGBA").rotate(angle, resample=Image.BICUBIC, expand=True)
+    shadow = Image.new("RGBA", rot.size, (0, 0, 0, 0))
+    shadow.paste((0, 0, 0, 120), (0, 0), rot.split()[3])
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    ox = (W - rot.width) // 2
+    oy = top + max(0, (box_h - rot.height) // 2)
+    canvas.paste(shadow, (ox + 10, oy + 14), shadow)
+    canvas.paste(rot, (ox, oy), rot)
+    # tape on two corners
+    for (tx, ty, ta) in ((ox - 30, oy - 14, rnd.uniform(25, 40)), (ox + rot.width - 120, oy - 14, rnd.uniform(-40, -25))):
+        tp = _tape(angle=ta)
+        canvas.paste(tp, (int(tx), int(ty)), tp)
+
+    # words on the paper
+    d = ImageDraw.Draw(canvas)
+    y = oy + rot.height + 36
     for line in hl:
-        d.text((x0 + 3, y + 4), line, font=hf, fill=(0, 0, 0))
-        d.text((x0, y), line, font=hf, fill=CREAM)
-        y += int(hf.size * 1.32)
-    if card.get("sub"):
-        sf2, sl = _fit(d, card["sub"], BN_B, maxw, 3, 40, 30)
-        y += 6
-        d.rectangle((x0, y + 6, x0 + 70, y + 12), fill=MUSTARD)
-        y += 30
+        d.text((W // 2, y), line, font=hf, fill=INK, anchor="ma")
+        y += int(hf.size * 1.3)
+    if sl:
+        y += 4
         for line in sl:
-            d.text((x0 + 2, y + 3), line, font=sf2, fill=(0, 0, 0))
-            d.text((x0, y), line, font=sf2, fill=(245, 225, 190))
-            y += int(sf2.size * 1.45)
-
-    # question banner at the bottom (drives comments)
-    if card.get("question"):
-        q = card["question"]
-        qf, ql = _fit(d, q, BN_B, W - 200, 2, 40, 30)
-        bh = 40 + len(ql) * int(qf.size * 1.4)
-        by = H - bh - 40
-        d.rounded_rectangle((70, by, W - 70, by + bh), radius=22, fill=MUSTARD)
-        d.rounded_rectangle((70, by, W - 70, by + bh), radius=22, outline=INK, width=3)
-        yy = by + 20
+            d.text((W // 2, y), line, font=sf, fill=(120, 50, 35), anchor="ma")
+            y += int(sf.size * 1.45)
+    if ql:
+        by = H - q_h - 70
+        d.rounded_rectangle((90, by, W - 90, by + q_h), radius=22, fill=MUSTARD, outline=INK, width=3)
+        yy = by + 18
         for line in ql:
             d.text((W // 2, yy + qf.size * 0.6), line, font=qf, fill=INK, anchor="mm")
             yy += int(qf.size * 1.4)
-
-    canvas = _grain(canvas, 14)
+    foot = ("সোর্স: " + card["source"]) if card.get("source") else "Where Memories Play Again"
+    d.text((60, H - 46), foot[:70], font=BN_B(24), fill=(120, 95, 75))
+    d.text((W - 60, H - 46), "fb.com/DopamineDisk", font=TYPE(26), fill=(120, 95, 75), anchor="ra")
     canvas.save(out_path, quality=93)
     return out_path
 

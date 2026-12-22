@@ -47,14 +47,6 @@ def overlay(card, path, when=None):
     sh = Image.new("RGBA", (W, 40), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rectangle((0, 0, W, 14), fill=(0, 0, 0, 120))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (0, TOP))
-    # date stamp on the footage
-    stamp = f"'{card.get('stamp_year', 95):02d} {when:%m} {when:%d}"
-    sfnt = TYPE(46)
-    sx, sy = W - 70 - d.textlength(stamp, font=sfnt), TOP + MID - 90
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).text((sx, sy), stamp, font=sfnt, fill=STAMP + (210,))
-    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5)))
-    d.text((sx, sy), stamp, font=sfnt, fill=(255, 180, 95))
     # bottom band
     by = TOP + MID
     d.rectangle((0, by, W, H), fill=MAROON + (255,))
@@ -69,6 +61,17 @@ def overlay(card, path, when=None):
            fill=(240, 200, 160), anchor="mm")
     img.save(path)
     return path
+
+
+def _contain_still(src, out):
+    from PIL import ImageOps
+    im = Image.open(src).convert("RGB")
+    bg = ImageOps.fit(im, (W, MID)).filter(ImageFilter.GaussianBlur(30))
+    bg = Image.blend(bg, Image.new("RGB", bg.size, (15, 10, 6)), 0.35)
+    fg = ImageOps.contain(im, (W, MID), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (MID - fg.height) // 2))
+    bg.save(out, quality=95)
+    return out
 
 
 def _run(cmd):
@@ -111,12 +114,18 @@ def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90,
     inputs, fil = [], []
     if is_video:
         inputs += ["-stream_loop", "-1", "-i", footage]
-        fil.append(f"[0:v]scale={W}:{MID}:force_original_aspect_ratio=increase,crop={W}:{MID},fps={fps},{GRADE}[v0]")
+        # whole frame visible (no crop), blurred copy fills the empty space
+        fil.append(f"[0:v]fps={fps},split[s1][s2];"
+                   f"[s1]scale={W}:{MID}:force_original_aspect_ratio=increase,crop={W}:{MID},boxblur=24:2,"
+                   f"eq=brightness=-0.12:saturation=0.7[bgv];"
+                   f"[s2]scale={W}:{MID}:force_original_aspect_ratio=decrease[fgv];"
+                   f"[bgv][fgv]overlay=(W-w)/2:(H-h)/2,{GRADE}[v0]")
     else:
+        footage = _contain_still(footage, os.path.join(work, "dd_still.jpg"))
         inputs += ["-loop", "1", "-i", footage]
         frames = int(length * fps)
         fil.append(f"[0:v]scale={W * 2}:{MID * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{MID * 2},"
-                   f"zoompan=z='min(1.0+0.12*on/{frames},1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                   f"zoompan=z='min(1.0+0.06*on/{frames},1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
                    f":d={frames}:s={W}x{MID}:fps={fps},{GRADE}[v0]")
     inputs += ["-loop", "1", "-i", ov]
     fil.append(f"color=c=black:s={W}x{H}:r={fps}[bg];[bg][v0]overlay=0:{TOP}[b1];[b1][1:v]overlay=0:0,format=yuv420p[v]")
@@ -140,7 +149,7 @@ def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90,
     if music:
         inputs += ["-stream_loop", "-1", "-i", music]
         # soft bed; dips further whenever the clip or the narration is speaking/singing
-        fil.append(f"[{n}:a]volume=0.9,afade=t=in:d=1.5[mus0]")
+        fil.append(f"[{n}:a]volume={2.2 if not clip_audio else 1.2},afade=t=in:d=1.5[mus0]")
         if clip_audio:
             fil.append("[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[mus]")
         else:

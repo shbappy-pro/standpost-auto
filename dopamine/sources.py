@@ -17,7 +17,85 @@ def _strip(s):
     return re.sub(r"<[^>]+>", "", s or "").strip()
 
 
-def commons_photo(query, used=(), min_w=1000, rnd=None):
+def looks_right(img, subject):
+    """Ask Gemini (vision) whether the photo shows the whole subject clearly - not a close-up part,
+    not a diagram, no big text. Returns True when unsure (no key / error)."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return True
+    import base64
+    import json as _json
+    small = img.copy()
+    small.thumbnail((640, 640))
+    buf = io.BytesIO()
+    small.save(buf, "JPEG", quality=80)
+    prompt = (f"Subject: {subject}. Does this photo show the WHOLE subject clearly (not only a close-up part of it), "
+              "as a real photograph suitable for a nostalgia post? Reject diagrams, maps, scans of documents, "
+              "heavy text, people as the main focus, or blurry images. Answer JSON: {\"ok\": true/false, \"score\": 0-10}")
+    body = {"contents": [{"parts": [{"text": prompt},
+                                    {"inline_data": {"mime_type": "image/jpeg",
+                                                     "data": base64.b64encode(buf.getvalue()).decode()}}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    for model in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=40)
+            if r.status_code != 200:
+                continue
+            out = _json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            out = out[0] if isinstance(out, list) else out
+            ok = bool(out.get("ok")) and int(out.get("score", 0)) >= 6
+            print(f"   vision check: ok={out.get('ok')} score={out.get('score')}")
+            return ok
+        except Exception as e:  # noqa: BLE001
+            print("   vision check error:", str(e)[:80])
+    return True
+
+
+def commons_video(query, used=(), rnd=None, max_mb=120):
+    """A freely licensed real video from Wikimedia Commons. Returns {"path","credit","id"} or None."""
+    rnd = rnd or random.Random()
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": f"{query} filetype:video", "gsrlimit": 25, "prop": "videoinfo|imageinfo",
+            "viprop": "url|size|mediatype|extmetadata|derivatives", "iiprop": "extmetadata"})
+        pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+    except Exception as e:  # noqa: BLE001
+        print(f"  commons video search failed ({query}): {e}")
+        return None
+    print(f"  commons video '{query}': {len(pages)} results")
+    rnd.shuffle(pages)
+    for p in pages:
+        vi = (p.get("videoinfo") or [{}])[0]
+        if p["title"] in used or vi.get("size", 0) > max_mb * 1024 * 1024:
+            continue
+        dur = float(vi.get("duration") or 0)
+        if dur and not (6 <= dur <= 600):
+            continue
+        meta = vi.get("extmetadata") or ((p.get("imageinfo") or [{}])[0].get("extmetadata") or {})
+        lic = _strip((meta.get("LicenseShortName") or {}).get("value"))
+        if not FREE.match(lic or ""):
+            continue
+        derivs = vi.get("derivatives") or []
+        pick = next((d["src"] for d in derivs if "720p" in d.get("transcodekey", "") and d["src"].endswith(".webm")), None) \
+            or next((d["src"] for d in derivs if "480p" in d.get("transcodekey", "")), None) or vi.get("url")
+        if not pick:
+            continue
+        path = f"/tmp/commons_video_{abs(hash(p['title'])) % 10**8}" + os.path.splitext(pick)[1][:6]
+        try:
+            with open(path, "wb") as fh:
+                fh.write(requests.get(pick, headers=UA, timeout=300).content)
+        except Exception as e:  # noqa: BLE001
+            print("   video download failed:", str(e)[:100])
+            continue
+        artist = _strip((meta.get("Artist") or {}).get("value"))
+        artist = re.sub(r"^(.{3,}?)\1+$", r"\1", artist)[:40] or "Wikimedia Commons"
+        return {"path": path, "id": p["title"], "credit": f"ভিডিও: {artist} / Wikimedia Commons ({lic})"}
+    return None
+
+
+def commons_photo(query, used=(), min_w=1000, rnd=None, subject=None, checks=4):
     """Returns {"img","credit","title"} for a freely licensed photo matching the query, else None."""
     rnd = rnd or random.Random()
     try:
@@ -31,7 +109,7 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         return None
     print(f"  commons '{query}': {len(pages)} results")
     if not pages and len(query.split()) > 2:
-        return commons_photo(" ".join(query.split()[:2]), used, min_w, rnd)
+        return commons_photo(" ".join(query.split()[:2]), used, min_w, rnd, subject, checks)
     rnd.shuffle(pages)
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -43,8 +121,9 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         lic = _strip((meta.get("LicenseShortName") or {}).get("value"))
         if not FREE.match(lic or ""):
             continue
-        desc = _strip((meta.get("ImageDescription") or {}).get("value")).lower()
-        if any(w in desc for w in ("logo", "map", "diagram", "screenshot", "poster")):
+        desc = _strip((meta.get("ImageDescription") or {}).get("value")).lower() + " " + p["title"].lower()
+        if any(w in desc for w in ("logo", "map", "diagram", "screenshot", "poster", "detail", "close-up",
+                                   "closeup", "macro", "interior of", "inside", "part of")):
             continue
         try:
             data = requests.get(ii.get("thumburl") or ii["url"], headers=UA, timeout=60).content
@@ -52,6 +131,10 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         except Exception as e:  # noqa: BLE001
             print("   download failed:", str(e)[:100])
             continue
+        if checks > 0:
+            checks -= 1
+            if not looks_right(img, subject or query):
+                continue
         artist = _strip((meta.get("Artist") or {}).get("value"))
         artist = re.sub(r"^(.{3,}?)\1+$", r"\1", artist)[:40] or "Wikimedia Commons"
         return {"img": img, "title": p["title"], "credit": f"ছবি: {artist} / Wikimedia Commons ({lic})"}
