@@ -95,7 +95,7 @@ def commons_video(query, used=(), rnd=None, max_mb=120):
     return None
 
 
-def commons_photo(query, used=(), min_w=1000, rnd=None, subject=None, checks=4):
+def commons_photo(query, used=(), min_w=1000, rnd=None, subject=None, checks=5):
     """Returns {"img","credit","title"} for a freely licensed photo matching the query, else None."""
     rnd = rnd or random.Random()
     try:
@@ -131,10 +131,11 @@ def commons_photo(query, used=(), min_w=1000, rnd=None, subject=None, checks=4):
         except Exception as e:  # noqa: BLE001
             print("   download failed:", str(e)[:100])
             continue
-        if checks > 0:
-            checks -= 1
-            if not looks_right(img, subject or query):
-                continue
+        if checks <= 0:
+            return None
+        checks -= 1
+        if not looks_right(img, subject or query):
+            continue
         artist = _strip((meta.get("Artist") or {}).get("value"))
         artist = re.sub(r"^(.{3,}?)\1+$", r"\1", artist)[:40] or "Wikimedia Commons"
         return {"img": img, "title": p["title"], "credit": f"ছবি: {artist} / Wikimedia Commons ({lic})"}
