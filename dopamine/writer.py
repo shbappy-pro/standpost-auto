@@ -31,12 +31,14 @@ DEFAULT_TAGS = "#DopamineDisk #Nostalgia #90sKids #ChildhoodMemories #Bangladesh
 def fix_tags(caption):
     """Hashtags: English only, no duplicates, #DopamineDisk always there, 5-9 tags at the end."""
     import re
-    tags = re.findall(r"#\w+", caption)
-    body = re.sub(r"(\s*#\w+)+\s*$", "", caption).rstrip()
-    body = re.sub(r"(?<!\w)#\w+", "", body).rstrip()
+    tags = re.findall(r"#[^\s#]+", caption)
+    body = re.sub(r"#[^\s#]+", "", caption)
+    body = re.sub(r"[ \t]+\n", "\n", body)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
     good = []
     for t in tags + DEFAULT_TAGS.split():
-        if re.fullmatch(r"#[A-Za-z][A-Za-z0-9]*", t) and t.lower() not in [g.lower() for g in good]:
+        t = t.rstrip(".,!?;:।")
+        if re.fullmatch(r"#[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*", t) and t.lower() not in [g.lower() for g in good]:
             good.append(t)
     if "#dopaminedisk" in [g.lower() for g in good]:
         good = ["#DopamineDisk"] + [g for g in good if g.lower() != "#dopaminedisk"]
