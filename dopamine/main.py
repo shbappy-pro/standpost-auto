@@ -165,7 +165,8 @@ def run_reel(state, rnd, today, dry):
     footage, credit, t = None, "", None
     cands = [x for x in rnd.sample(topics, len(topics)) if x["id"] not in recent]
     for t in cands[:5]:  # real video first
-        clip = (sources.pexels_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
+        clip = (sources.pixabay_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
+                or sources.pexels_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
                 or sources.commons_video(t["commons"], state.get("used_videos", []), rnd=rnd, subject=t["topic"]))
         if clip:
             footage, credit = clip["path"], clip["credit"]

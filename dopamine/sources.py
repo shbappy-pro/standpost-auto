@@ -229,3 +229,35 @@ def on_this_day(day=None, y0=1971, y1=2005):
                         "page": page.get("titles", {}).get("normalized") or page.get("title"),
                         "url": ((page.get("content_urls") or {}).get("desktop") or {}).get("page")})
     return out
+
+
+def pixabay_video(query, used=(), rnd=None):
+    """Free Pixabay clip (Pixabay Content License). Returns {"path","credit","id"} or None."""
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    rnd = rnd or random.Random()
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", timeout=40,
+                         params={"key": key, "q": query[:100], "per_page": 30, "safesearch": "true"})
+        hits = [h for h in r.json().get("hits", []) if str(h["id"]) not in used and 6 <= h.get("duration", 0) <= 60]
+    except Exception as e:  # noqa: BLE001
+        print("  pixabay error:", str(e)[:100])
+        return None
+    print(f"  pixabay '{query}': {len(hits)} results")
+    rnd.shuffle(hits)
+    for h in hits[:4]:
+        v = h.get("videos") or {}
+        f = v.get("medium") or v.get("large") or v.get("small")
+        if not f or not f.get("url"):
+            continue
+        path = f"/tmp/pixabay_{h['id']}.mp4"
+        try:
+            with open(path, "wb") as fh:
+                fh.write(requests.get(f["url"], timeout=180).content)
+        except Exception:  # noqa: BLE001
+            continue
+        if not video_looks_right(path, query):
+            continue
+        return {"path": path, "id": str(h["id"]), "credit": f"ভিডিও: {h.get('user') or 'Pixabay'} / Pixabay"}
+    return None
