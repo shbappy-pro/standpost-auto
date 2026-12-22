@@ -253,8 +253,7 @@ def run_clip(state, cfg, file_id, kind, note, dry):
     src_path = telegram.download(file_id, os.path.join(OUT, "clip" + ext))
     if ready:  # your own finished design: post as it is
         cap = re.sub(r"(^|\s)(now|এখনই)(\s|$)", " ", note, flags=re.I).strip()
-        if "#DopamineDisk" not in cap:
-            cap += "\n\n#DopamineDisk #নস্টালজিয়া #৯০দশক"
+        cap = writer.fix_tags(cap)
         when = None if now_flag else next_clip_time(state, cfg, now)
         if dry:
             return src_path
