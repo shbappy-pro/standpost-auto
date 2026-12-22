@@ -37,6 +37,22 @@ def _handle(cb, expiry_hours):
         return  # only your own chat can approve
     verdict, _, arg = (cb.get("data") or "").partition("|")
     cb_id, msg_id = cb["id"], msg.get("message_id")
+    if verdict == "ddnew":
+        kind = arg if arg in ("image", "reel") else "image"
+        code = _dispatch_inputs("dopamine.yml", {"force": kind})
+        telegram._api("answerCallbackQuery", data={"callback_query_id": cb_id,
+                                                   "text": "🔄 নতুন একটা বানানো হচ্ছে..." if code == 204 else f"⚠️ HTTP {code}"})
+        try:  # keep this one in the chat as a queued option: its ✅ still works later
+            old_text = msg.get("text") or ""
+            telegram._api("editMessageText", data={
+                "chat_id": chat, "message_id": msg_id,
+                "text": "🗂️ এটা রেখে দেওয়া হলো — পরে চাইলে ✅ চাপলেই পোস্ট হবে।\n\n" + old_text[:3800],
+                "reply_markup": json.dumps({"inline_keyboard": [[{"text": "✅ এটাই পোস্ট করুন", "callback_data": "ddok|1"},
+                                                                 {"text": "❌ বাদ", "callback_data": "ddno|1"}]]})})
+        except Exception as e:  # noqa: BLE001
+            print("  edit failed:", e)
+        telegram.notify(f"⏳ নতুন {'রিল' if kind == 'reel' else 'ছবির পোস্ট'} বানানো হচ্ছে, ৩-৫ মিনিটে আসবে।")
+        return
     if verdict in ("ddok", "ddno"):
         if verdict == "ddno":
             telegram.answer(cb_id, "❌ বাদ দেওয়া হলো।", chat, msg_id)

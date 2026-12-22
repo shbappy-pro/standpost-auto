@@ -97,7 +97,8 @@ def send_for_review(media, raw, copy, cap, kind):
     head = f"💿 Dopamine Disk — অনুমোদনের অপেক্ষায় ({'রিল' if kind == 'reel' else 'ছবি'}):\n{copy.get('headline','')}"
     msg, _ = telegram._send_media(chat, media, head)
     buttons = {"inline_keyboard": [[{"text": "✅ পোস্ট করুন", "callback_data": "ddok|1"},
-                                    {"text": "❌ বাদ দিন", "callback_data": "ddno|1"}]]}
+                                    {"text": "🔄 আরেকটা বানাও", "callback_data": f"ddnew|{kind}"}],
+                                   [{"text": "❌ বাদ দিন", "callback_data": "ddno|1"}]]}
     telegram._api("sendMessage", data={"chat_id": chat, "text": CAPTION_HEAD + "\n\n" + cap[:3800],
                                        "reply_to_message_id": msg["message_id"], "reply_markup": json.dumps(buttons)})
 

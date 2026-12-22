@@ -23,7 +23,8 @@ on:
         default: "no"
 
 concurrency:
-  group: dopamine
+  # scheduled checks share one lane; "make another" and clip runs each get their own, so none replaces another
+  group: dopamine-${{ github.event.inputs.force }}${{ github.event.inputs.clip_file }}${{ github.event.inputs.force && github.run_id || '' }}
   cancel-in-progress: false
 
 permissions:
