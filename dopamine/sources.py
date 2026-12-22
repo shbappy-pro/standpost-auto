@@ -26,6 +26,9 @@ def _commons_api(params):
         data = r.json()
         if "error" in data:
             print("   commons error:", str(data["error"])[:150])
+            if "busy" in str(data["error"]) and attempt < 3:
+                time.sleep(8 * (attempt + 1))
+                continue
         time.sleep(0.6)
         return data
     return {}
