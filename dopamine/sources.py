@@ -13,6 +13,24 @@ UA = {"User-Agent": "DopamineDiskBot/1.0 (https://facebook.com/DopamineDisk; nos
 FREE = re.compile(r"^(cc0|public domain|pd|no restrictions|cc by(-sa)?( \d\.\d)?|cc-by(-sa)?-\d\.\d)", re.I)
 
 
+def _commons_api(params):
+    """Commons API with polite retries (it rate-limits bursts)."""
+    import time
+    for attempt in range(4):
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params=params)
+        if r.status_code == 429 or "ratelimited" in r.text[:300]:
+            wait = int(r.headers.get("retry-after", "0") or 0) or 5 * (attempt + 1)
+            print(f"   commons busy (HTTP {r.status_code}), waiting {wait}s")
+            time.sleep(min(wait, 30))
+            continue
+        data = r.json()
+        if "error" in data:
+            print("   commons error:", str(data["error"])[:150])
+        time.sleep(0.6)
+        return data
+    return {}
+
+
 def _strip(s):
     return re.sub(r"<[^>]+>", "", s or "").strip()
 
@@ -68,11 +86,11 @@ def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
     """A freely licensed real video from Wikimedia Commons. Returns {"path","credit","id"} or None."""
     rnd = rnd or random.Random()
     try:
-        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
+        data = _commons_api({
             "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
             "gsrsearch": f"{query} filetype:video", "gsrlimit": 25, "prop": "videoinfo|imageinfo",
             "viprop": "url|size|mediatype|extmetadata|derivatives", "iiprop": "extmetadata"})
-        pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+        pages = list(((data.get("query") or {}).get("pages") or {}).values())
     except Exception as e:  # noqa: BLE001
         print(f"  commons video search failed ({query}): {e}")
         return None
@@ -119,11 +137,11 @@ def commons_photo(query, used=(), min_w=1000, rnd=None, subject=None, checks=5):
     """Returns {"img","credit","title"} for a freely licensed photo matching the query, else None."""
     rnd = rnd or random.Random()
     try:
-        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
+        data = _commons_api({
             "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
             "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30, "prop": "imageinfo",
             "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600})
-        pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+        pages = list(((data.get("query") or {}).get("pages") or {}).values())
     except Exception as e:  # noqa: BLE001
         print(f"  commons search failed ({query}): {e}")
         return None
