@@ -90,7 +90,8 @@
   "news-espncricinfo-1567936.html": "rejected",
   "fd-560701-result": "rejected",
   "news-bbcsport-cx7vv5vzr7reo": "2026-12-22T01:03:47.515015+00:00",
-  "fd-564788-result": "2026-12-22T02:03:37.793799+00:00"
+  "fd-564788-result": "2026-12-22T02:03:37.793799+00:00",
+  "news-bbcsport-ck0jjpj3d238o": "2026-12-22T03:17:55.141279+00:00"
  },
  "log": [
   {
@@ -282,6 +283,12 @@
   {
    "id": "fd-564788-result",
    "time": "2026-12-22T02:03:37.793799+00:00",
+   "posted": true,
+   "date": "2026-12-22"
+  },
+  {
+   "id": "news-bbcsport-ck0jjpj3d238o",
+   "time": "2026-12-22T03:17:55.141279+00:00",
    "posted": true,
    "date": "2026-12-22"
   }
