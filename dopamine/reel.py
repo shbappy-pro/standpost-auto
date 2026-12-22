@@ -104,7 +104,7 @@ def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90,
     work = os.path.dirname(os.path.abspath(out_path))
     ov = overlay(card, os.path.join(work, "dd_overlay.png"), when)
     vdur = _dur(voice) if voice else 0
-    is_video = footage.lower().endswith((".mp4", ".mov", ".m4v", ".webm", ".mkv"))
+    is_video = footage.lower().endswith((".mp4", ".mov", ".m4v", ".webm", ".mkv", ".ogv"))
     if is_video:
         cdur = _dur(footage)
         length = min(max_len, max(cdur if keep_clip_audio else 0, vdur + 1.5, 10))

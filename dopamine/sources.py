@@ -91,7 +91,10 @@ def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
             or next((d["src"] for d in derivs if "480p" in d.get("transcodekey", "")), None) or vi.get("url")
         if not pick:
             continue
-        path = f"/tmp/commons_video_{abs(hash(p['title'])) % 10**8}" + os.path.splitext(pick)[1][:6]
+        from urllib.parse import urlparse
+        ext = os.path.splitext(urlparse(pick).path)[1].lower()
+        ext = ext if ext in (".webm", ".ogv", ".mp4", ".mov") else ".webm"
+        path = f"/tmp/commons_video_{abs(hash(p['title'])) % 10**8}{ext}"
         try:
             with open(path, "wb") as fh:
                 fh.write(requests.get(pick, headers=UA, timeout=300).content)
