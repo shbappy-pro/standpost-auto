@@ -34,13 +34,19 @@ def write(topic=None, fact=None, clip_note=None):
         brief = f"বিষয়: {topic['topic']}। এটা সবার পরিচিত সাধারণ স্মৃতি — নির্দিষ্ট তথ্য ছাড়াই আবেগ দিয়ে লেখো।"
     body = {"contents": [{"parts": [{"text": RULES + "\n\n" + brief}]}],
             "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}
-    try:
-        out = json.loads(gemini_call(key, body))
-        if isinstance(out, list):
-            out = out[0]
-        return out
-    except Exception as e:  # noqa: BLE001
-        print("  writer fallback:", e)
+    err = None
+    for _ in range(3):
+        try:
+            out = json.loads(gemini_call(key, body))
+            if isinstance(out, list):
+                out = out[0]
+            if out.get("headline") and out.get("caption"):
+                return out
+        except Exception as e:  # noqa: BLE001
+            err = e
+            print("  writer retry:", str(e)[:120])
+    if True:
+        print("  writer fallback:", err)
         t = (fact and f"{fact['year']} সালের আজকের দিন") or (clip_note and clip_note["text"]) or topic["topic"]
         return {"headline": t[:60], "sub": "মনে পড়ে সেই দিনগুলোর কথা?", "question": "আপনার স্মৃতি কমেন্টে লিখুন",
                 "caption": f"{t}\n\nআপনার কী মনে পড়ে? কমেন্টে লিখুন।\n\n#DopamineDisk #নস্টালজিয়া #৯০দশক #শৈশব",

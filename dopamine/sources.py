@@ -52,7 +52,16 @@ def looks_right(img, subject):
     return True
 
 
-def commons_video(query, used=(), rnd=None, max_mb=120):
+def video_looks_right(path, subject):
+    import subprocess
+    frame = path + ".jpg"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "3", "-i", path, "-frames:v", "1", frame])
+    if not os.path.exists(frame):
+        return False
+    return looks_right(Image.open(frame).convert("RGB"), subject)
+
+
+def commons_video(query, used=(), rnd=None, max_mb=120, subject=None, checks=3):
     """A freely licensed real video from Wikimedia Commons. Returns {"path","credit","id"} or None."""
     rnd = rnd or random.Random()
     try:
@@ -88,6 +97,11 @@ def commons_video(query, used=(), rnd=None, max_mb=120):
                 fh.write(requests.get(pick, headers=UA, timeout=300).content)
         except Exception as e:  # noqa: BLE001
             print("   video download failed:", str(e)[:100])
+            continue
+        if checks <= 0:
+            return None
+        checks -= 1
+        if not video_looks_right(path, subject or query):
             continue
         artist = _strip((meta.get("Artist") or {}).get("value"))
         artist = re.sub(r"^(.{3,}?)\1+$", r"\1", artist)[:40] or "Wikimedia Commons"
