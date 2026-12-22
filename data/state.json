@@ -99,7 +99,8 @@
   "news-bbcsport-c8n55r5nv70zo": "2026-12-22T04:59:24.687036+00:00",
   "news-skysports-e-charges-what-happens-now-appeal-hearing-has-come-to-an-end": "rejected",
   "news-skysports--again-pay-the-price-for-defensive-immaturity-in-home-defeat": "rejected",
-  "news-skysports-chelsea-0-2-aston-villa-premier-league-highlights": "2026-12-22T06:00:02.061154+00:00"
+  "news-skysports-chelsea-0-2-aston-villa-premier-league-highlights": "2026-12-22T06:00:02.061154+00:00",
+  "news-skysports-s-late-touchdown-seals-dramatic-victory-over-patrick-mahomes": "rejected"
  },
  "log": [
   {
@@ -334,7 +335,9 @@
   "fd-564794-result": "0-2",
   "fd-560699-result": "3-2",
   "fd-564796-result": "0-3",
-  "fd-564788-result": "2-1"
+  "fd-564788-result": "2-1",
+  "fd-567383-result": "2-5",
+  "fd-567387-result": "3-4"
  },
  "pending": {}
 }
