@@ -30,9 +30,58 @@ def SANS(size): return ImageFont.truetype(os.path.join(ROOT, "fonts", "HindSilig
                                           layout_engine=ImageFont.Layout.RAQM)
 
 
+def PLAY(size): return _f("Playfair-Bold.ttf", size)
+
+
+def logo(d, x, y, scale=1.0, color=None):
+    """Wordmark like the page's own: a small vinyl disk + DOPAMINE / disk."""
+    color = color or INK
+    r = int(26 * scale)
+    cx, cy = x + r, y + r
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(30, 22, 18))
+    for k in (0.78, 0.6):
+        rr = int(r * k)
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(70, 60, 55), width=1)
+    rl = int(r * 0.36)
+    d.ellipse((cx - rl, cy - rl, cx + rl, cy + rl), fill=MAROON)
+    d.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), fill=CREAM)
+    tx = x + 2 * r + int(12 * scale)
+    d.text((tx, y - int(4 * scale)), "DOPAMINE", font=PLAY(int(34 * scale)), fill=color)
+    d.text((tx + 4, y + int(38 * scale)), "d   i   s   k", font=TYPE(int(20 * scale)), fill=(120, 90, 70))
+
+
+def keep_together(text, phrase):
+    """Joins the highlight phrase with no-break spaces so wrapping never splits it."""
+    if phrase and phrase in text:
+        return text.replace(phrase, phrase.replace(" ", "\u00a0")), phrase.replace(" ", "\u00a0")
+    return text, None
+
+
+def headline(d, lines, font, x, y, highlight=None, fill=None, hl_fill=None, hl_text=None, center=False, width=None,
+             gap=1.32):
+    """Draws wrapped headline lines; the highlight phrase gets a filled box (like the page's old template)."""
+    fill, hl_fill, hl_text = fill or INK, hl_fill or (196, 150, 90), hl_text or (40, 25, 15)
+    for line in lines:
+        lw = d.textlength(line, font=font)
+        lx = x + ((width - lw) / 2 if center and width else 0)
+        if highlight and highlight in line:
+            pre = line.split(highlight, 1)[0]
+            px = lx + d.textlength(pre, font=font)
+            hw = d.textlength(highlight, font=font)
+            d.rounded_rectangle((px - 10, y + font.size * 0.12, px + hw + 10, y + font.size * 1.28), radius=10,
+                                fill=hl_fill)
+            d.text((lx, y), pre, font=font, fill=fill)
+            d.text((px, y), highlight, font=font, fill=hl_text)
+            d.text((px + hw, y), line.split(highlight, 1)[1], font=font, fill=fill)
+        else:
+            d.text((lx, y), line, font=font, fill=fill)
+        y += int(font.size * gap)
+    return y
+
+
 def _wrap(draw, text, font, width):
     lines, cur = [], ""
-    for word in text.split():
+    for word in [w for w in text.split(" ") if w]:
         t = (cur + " " + word).strip()
         if draw.textlength(t, font=font) <= width:
             cur = t
@@ -106,7 +155,7 @@ def render(card, photo_path, out_path, when=None):
     d = ImageDraw.Draw(canvas)
 
     # header
-    d.text((60, 34), "Dopamine Disk", font=LAT(48), fill=MAROON)
+    logo(d, 60, 34, 1.0)
     chip = card.get("pillar", "স্মৃতির পাতা")
     cf = BN_B(30)
     cw = d.textlength(chip, font=cf) + 44
@@ -115,7 +164,8 @@ def render(card, photo_path, out_path, when=None):
 
     # measure the text block first so the photo gets the rest of the page
     maxw = W - 150
-    hf, hl = _fit(d, card["headline"], BN, maxw, 2, 64, 46)
+    htext, hphrase = keep_together(card["headline"], card.get("highlight"))
+    hf, hl = _fit(d, htext, BN, maxw, 2, 64, 46)
     sf, sl = _fit(d, card.get("sub", ""), BN_B, maxw, 2, 36, 28) if card.get("sub") else (BN_B(34), [])
     q = card.get("question", "")
     qf, ql = _fit(d, q, BN_B, W - 220, 2, 36, 28) if q else (BN_B(34), [])
@@ -137,7 +187,9 @@ def render(card, photo_path, out_path, when=None):
     shadow.paste((0, 0, 0, 120), (0, 0), rot.split()[3])
     shadow = shadow.filter(ImageFilter.GaussianBlur(16))
     ox = (W - rot.width) // 2
-    oy = top + max(0, (box_h - rot.height) // 2)
+    avail = H - top - q_h - 110
+    group = rot.height + 36 + text_h
+    oy = top + max(0, (avail - group) // 2)
     canvas.paste(shadow, (ox + 10, oy + 14), shadow)
     canvas.paste(rot, (ox, oy), rot)
     # tape on two corners
@@ -148,9 +200,7 @@ def render(card, photo_path, out_path, when=None):
     # words on the paper
     d = ImageDraw.Draw(canvas)
     y = oy + rot.height + 36
-    for line in hl:
-        d.text((W // 2, y), line, font=hf, fill=INK, anchor="ma")
-        y += int(hf.size * 1.3)
+    y = headline(d, hl, hf, 75, y, hphrase, center=True, width=W - 150, gap=1.3)
     if sl:
         y += 4
         for line in sl:

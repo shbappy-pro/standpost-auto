@@ -171,21 +171,30 @@ def run_reel(state, rnd, today, dry):
             footage, credit = clip["path"], clip["credit"]
             state.setdefault("used_videos", []).append(clip["id"])
             break
-    if not footage:  # last resort: a still photo with slow motion
+    if not footage:  # no real video: a moving slideshow of 3-4 real photos of the topic
+        os.makedirs(OUT, exist_ok=True)
         for t in cands[:6]:
-            ph = sources.commons_photo(t["commons"], set(state.get("used_photos", [])), rnd=rnd, subject=t["topic"])
-            if ph:
-                os.makedirs(OUT, exist_ok=True)
-                footage = os.path.join(OUT, "reel_photo.jpg")
-                ph["img"].save(footage, quality=95)
-                credit = ph["credit"]
-                state.setdefault("used_photos", []).append(ph["title"])
+            used = set(state.get("used_photos", []))
+            stills, credits = [], []
+            for k in range(4):
+                ph = sources.commons_photo(t["commons"], used, rnd=rnd, subject=t["topic"], checks=4)
+                if not ph:
+                    break
+                path = os.path.join(OUT, f"reel_photo{k}.jpg")
+                ph["img"].save(path, quality=95)
+                stills.append(path)
+                credits.append(ph["credit"])
+                used.add(ph["title"])
+            if len(stills) >= 2:
+                state.setdefault("used_photos", []).extend(sorted(used - set(state.get("used_photos", []))))
+                footage = reel.slideshow(stills, 26, os.path.join(OUT, "slides.mp4"))
+                credit = "; ".join(dict.fromkeys(credits))
                 break
     if not footage:
         raise RuntimeError("no footage")
     copy = writer.write(topic=t)
     copy["pillar"] = t["pillar"]
-    copy["source"] = short_credit(credit)
+    copy["source"] = "Wikimedia Commons" if ";" in credit else short_credit(credit)
     os.makedirs(OUT, exist_ok=True)
     vpath, _ = voice.make_voice(copy.get("narration", ""), os.path.join(OUT, "voice.mp3"))
     mpath, _ = music.pick(copy.get("mood", "warm"), 70, os.path.join(OUT, "music.mp3"), rnd)

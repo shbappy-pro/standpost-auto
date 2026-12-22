@@ -30,8 +30,10 @@ def looks_right(img, subject):
     buf = io.BytesIO()
     small.save(buf, "JPEG", quality=80)
     prompt = (f"Subject: {subject}. Does this photo show the WHOLE subject clearly (not only a close-up part of it), "
-              "as a real photograph suitable for a nostalgia post? Reject diagrams, maps, scans of documents, "
-              "heavy text, people as the main focus, or blurry images. Answer JSON: {\"ok\": true/false, \"score\": 0-10}")
+              "as a real photograph suitable for a Bangladeshi 80s-90s nostalgia post? Reject diagrams, maps, scans of "
+              "documents, heavy text, people as the main focus, or blurry images. Give a lower score if it clearly "
+              "belongs to a foreign context (foreign-language signs, Western streets) instead of Bangladesh/South Asia "
+              "or a universal object. Answer JSON: {\"ok\": true/false, \"score\": 0-10}")
     body = {"contents": [{"parts": [{"text": prompt},
                                     {"inline_data": {"mime_type": "image/jpeg",
                                                      "data": base64.b64encode(buf.getvalue()).decode()}}]}],
@@ -74,6 +76,8 @@ def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
         print(f"  commons video search failed ({query}): {e}")
         return None
     print(f"  commons video '{query}': {len(pages)} results")
+    if not pages and len(query.split()) > 2:
+        return commons_video(" ".join(query.split()[:2]), used, rnd, max_mb, subject, checks)
     rnd.shuffle(pages)
     for p in pages:
         vi = (p.get("videoinfo") or [{}])[0]

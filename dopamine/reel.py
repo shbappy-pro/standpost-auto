@@ -7,7 +7,7 @@ import subprocess
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from dopamine.poster import BN, BN_B, CREAM, INK, LAT, MAROON, MUSTARD, STAMP, TYPE, _fit, _grain
+from dopamine.poster import BN, BN_B, CREAM, INK, LAT, MAROON, MUSTARD, STAMP, TYPE, _fit, _grain, headline, keep_together, logo
 
 W, H = 1080, 1920
 TOP, MID = 640, 1020          # card height, footage height
@@ -21,7 +21,7 @@ def overlay(card, path, when=None):
     img.paste(paper, (0, 0))
     d = ImageDraw.Draw(img)
     # logo row
-    d.text((60, 46), "Dopamine Disk", font=LAT(58), fill=MAROON)
+    logo(d, 60, 44, 1.25)
     chip = card.get("pillar", "স্মৃতির পাতা")
     cf = BN_B(32)
     cw = d.textlength(chip, font=cf) + 48
@@ -29,17 +29,17 @@ def overlay(card, path, when=None):
     d.text((W - 60 - cw + 24, 81), chip, font=cf, fill=CREAM, anchor="lm")
     d.line((60, 140, W - 60, 140), fill=(150, 110, 80), width=2)
     # headline
-    hf, hl = _fit(d, card["headline"], BN, W - 120, 3, 78, 52)
-    y = 168
-    for line in hl:
-        d.text((60, y), line, font=hf, fill=INK)
-        y += int(hf.size * 1.3)
+    htext, hphrase = keep_together(card["headline"], card.get("highlight"))
+    hf, hl = _fit(d, htext, BN, W - 120, 3, 78, 52)
+    y = headline(d, hl, hf, 60, 172, hphrase, gap=1.3)
     if card.get("sub"):
-        sf, sl = _fit(d, card["sub"], BN_B, W - 120, 2, 38, 30)
-        y += 8
+        sf, sl = _fit(d, card["sub"], BN_B, W - 160, 2, 36, 28)
+        y += 14
+        y0 = y
         for line in sl:
-            d.text((60, y), line, font=sf, fill=(110, 60, 40))
+            d.text((84, y), line, font=sf, fill=(70, 45, 30))
             y += int(sf.size * 1.45)
+        d.rectangle((60, y0 + 4, 66, y - 8), fill=MAROON)
     if card.get("source"):
         src = "সোর্স: " + card["source"]
         d.text((60, TOP - 52), src[:80], font=BN_B(26), fill=(120, 95, 75))
@@ -71,6 +71,38 @@ def _contain_still(src, out):
     fg = ImageOps.contain(im, (W, MID), Image.LANCZOS)
     bg.paste(fg, ((W - fg.width) // 2, (MID - fg.height) // 2))
     bg.save(out, quality=95)
+    return out
+
+
+def slideshow(stills, seconds, out, fps=30):
+    """Several photos -> one moving clip (slow zoom on each, soft crossfades)."""
+    work = os.path.dirname(os.path.abspath(out))
+    n = len(stills)
+    fade = 0.8
+    seg = (seconds + fade * (n - 1)) / n
+    parts = []
+    for i, st in enumerate(stills):
+        still = _contain_still(st, os.path.join(work, f"dd_slide{i}.jpg"))
+        part = os.path.join(work, f"dd_slide{i}.mp4")
+        frames = int(seg * fps)
+        z = "min(1.0+0.07*on/{f},1.07)".format(f=frames) if i % 2 == 0 else "max(1.07-0.07*on/{f},1.0)".format(f=frames)
+        _run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", still, "-vf",
+              f"scale={W * 2}:{MID * 2},zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{MID}:fps={fps}",
+              "-t", f"{seg:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", part])
+        parts.append(part)
+    if n == 1:
+        os.replace(parts[0], out)
+        return out
+    inputs, chain, last, offset = [], [], "[0:v]", 0.0
+    for p_ in parts:
+        inputs += ["-i", p_]
+    for i in range(1, n):
+        offset += seg - fade
+        tag = f"[x{i}]"
+        chain.append(f"{last}[{i}:v]xfade=transition=fade:duration={fade}:offset={offset:.2f}{tag}")
+        last = tag
+    _run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain), "-map", last,
+          "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", out])
     return out
 
 
