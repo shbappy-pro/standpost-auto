@@ -1,0 +1,76 @@
+name: Dopamine Disk
+
+# Auto posts (1 image + 1 reel a day, Bangladesh time in dopamine/config.json) and clips sent on Telegram.
+on:
+  schedule:
+    - cron: "41 7,8,9,14,15,16 * * *"
+  workflow_dispatch:
+    inputs:
+      clip_file:
+        description: "Telegram file id (set by the bot)"
+        default: ""
+      clip_kind:
+        description: "video or photo"
+        default: "video"
+      clip_note:
+        description: "topic | source"
+        default: ""
+      force:
+        description: "Make one now: image / reel (empty = follow the schedule)"
+        default: ""
+      dry_run:
+        description: "Only make it, do not post (yes/no)"
+        default: "no"
+
+concurrency:
+  group: dopamine
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+      - run: pip install -q -r requirements.txt
+      - name: Run
+        env:
+          DD_FB_PAGE_ID: "1171773739352927"
+          DD_FB_PAGE_TOKEN: ${{ secrets.DD_FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLIP_FILE: ${{ github.event.inputs.clip_file }}
+          CLIP_KIND: ${{ github.event.inputs.clip_kind }}
+          CLIP_NOTE: ${{ github.event.inputs.clip_note }}
+          FORCE: ${{ github.event.inputs.force }}
+          DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=""
+          if [ -n "$CLIP_FILE" ]; then python dopamine/main.py --clip-file "$CLIP_FILE" --clip-kind "$CLIP_KIND" --clip-note "$CLIP_NOTE" $( [ "$DRY" = "yes" ] && echo --dry-run ); exit 0; fi
+          if [ -n "$FORCE" ]; then ARGS="$ARGS --force $FORCE"; fi
+          if [ "$DRY" = "yes" ]; then ARGS="$ARGS --dry-run"; fi
+          python dopamine/main.py $ARGS
+      - name: Keep the files for checking
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dopamine-output
+          path: output/dopamine/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name dopamine-bot && git config user.email dopamine-bot@users.noreply.github.com
+          git add dopamine/state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "dopamine state" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done)

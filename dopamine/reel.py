@@ -1,0 +1,158 @@
+"""Dopamine Disk reel template (1080x1920):
+cream card on top (logo, pillar, headline, source), footage in the middle, maroon band with a question below.
+Footage can be a video clip or a still photo (slow Ken Burns). Warm film grade, grain and a '95 date stamp."""
+import datetime as dt
+import os
+import subprocess
+
+from PIL import Image, ImageDraw, ImageFilter
+
+from dopamine.poster import BN, BN_B, CREAM, INK, LAT, MAROON, MUSTARD, STAMP, TYPE, _fit, _grain
+
+W, H = 1080, 1920
+TOP, MID = 640, 1020          # card height, footage height
+BOT = H - TOP - MID           # bottom band
+
+
+def overlay(card, path, when=None):
+    when = when or dt.date.today()
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    paper = _grain(Image.new("RGB", (W, TOP), (240, 229, 204)), 26)
+    img.paste(paper, (0, 0))
+    d = ImageDraw.Draw(img)
+    # logo row
+    d.text((60, 46), "Dopamine Disk", font=LAT(58), fill=MAROON)
+    chip = card.get("pillar", "স্মৃতির পাতা")
+    cf = BN_B(32)
+    cw = d.textlength(chip, font=cf) + 48
+    d.rounded_rectangle((W - 60 - cw, 52, W - 60, 110), radius=29, fill=MAROON)
+    d.text((W - 60 - cw + 24, 81), chip, font=cf, fill=CREAM, anchor="lm")
+    d.line((60, 140, W - 60, 140), fill=(150, 110, 80), width=2)
+    # headline
+    hf, hl = _fit(d, card["headline"], BN, W - 120, 3, 78, 52)
+    y = 168
+    for line in hl:
+        d.text((60, y), line, font=hf, fill=INK)
+        y += int(hf.size * 1.3)
+    if card.get("sub"):
+        sf, sl = _fit(d, card["sub"], BN_B, W - 120, 2, 38, 30)
+        y += 8
+        for line in sl:
+            d.text((60, y), line, font=sf, fill=(110, 60, 40))
+            y += int(sf.size * 1.45)
+    if card.get("source"):
+        src = "সোর্স: " + card["source"]
+        d.text((60, TOP - 52), src[:80], font=BN_B(26), fill=(120, 95, 75))
+    # torn-edge shadow under the card
+    sh = Image.new("RGBA", (W, 40), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle((0, 0, W, 14), fill=(0, 0, 0, 120))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), (0, TOP))
+    # date stamp on the footage
+    stamp = f"'{card.get('stamp_year', 95):02d} {when:%m} {when:%d}"
+    sfnt = TYPE(46)
+    sx, sy = W - 70 - d.textlength(stamp, font=sfnt), TOP + MID - 90
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).text((sx, sy), stamp, font=sfnt, fill=STAMP + (210,))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5)))
+    d.text((sx, sy), stamp, font=sfnt, fill=(255, 180, 95))
+    # bottom band
+    by = TOP + MID
+    d.rectangle((0, by, W, H), fill=MAROON + (255,))
+    d.rectangle((0, by, W, by + 8), fill=MUSTARD + (255,))
+    q = card.get("question") or "আপনার স্মৃতি কমেন্টে লিখুন"
+    qf, ql = _fit(d, q, BN_B, W - 140, 2, 44, 32)
+    yy = by + 46
+    for line in ql:
+        d.text((W // 2, yy + qf.size * 0.6), line, font=qf, fill=CREAM, anchor="mm")
+        yy += int(qf.size * 1.4)
+    d.text((W // 2, H - 58), "Where Memories Play Again  •  fb.com/DopamineDisk", font=TYPE(28),
+           fill=(240, 200, 160), anchor="mm")
+    img.save(path)
+    return path
+
+
+def _run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("ffmpeg failed: " + r.stderr[-800:])
+
+
+def _dur(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+def _has_audio(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+    return bool(out)
+
+
+GRADE = "eq=saturation=0.88:contrast=1.04,colorbalance=rs=.06:gs=.02:bs=-.07:rh=.04:bh=-.05,noise=alls=14:allf=t"
+
+
+def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90, music=None):
+    """footage: path to .mp4 or image. voice: narration mp3 or None.
+    keep_clip_audio: for clips sent by the admin - original sound plays (lowered under the narration)."""
+    work = os.path.dirname(os.path.abspath(out_path))
+    ov = overlay(card, os.path.join(work, "dd_overlay.png"))
+    vdur = _dur(voice) if voice else 0
+    is_video = footage.lower().endswith((".mp4", ".mov", ".m4v", ".webm", ".mkv"))
+    if is_video:
+        cdur = _dur(footage)
+        length = min(max_len, max(cdur if keep_clip_audio else 0, vdur + 1.5, 10))
+    else:
+        length = min(max_len, max(vdur + 1.5, 10))
+    fps = 30
+    inputs, fil = [], []
+    if is_video:
+        inputs += ["-stream_loop", "-1", "-i", footage]
+        fil.append(f"[0:v]scale={W}:{MID}:force_original_aspect_ratio=increase,crop={W}:{MID},fps={fps},{GRADE}[v0]")
+    else:
+        inputs += ["-loop", "1", "-i", footage]
+        frames = int(length * fps)
+        fil.append(f"[0:v]scale={W * 2}:{MID * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{MID * 2},"
+                   f"zoompan=z='min(1.0+0.12*on/{frames},1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                   f":d={frames}:s={W}x{MID}:fps={fps},{GRADE}[v0]")
+    inputs += ["-loop", "1", "-i", ov]
+    fil.append(f"color=c=black:s={W}x{H}:r={fps}[bg];[bg][v0]overlay=0:{TOP}[b1];[b1][1:v]overlay=0:0,format=yuv420p[v]")
+    # audio: vinyl crackle bed + narration + (optional) clip sound
+    n = 2
+    amix = []
+    inputs += ["-f", "lavfi", "-t", str(length), "-i", "anoisesrc=color=pink:amplitude=0.02:seed=7"]
+    fil.append(f"[{n}:a]highpass=f=900,lowpass=f=6000,volume=0.5[crk]")
+    amix.append("[crk]")
+    n += 1
+    if voice:
+        inputs += ["-i", voice]
+        fil.append(f"[{n}:a]adelay=600|600,volume=1.6[nar]")
+        amix.append("[nar]")
+        n += 1
+    clip_audio = is_video and keep_clip_audio and _has_audio(footage)
+    if clip_audio:
+        duck_end = vdur + 0.8 if voice else 0
+        fil.append(f"[0:a]volume='if(lt(t,{duck_end:.2f}),0.22,1.0)':eval=frame,asplit=2[ca][key]")
+        amix.append("[ca]")
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", music]
+        # soft bed; dips further whenever the clip or the narration is speaking/singing
+        fil.append(f"[{n}:a]volume=0.9,afade=t=in:d=1.5[mus0]")
+        if clip_audio:
+            fil.append("[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[mus]")
+        else:
+            fil.append("[mus0]anull[mus]")
+        amix.append("[mus]")
+        n += 1
+    elif clip_audio:
+        fil.append("[key]anullsink")
+    fil.append("".join(amix) + f"amix=inputs={len(amix)}:duration=longest:normalize=0,"
+               f"atrim=0:{length:.2f},afade=t=out:st={max(0, length - 1.2):.2f}:d=1.2[a]")
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fil), "-map", "[v]", "-map", "[a]",
+           "-t", f"{length:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out_path]
+    _run(cmd)
+    return out_path

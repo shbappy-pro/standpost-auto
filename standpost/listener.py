@@ -37,6 +37,18 @@ def _handle(cb, expiry_hours):
         return  # only your own chat can approve
     verdict, _, arg = (cb.get("data") or "").partition("|")
     cb_id, msg_id = cb["id"], msg.get("message_id")
+    if verdict == "ddel":
+        old = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+        try:
+            os.environ["FB_PAGE_ID"] = os.environ.get("DD_FB_PAGE_ID") or "1171773739352927"
+            os.environ["FB_PAGE_TOKEN"] = os.environ.get("DD_FB_PAGE_TOKEN", "")
+            facebook.delete_post(arg)
+            telegram.answer(cb_id, "🗑️ Dopamine Disk থেকে মুছে দেওয়া হয়েছে।", chat, msg_id)
+        except Exception as e:  # noqa: BLE001
+            telegram.answer(cb_id, f"⚠️ মুছতে পারিনি: {str(e)[:150]}", chat, msg_id)
+        finally:
+            os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"] = old[0] or "", old[1] or ""
+        return
     if verdict == "del":
         try:
             facebook.delete_post(arg)
@@ -118,9 +130,42 @@ def status_text():
     return "\n".join(lines)
 
 
+def _dispatch_inputs(workflow, inputs):
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    r = requests.post(f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches",
+                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                      json={"ref": os.environ.get("GITHUB_REF_NAME", "main"), "inputs": inputs}, timeout=30)
+    return r.status_code
+
+
 def _on_text(msg):
     if str(msg.get("chat", {}).get("id")) != str(os.environ.get("TELEGRAM_CHAT_ID")):
         return  # only answer the owner's chat
+    note = msg.get("caption") or ""
+    media = None
+    if msg.get("video"):
+        media = ("video", msg["video"])
+    elif msg.get("photo"):
+        media = ("photo", msg["photo"][-1])
+    elif (msg.get("document") or {}).get("mime_type", "").startswith(("video/", "image/")):
+        doc = msg["document"]
+        media = ("video" if doc["mime_type"].startswith("video/") else "photo", doc)
+    if media:
+        kind, f = media
+        if f.get("file_size", 0) > 20 * 1024 * 1024:
+            telegram.notify("⚠️ ফাইলটা ২০ MB-এর বেশি, Telegram bot এত বড় ফাইল নামাতে পারে না। "
+                            "ছোট করে (২ মিনিটের কম বা কম কোয়ালিটিতে) আবার পাঠান।")
+            return
+        code = _dispatch_inputs("dopamine.yml", {"clip_file": f["file_id"], "clip_kind": kind, "clip_note": note[:900]})
+        telegram.notify("💿 Dopamine Disk: পেয়েছি! টেমপ্লেটে বসিয়ে পোস্ট বানানো হচ্ছে, ৩-৫ মিনিটে জানাব।"
+                        if code == 204 else f"⚠️ কাজ শুরু করা গেল না (HTTP {code})")
+        return
+    text = msg.get("text") or ""
+    if "http" in text:
+        telegram.notify("🔗 লিংক থেকে ভিডিও নামানো হয় না। ক্লিপ/ছবিটা ফোনে সেভ করে সরাসরি এখানে পাঠান, "
+                        "ক্যাপশনে লিখুন: বিষয় | সোর্স (যেমন: ৯০ দশকের হরলিক্সের বিজ্ঞাপন | বিটিভি)। "
+                        "এখনই পোস্ট চাইলে শেষে now লিখুন।")
+        return
     telegram.notify(status_text())
 
 
@@ -134,6 +179,10 @@ def run(minutes=340, autopost_every=15, expiry_hours=8):
         if time.time() >= next_auto:
             _dispatch("autopost.yml")
             next_auto = time.time() + autopost_every * 60
+            runs = getattr(run, "_n", 0) + 1
+            run._n = runs
+            if runs % 4 == 1:  # Dopamine Disk checks its slots about once an hour
+                _dispatch("dopamine.yml")
         try:
             ups = telegram._api("getUpdates", data={"offset": offset, "timeout": 50,
                                                     "allowed_updates": '["callback_query","message"]'})

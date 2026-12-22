@@ -1,0 +1,287 @@
+"""Dopamine Disk autopilot: 1 image post + 1 reel a day (free-licence media), plus clips the admin sends on Telegram.
+
+Run by .github/workflows/dopamine.yml. Facebook credentials: DD_FB_PAGE_ID / DD_FB_PAGE_TOKEN."""
+import argparse
+import contextlib
+import datetime as dt
+import json
+import os
+import random
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import requests  # noqa: E402
+
+from dopamine import music, poster, reel, sources, writer  # noqa: E402
+from standpost import facebook, telegram, voice  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(HERE, "state.json")
+CFG = os.path.join(HERE, "config.json")
+OUT = os.path.join(os.path.dirname(HERE), "output", "dopamine")
+DHAKA = dt.timezone(dt.timedelta(hours=6))
+
+
+def load(p, d):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return d
+
+
+def save(p, data):
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+@contextlib.contextmanager
+def dd_page():
+    """Point the shared Facebook helpers at the Dopamine Disk page for the duration of the block."""
+    old = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+    os.environ["FB_PAGE_ID"] = os.environ.get("DD_FB_PAGE_ID", "1171773739352927")
+    os.environ["FB_PAGE_TOKEN"] = os.environ.get("DD_FB_PAGE_TOKEN", "")
+    try:
+        yield
+    finally:
+        for k, v in zip(("FB_PAGE_ID", "FB_PAGE_TOKEN"), old):
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def publish_photo(path, caption, when_unix=None):
+    page, token = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    data = {"caption": caption, "access_token": token}
+    if when_unix:
+        data.update({"published": "false", "scheduled_publish_time": str(int(when_unix))})
+    with open(path, "rb") as fh:
+        r = requests.post(f"{facebook.GRAPH}/{page}/photos", data=data, files={"source": fh}, timeout=120)
+    res = facebook._check(r)
+    return res.get("post_id") or res.get("id")
+
+
+def notify(pid, title, kind, extra=""):
+    if not telegram.enabled():
+        return
+    pid = str(pid)
+    link = (f"https://www.facebook.com/{pid.split('_')[0]}/posts/{pid.split('_')[1]}" if "_" in pid
+            else f"https://www.facebook.com/reel/{pid}")
+    icon = {"reel": "🎬", "image": "🖼️"}.get(kind, "📌")
+    text = f"💿 Dopamine Disk {icon} {title}\n{link}\n{extra}\nভুল থাকলে নিচের বাটনে চাপুন, Facebook থেকে মুছে যাবে।"
+    buttons = {"inline_keyboard": [[{"text": "🗑️ Dopamine Disk থেকে মুছে দিন", "callback_data": f"ddel|{pid}"[:64]}]]}
+    telegram._api("sendMessage", data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text[:4000],
+                                       "reply_markup": json.dumps(buttons), "disable_web_page_preview": "true"})
+
+
+def caption_with_credit(copy, credit):
+    cap = copy.get("caption", "").strip()
+    if credit:
+        cap += f"\n\n📷 {credit}"
+    return cap
+
+
+def make_image_post(state, rnd, today):
+    """Image post: 'On this day' (Bangladesh, 1971-2005) when there is one with a free photo, else a memory topic."""
+    used = set(state.get("used_photos", []))
+    facts = [f for f in sources.on_this_day(today) if f"{today:%m%d}-{f['year']}" not in state.get("used_facts", [])]
+    for fact in facts[:4]:
+        ph = sources.commons_photo(fact["page"] or fact["text"][:60], used, min_w=900, rnd=rnd) if fact.get("page") else None
+        if ph:
+            copy = writer.write(fact=fact)
+            copy["pillar"], copy["stamp_year"] = "আজকের এই দিনে", fact["year"] % 100
+            state.setdefault("used_facts", []).append(f"{today:%m%d}-{fact['year']}")
+            src = f"উইকিপিডিয়া: {fact['url']}" if fact.get("url") else ""
+            return copy, ph, src
+    topics = load(os.path.join(HERE, "topics.json"), [])
+    recent = state.get("used_topics", [])[-25:]
+    for t in rnd.sample(topics, len(topics)):
+        if t["id"] in recent:
+            continue
+        ph = sources.commons_photo(t["commons"], used, rnd=rnd)
+        if ph:
+            copy = writer.write(topic=t)
+            copy["pillar"] = t["pillar"]
+            state.setdefault("used_topics", []).append(t["id"])
+            return copy, ph, ""
+    raise RuntimeError("no photo found")
+
+
+def run_image(state, rnd, today, dry):
+    copy, ph, src = make_image_post(state, rnd, today)
+    os.makedirs(OUT, exist_ok=True)
+    raw = os.path.join(OUT, "photo.jpg")
+    ph["img"].save(raw, quality=95)
+    copy["source"] = "Wikimedia Commons"
+    out = os.path.join(OUT, f"post-{today}.jpg")
+    poster.render(copy, raw, out, today)
+    cap = caption_with_credit(copy, ph["credit"]) + (f"\n🔗 {src}" if src else "")
+    state.setdefault("used_photos", []).append(ph["title"])
+    print("IMAGE:", copy["headline"])
+    if dry:
+        return out, cap
+    with dd_page():
+        pid = publish_photo(out, cap)
+    notify(pid, copy["headline"], "image")
+    return pid, cap
+
+
+def run_reel(state, rnd, today, dry):
+    topics = load(os.path.join(HERE, "topics.json"), [])
+    recent = state.get("used_topics", [])[-25:]
+    t = next((x for x in rnd.sample(topics, len(topics)) if x["id"] not in recent), topics[0])
+    footage, credit = None, ""
+    clip = sources.pexels_video(t["pexels"], state.get("used_videos", []), rnd=rnd)
+    if clip:
+        footage, credit = clip["path"], clip["credit"]
+        state.setdefault("used_videos", []).append(clip["id"])
+    else:
+        ph = sources.commons_photo(t["commons"], set(state.get("used_photos", [])), rnd=rnd)
+        if not ph:
+            raise RuntimeError("no footage")
+        os.makedirs(OUT, exist_ok=True)
+        footage = os.path.join(OUT, "reel_photo.jpg")
+        ph["img"].save(footage, quality=95)
+        credit = ph["credit"]
+        state.setdefault("used_photos", []).append(ph["title"])
+    copy = writer.write(topic=t)
+    copy["pillar"] = t["pillar"]
+    copy["source"] = credit.split(": ", 1)[-1]
+    os.makedirs(OUT, exist_ok=True)
+    vpath, _ = voice.make_voice(copy.get("narration", ""), os.path.join(OUT, "voice.mp3"))
+    mpath, _ = music.pick(copy.get("mood", "warm"), 70, os.path.join(OUT, "music.mp3"), rnd)
+    out = os.path.join(OUT, f"reel-{today}.mp4")
+    reel.make(copy, out, footage, voice=vpath, music=mpath)
+    cap = caption_with_credit(copy, credit) + "\n🎙️ ভয়েসওভার AI দিয়ে তৈরি"
+    state.setdefault("used_topics", []).append(t["id"])
+    print("REEL:", copy["headline"])
+    if dry:
+        return out, cap
+    with dd_page():
+        vid = facebook.publish_reel(out, cap, mode="publish", ai_label=bool(vpath))
+    notify(vid, copy["headline"], "reel")
+    return vid, cap
+
+
+def parse_note(note):
+    """'বিষয় | সোর্স' or two lines; 'now' anywhere = post right away."""
+    note = (note or "").strip()
+    now_flag = bool(__import__("re").search(r"(^|\s)(now|এখনই)(\s|$)", note, __import__("re").I))
+    note = __import__("re").sub(r"(^|\s)(now|এখনই)(\s|$)", " ", note, flags=__import__("re").I).strip()
+    parts = [x.strip() for x in __import__("re").split(r"\||\n", note) if x.strip()]
+    text = parts[0] if parts else "পুরোনো দিনের একটি স্মৃতি"
+    source = ""
+    for x in parts[1:]:
+        source = x.split(":", 1)[-1].strip() if x.lower().startswith(("source", "সোর্স")) else x
+    return {"text": text, "source": source}, now_flag
+
+
+def next_clip_time(state, cfg, now):
+    h, m = map(int, cfg.get("clip_time", "22:00").split(":"))
+    taken = set(state.get("clip_days", []))
+    day = now.date()
+    for i in range(0, 60):
+        d = day + dt.timedelta(days=i)
+        at = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=DHAKA)
+        if str(d) not in taken and at > now + dt.timedelta(minutes=20):
+            return at
+    return now + dt.timedelta(minutes=30)
+
+
+def run_clip(state, cfg, file_id, kind, note, dry):
+    now = dt.datetime.now(DHAKA)
+    clip_note, now_flag = parse_note(note)
+    os.makedirs(OUT, exist_ok=True)
+    ext = ".jpg" if kind == "photo" else ".mp4"
+    src_path = telegram.download(file_id, os.path.join(OUT, "clip" + ext))
+    copy = writer.write(clip_note=clip_note)
+    copy["pillar"] = "স্মৃতির ঝাঁপি"
+    copy["source"] = clip_note["source"] or "সংগৃহীত"
+    cap = copy.get("caption", "").strip()
+    if clip_note["source"]:
+        cap += f"\n\n📌 সোর্স: {clip_note['source']}"
+    when = None if now_flag else next_clip_time(state, cfg, now)
+    if kind == "photo":
+        out = os.path.join(OUT, "clip-post.jpg")
+        poster.render(copy, src_path, out, now.date())
+    else:
+        mpath, _ = music.pick(copy.get("mood", "warm"), 95, os.path.join(OUT, "music.mp3"))
+        out = os.path.join(OUT, "clip-reel.mp4")
+        reel.make(copy, out, src_path, keep_clip_audio=True, music=mpath)
+    print("CLIP:", copy["headline"], "->", when or "now")
+    if dry:
+        return out
+    with dd_page():
+        if kind == "photo":
+            pid = publish_photo(out, cap, when.timestamp() if when else None)
+        else:
+            pid = facebook.publish_reel(out, cap, mode="schedule" if when else "publish",
+                                        schedule_unix=when.timestamp() if when else None, ai_label=False)
+    if when:
+        state.setdefault("clip_days", []).append(str(when.date()))
+        state["clip_days"] = state["clip_days"][-60:]
+    notify(pid, copy["headline"], "reel" if kind != "photo" else "image",
+           f"⏰ পোস্ট হবে: {when:%d %b, %I:%M %p}" if when else "✅ এখনই পোস্ট হয়েছে")
+    return pid
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", choices=["image", "reel"])
+    ap.add_argument("--clip-file")
+    ap.add_argument("--clip-kind", default="video")
+    ap.add_argument("--clip-note", default="")
+    args = ap.parse_args()
+    cfg = load(CFG, {})
+    state = load(STATE, {"log": []})
+    if args.clip_file:
+        try:
+            run_clip(state, cfg, args.clip_file, args.clip_kind, args.clip_note, args.dry_run)
+        except Exception as e:  # noqa: BLE001
+            print("clip failed:", e)
+            if telegram.enabled():
+                telegram.notify(f"⚠️ Dopamine Disk: ক্লিপটা থেকে পোস্ট বানানো যায়নি: {str(e)[:300]}")
+        if not args.dry_run:
+            save(STATE, state)
+        return 0
+    now = dt.datetime.now(DHAKA)
+    today = now.date()
+    rnd = random.Random(time.time())
+    done = {x["slot"] for x in state["log"] if x["date"] == str(today)}
+    todo = []
+    if args.force:
+        todo = [args.force]
+    else:
+        for slot in cfg.get("slots", []):
+            h, m = map(int, slot["at"].split(":"))
+            due = now.replace(hour=h, minute=m, second=0, microsecond=0)
+            if slot["kind"] not in done and due <= now < due + dt.timedelta(hours=cfg.get("late_window_hours", 4)):
+                todo.append(slot["kind"])
+    if not todo:
+        print("Nothing due now.")
+        return 0
+    if not args.dry_run and not os.environ.get("DD_FB_PAGE_TOKEN"):
+        print("DD_FB_PAGE_TOKEN secret is missing - add it in GitHub Secrets.")
+        return 0
+    for kind in todo[:1]:  # one post per run
+        try:
+            pid, _ = (run_image if kind == "image" else run_reel)(state, rnd, today, args.dry_run)
+            state["log"].append({"date": str(today), "slot": kind, "id": str(pid), "time": now.isoformat()})
+        except Exception as e:  # noqa: BLE001
+            print(f"{kind} failed:", e)
+            if telegram.enabled() and not args.dry_run:
+                telegram.notify(f"⚠️ Dopamine Disk {kind} পোস্ট হয়নি: {str(e)[:300]}")
+    state["log"] = state["log"][-200:]
+    for k in ("used_photos", "used_videos", "used_topics", "used_facts"):
+        state[k] = state.get(k, [])[-400:]
+    if not args.dry_run:
+        save(STATE, state)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

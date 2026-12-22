@@ -1,0 +1,9 @@
+{
+  "_help": "Bangladesh time. Auto posts: one image post and one reel a day. Clips you send on Telegram go out at clip_time (max 1 a day).",
+  "slots": [
+    {"kind": "image", "at": "13:30"},
+    {"kind": "reel", "at": "20:30"}
+  ],
+  "clip_time": "22:00",
+  "late_window_hours": 4
+}
