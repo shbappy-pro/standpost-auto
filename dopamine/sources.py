@@ -20,11 +20,16 @@ def _strip(s):
 def commons_photo(query, used=(), min_w=1000, rnd=None):
     """Returns {"img","credit","title"} for a freely licensed photo matching the query, else None."""
     rnd = rnd or random.Random()
-    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-        "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30, "prop": "imageinfo",
-        "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600})
-    pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=40, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 30, "prop": "imageinfo",
+            "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600})
+        pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+    except Exception as e:  # noqa: BLE001
+        print(f"  commons search failed ({query}): {e}")
+        return None
+    print(f"  commons '{query}': {len(pages)} results")
     rnd.shuffle(pages)
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -42,7 +47,8 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         try:
             data = requests.get(ii.get("thumburl") or ii["url"], headers=UA, timeout=60).content
             img = Image.open(io.BytesIO(data)).convert("RGB")
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            print("   download failed:", str(e)[:100])
             continue
         artist = _strip((meta.get("Artist") or {}).get("value"))[:40] or "Wikimedia Commons"
         return {"img": img, "title": p["title"], "credit": f"ছবি: {artist} / Wikimedia Commons ({lic})"}

@@ -106,7 +106,7 @@ def render(card, photo_path, out_path, when=None):
     shade = Image.new("RGB", photo.size, (20, 12, 8))
     photo = Image.composite(shade, photo, _vignette(photo.size, 120))
     # dark fade at the top of the photo for the headline
-    fade = Image.linear_gradient("L").resize((pw, ph)).point(lambda v: max(0, 215 - v * 2))
+    fade = Image.linear_gradient("L").resize((pw, ph)).point(lambda v: max(0, 235 - int(v * 1.55)))
     photo = Image.composite(Image.new("RGB", photo.size, (22, 14, 9)), photo, fade)
     photo = _grain(photo, 22)
 
