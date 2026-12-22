@@ -30,6 +30,8 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         print(f"  commons search failed ({query}): {e}")
         return None
     print(f"  commons '{query}': {len(pages)} results")
+    if not pages and len(query.split()) > 2:
+        return commons_photo(" ".join(query.split()[:2]), used, min_w, rnd)
     rnd.shuffle(pages)
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -50,7 +52,8 @@ def commons_photo(query, used=(), min_w=1000, rnd=None):
         except Exception as e:  # noqa: BLE001
             print("   download failed:", str(e)[:100])
             continue
-        artist = _strip((meta.get("Artist") or {}).get("value"))[:40] or "Wikimedia Commons"
+        artist = _strip((meta.get("Artist") or {}).get("value"))
+        artist = re.sub(r"^(.{3,}?)\1+$", r"\1", artist)[:40] or "Wikimedia Commons"
         return {"img": img, "title": p["title"], "credit": f"ছবি: {artist} / Wikimedia Commons ({lic})"}
     return None
 

@@ -77,6 +77,11 @@ def notify(pid, title, kind, extra=""):
                                        "reply_markup": json.dumps(buttons), "disable_web_page_preview": "true"})
 
 
+def short_credit(credit):
+    c = credit.split(": ", 1)[-1]
+    return c.split(" / ", 1)[-1] if " / " in c else c
+
+
 def caption_with_credit(copy, credit):
     cap = copy.get("caption", "").strip()
     if credit:
@@ -121,6 +126,8 @@ def run_image(state, rnd, today, dry):
     cap = caption_with_credit(copy, ph["credit"]) + (f"\n🔗 {src}" if src else "")
     state.setdefault("used_photos", []).append(ph["title"])
     print("IMAGE:", copy["headline"])
+    with open(out.rsplit(".", 1)[0] + ".txt", "w", encoding="utf-8") as fh:
+        fh.write(cap)
     if dry:
         return out, cap
     with dd_page():
@@ -151,15 +158,17 @@ def run_reel(state, rnd, today, dry):
         raise RuntimeError("no footage")
     copy = writer.write(topic=t)
     copy["pillar"] = t["pillar"]
-    copy["source"] = credit.split(": ", 1)[-1]
+    copy["source"] = short_credit(credit)
     os.makedirs(OUT, exist_ok=True)
     vpath, _ = voice.make_voice(copy.get("narration", ""), os.path.join(OUT, "voice.mp3"))
     mpath, _ = music.pick(copy.get("mood", "warm"), 70, os.path.join(OUT, "music.mp3"), rnd)
     out = os.path.join(OUT, f"reel-{today}.mp4")
-    reel.make(copy, out, footage, voice=vpath, music=mpath)
+    reel.make(copy, out, footage, voice=vpath, music=mpath, when=today)
     cap = caption_with_credit(copy, credit) + "\n🎙️ ভয়েসওভার AI দিয়ে তৈরি"
     state.setdefault("used_topics", []).append(t["id"])
     print("REEL:", copy["headline"])
+    with open(out.rsplit(".", 1)[0] + ".txt", "w", encoding="utf-8") as fh:
+        fh.write(cap)
     if dry:
         return out, cap
     with dd_page():
@@ -212,7 +221,7 @@ def run_clip(state, cfg, file_id, kind, note, dry):
     else:
         mpath, _ = music.pick(copy.get("mood", "warm"), 95, os.path.join(OUT, "music.mp3"))
         out = os.path.join(OUT, "clip-reel.mp4")
-        reel.make(copy, out, src_path, keep_clip_audio=True, music=mpath)
+        reel.make(copy, out, src_path, keep_clip_audio=True, music=mpath, when=now.date())
     print("CLIP:", copy["headline"], "->", when or "now")
     if dry:
         return out

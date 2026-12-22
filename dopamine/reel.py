@@ -92,14 +92,14 @@ def _has_audio(path):
     return bool(out)
 
 
-GRADE = "eq=saturation=0.88:contrast=1.04,colorbalance=rs=.06:gs=.02:bs=-.07:rh=.04:bh=-.05,noise=alls=14:allf=t"
+GRADE = "eq=saturation=0.88:contrast=1.04,colorbalance=rs=.06:gs=.02:bs=-.07:rh=.04:bh=-.05,noise=alls=8:allf=t"
 
 
-def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90, music=None):
+def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90, music=None, when=None):
     """footage: path to .mp4 or image. voice: narration mp3 or None.
     keep_clip_audio: for clips sent by the admin - original sound plays (lowered under the narration)."""
     work = os.path.dirname(os.path.abspath(out_path))
-    ov = overlay(card, os.path.join(work, "dd_overlay.png"))
+    ov = overlay(card, os.path.join(work, "dd_overlay.png"), when)
     vdur = _dur(voice) if voice else 0
     is_video = footage.lower().endswith((".mp4", ".mov", ".m4v", ".webm", ".mkv"))
     if is_video:
@@ -129,7 +129,7 @@ def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90,
     n += 1
     if voice:
         inputs += ["-i", voice]
-        fil.append(f"[{n}:a]adelay=600|600,volume=1.6[nar]")
+        fil.append(f"[{n}:a]adelay=600|600,volume=1.25[nar]")
         amix.append("[nar]")
         n += 1
     clip_audio = is_video and keep_clip_audio and _has_audio(footage)
@@ -150,9 +150,9 @@ def make(card, out_path, footage, voice=None, keep_clip_audio=False, max_len=90,
     elif clip_audio:
         fil.append("[key]anullsink")
     fil.append("".join(amix) + f"amix=inputs={len(amix)}:duration=longest:normalize=0,"
-               f"atrim=0:{length:.2f},afade=t=out:st={max(0, length - 1.2):.2f}:d=1.2[a]")
+               f"alimiter=limit=0.89,atrim=0:{length:.2f},afade=t=out:st={max(0, length - 1.2):.2f}:d=1.2[a]")
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fil), "-map", "[v]", "-map", "[a]",
-           "-t", f"{length:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-t", f"{length:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out_path]
     _run(cmd)
     return out_path
