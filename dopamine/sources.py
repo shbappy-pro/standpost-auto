@@ -61,7 +61,7 @@ def video_looks_right(path, subject):
     return looks_right(Image.open(frame).convert("RGB"), subject)
 
 
-def commons_video(query, used=(), rnd=None, max_mb=120, subject=None, checks=3):
+def commons_video(query, used=(), rnd=None, max_mb=40, subject=None, checks=2):
     """A freely licensed real video from Wikimedia Commons. Returns {"path","credit","id"} or None."""
     rnd = rnd or random.Random()
     try:
