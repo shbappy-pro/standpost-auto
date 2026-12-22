@@ -1,0 +1,19 @@
+name: Art lab (Dopamin Disk tests)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python scripts/art_lab.py /tmp/art
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          cd /tmp/art && ls -la
+          git init -q && git checkout -q -b art
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -qm art && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" art
