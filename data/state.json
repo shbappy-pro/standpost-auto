@@ -117,7 +117,11 @@
   "news-skysports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games": "2026-12-22T16:30:29.253920+00:00",
   "news-skysports--targets-as-united-consider-january-move-for-al-ahli-forward": "rejected",
   "news-bbcsport-c63rrl4p4zlyo": "rejected",
-  "news-skysports-cord-womens-goalscorer-rejoins-on-three-and-a-half-year-deal": "2026-12-22T17:21:46.281383+00:00"
+  "news-skysports-cord-womens-goalscorer-rejoins-on-three-and-a-half-year-deal": "2026-12-22T17:21:46.281383+00:00",
+  "news-espncricinfo-1568112.html": "rejected",
+  "news-espncricinfo-1568097.html": "rejected",
+  "news-bbcsport-cmvggd7dd0w6o": "rejected",
+  "news-bbcsport-cvgllknrn6ewo": "rejected"
  },
  "log": [
   {
@@ -390,7 +394,9 @@
   "fd-564796-result": "0-3",
   "fd-564788-result": "2-1",
   "fd-567383-result": "2-5",
-  "fd-567387-result": "3-4"
+  "fd-567387-result": "3-4",
+  "fd-567385-result": "3-1",
+  "fd-567384-result": "3-2"
  },
  "pending": {}
 }
