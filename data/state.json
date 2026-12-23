@@ -121,7 +121,10 @@
   "news-espncricinfo-1568112.html": "rejected",
   "news-espncricinfo-1568097.html": "rejected",
   "news-bbcsport-cmvggd7dd0w6o": "rejected",
-  "news-bbcsport-cvgllknrn6ewo": "rejected"
+  "news-bbcsport-cvgllknrn6ewo": "rejected",
+  "fd-567385-result": "error",
+  "news-skysports-d-in-england-test-squad-for-remainder-of-south-africa-series": "rejected",
+  "fd-567384-result": "error"
  },
  "log": [
   {
@@ -375,6 +378,18 @@
    "time": "2026-12-22T17:21:46.281383+00:00",
    "posted": true,
    "date": "2026-12-22"
+  },
+  {
+   "id": "fd-567385-result",
+   "time": "2026-12-23T07:40:26.882741+00:00",
+   "posted": true,
+   "date": "2026-12-23"
+  },
+  {
+   "id": "fd-567384-result",
+   "time": "2026-12-23T07:40:50.938014+00:00",
+   "posted": true,
+   "date": "2026-12-23"
   }
  ],
  "tg_offset": 0,
