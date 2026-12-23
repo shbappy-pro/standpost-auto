@@ -129,7 +129,9 @@
   "news-bbcsport-ck3rrl0jv0e3o": "error",
   "news-espncricinfo-1568122.html": "rejected",
   "news-bbcsport-cq4gg04z20xyo": "rejected",
-  "news-skysports-nsion-as-appeal-verdict-looms-in-case-against-premier-league": "rejected"
+  "news-skysports-nsion-as-appeal-verdict-looms-in-case-against-premier-league": "rejected",
+  "news-bbcsport-ckeqqn3ne4n2o": "error",
+  "news-skysports--regulations-after-bowler-was-involved-in-nightclub-incident": "error"
  },
  "log": [
   {
@@ -405,6 +407,18 @@
   {
    "id": "news-bbcsport-ck3rrl0jv0e3o",
    "time": "2026-12-23T09:36:07.128576+00:00",
+   "posted": true,
+   "date": "2026-12-23"
+  },
+  {
+   "id": "news-bbcsport-ckeqqn3ne4n2o",
+   "time": "2026-12-23T12:09:09.493142+00:00",
+   "posted": true,
+   "date": "2026-12-23"
+  },
+  {
+   "id": "news-skysports--regulations-after-bowler-was-involved-in-nightclub-incident",
+   "time": "2026-12-23T12:10:24.125245+00:00",
    "posted": true,
    "date": "2026-12-23"
   }
