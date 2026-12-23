@@ -467,6 +467,12 @@ def make_one(it, cfg, state, args):
         vid = facebook.publish_photo(media, caption)
     print(f"  Facebook post id: {vid}")
     mark_posted(state, it["id"], True)
+    if cfg.get("instagram_crosspost", True):
+        from standpost import instagram
+        ig_line = instagram.crosspost(media, caption, is_reel)
+        if ig_line:
+            print("  " + ig_line)
+            report = (report or "") + "\n" + ig_line
     if telegram.enabled():
         telegram.send_posted(vid, title, report, is_reel)
     return 1
