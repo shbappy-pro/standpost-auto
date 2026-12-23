@@ -110,13 +110,16 @@ def check_report():
     if missing:
         lines.append("⚠️ অনুমতি নেই: " + ", ".join(sorted(missing)))
     try:
-        ig = requests.get(f"{GRAPH}/{page}", params={"fields": "instagram_business_account{username,followers_count}",
+        ig = requests.get(f"{GRAPH}/{page}", params={"fields": "instagram_business_account{username,followers_count},connected_instagram_account{username}",
                                                      "access_token": token}, timeout=30).json()
         iga = ig.get("instagram_business_account")
         if iga:
             lines.append(f"Instagram: @{iga.get('username')} (ফলোয়ার {iga.get('followers_count', '?')}) যুক্ত আছে")
         elif "error" in ig:
             lines.append("Instagram: দেখা যায়নি — " + str(ig["error"].get("message", ""))[:120])
+        elif ig.get("connected_instagram_account"):
+            lines.append("Instagram: @" + str(ig["connected_instagram_account"].get("username")) +
+                         " যুক্ত, কিন্তু টোকেন দিয়ে পোস্ট করার অনুমতি নেই — টোকেন নতুন করে বানাতে হবে")
         else:
             lines.append("Instagram: এই পেজের সাথে কোনো Instagram প্রফেশনাল অ্যাকাউন্ট যুক্ত নেই")
         lines.append("Instagram অনুমতি: " + ", ".join(sorted(x for x in scopes if x.startswith("instagram"))) or "নেই")
