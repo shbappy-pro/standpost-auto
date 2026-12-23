@@ -85,7 +85,7 @@ def short_credit(credit):
 CAPTION_HEAD = "📝 ক্যাপশন:"
 
 
-def send_for_review(media, raw, copy, cap, kind):
+def send_for_review(media, raw, copy, cap, kind, regen=True):
     """Approval mode: the finished post + a ✅/❌ choice, and the raw photo + texts to design it yourself."""
     chat = os.environ["TELEGRAM_CHAT_ID"]
     if raw and os.path.exists(raw):
@@ -96,9 +96,10 @@ def send_for_review(media, raw, copy, cap, kind):
             telegram._api("sendDocument", data={"chat_id": chat, "caption": pack[:1000]}, files={"document": fh})
     head = f"💿 Dopamine Disk — অনুমোদনের অপেক্ষায় ({'রিল' if kind == 'reel' else 'ছবি'}):\n{copy.get('headline','')}"
     msg, _ = telegram._send_media(chat, media, head)
-    buttons = {"inline_keyboard": [[{"text": "✅ পোস্ট করুন", "callback_data": "ddok|1"},
-                                    {"text": "🔄 আরেকটা বানাও", "callback_data": f"ddnew|{kind}"}],
-                                   [{"text": "❌ বাদ দিন", "callback_data": "ddno|1"}]]}
+    row = [{"text": "✅ পোস্ট করুন", "callback_data": "ddok|1"}]
+    if regen:
+        row.append({"text": "🔄 আরেকটা বানাও", "callback_data": f"ddnew|{kind}"})
+    buttons = {"inline_keyboard": [row, [{"text": "❌ বাদ দিন", "callback_data": "ddno|1"}]]}
     telegram._api("sendMessage", data={"chat_id": chat, "text": CAPTION_HEAD + "\n\n" + cap[:3800],
                                        "reply_to_message_id": msg["message_id"], "reply_markup": json.dumps(buttons)})
 
@@ -248,10 +249,30 @@ def run_clip(state, cfg, file_id, kind, note, dry):
     import re
     ready = bool(re.search(r"(^|\s)(ready|রেডি)(\s|$)", note or "", re.I))
     note = re.sub(r"(^|\s)(ready|রেডি)(\s|$)", " ", note or "", flags=re.I).strip()
+    use_template = bool(re.search(r"(^|\s)(template|টেমপ্লেট)(\s|$)", note, re.I))
+    note = re.sub(r"(^|\s)(template|টেমপ্লেট)(\s|$)", " ", note, flags=re.I).strip()
     clip_note, now_flag = parse_note(note)
     os.makedirs(OUT, exist_ok=True)
     ext = ".jpg" if kind == "photo" else ".mp4"
     src_path = telegram.download(file_id, os.path.join(OUT, "clip" + ext))
+    if not ready and not use_template:
+        # your own photo/video: write the caption (looking at the picture), then ask for approval
+        frame = src_path
+        if kind != "photo":
+            frame = os.path.join(OUT, "clip_frame.jpg")
+            __import__("subprocess").run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "2", "-i", src_path,
+                                          "-frames:v", "1", frame])
+        if not note:
+            clip_note["text"] = ""
+        copy = writer.write(clip_note=clip_note, image=frame)
+        cap = copy.get("caption", "").strip()
+        if clip_note.get("source"):
+            cap = writer.fix_tags(cap + f"\n\n📌 সোর্স: {clip_note['source']}")
+        print("OWN:", copy.get("headline"))
+        if dry:
+            return src_path
+        send_for_review(src_path, None, copy, cap, "reel" if kind != "photo" else "image", regen=False)
+        return "review"
     if ready:  # your own finished design: post as it is
         cap = re.sub(r"(^|\s)(now|এখনই)(\s|$)", " ", note, flags=re.I).strip()
         cap = writer.fix_tags(cap)
@@ -286,6 +307,9 @@ def run_clip(state, cfg, file_id, kind, note, dry):
     print("CLIP:", copy["headline"], "->", when or "now")
     if dry:
         return out
+    if cfg.get("approval", True) and not now_flag:
+        send_for_review(out, None, copy, cap, "reel" if kind != "photo" else "image", regen=False)
+        return "review"
     with dd_page():
         if kind == "photo":
             pid = publish_photo(out, cap, when.timestamp() if when else None)

@@ -45,17 +45,28 @@ def fix_tags(caption):
     return body + "\n\n" + " ".join(good[:9])
 
 
-def write(topic=None, fact=None, clip_note=None):
+def write(topic=None, fact=None, clip_note=None, image=None):
     key = os.environ.get("GEMINI_API_KEY")
     if fact:
         brief = (f"বিষয়: আজকের এই দিনে ({fact['year']} সাল)।\nএকমাত্র তথ্য (ইংরেজি, উইকিপিডিয়া থেকে): {fact['text']}\n"
                  "এই তথ্যের বাইরে কোনো নির্দিষ্ট তথ্য যোগ করবে না। শিরোনামে সালটা রাখবে (বাংলা অঙ্কে)।")
     elif clip_note:
-        brief = (f"বিষয়: পেজ অ্যাডমিনের পাঠানো একটি পুরোনো ক্লিপ/ছবি। অ্যাডমিনের নোট: {clip_note['text']}\n"
+        brief = (f"বিষয়: পেজ অ্যাডমিনের পাঠানো একটি ছবি/ভিডিও। অ্যাডমিনের নোট: {clip_note['text'] or '(নোট নেই — ছবি দেখে বুঝে নাও)'}\n"
                  f"সোর্স: {clip_note.get('source') or 'অজানা'}। নোটের বাইরে কোনো নির্দিষ্ট তথ্য যোগ করবে না।")
     else:
         brief = f"বিষয়: {topic['topic']}। এটা সবার পরিচিত সাধারণ স্মৃতি — নির্দিষ্ট তথ্য ছাড়াই আবেগ দিয়ে লেখো।"
-    body = {"contents": [{"parts": [{"text": RULES + "\n\n" + brief}]}],
+    parts = [{"text": RULES + "\n\n" + brief}]
+    if image and os.path.exists(image):
+        import base64
+        import io
+        from PIL import Image
+        im = Image.open(image).convert("RGB")
+        im.thumbnail((768, 768))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=82)
+        parts.append({"text": "ছবিটা (বা ভিডিওর একটা ফ্রেম) দেখে কী দেখা যাচ্ছে সেটা বুঝে লেখো। ছবিতে যা নেই তা বানাবে না।"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}})
+    body = {"contents": [{"parts": parts}],
             "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}
     err = None
     for _ in range(3):

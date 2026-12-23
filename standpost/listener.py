@@ -190,8 +190,37 @@ def dd_status_text():
     done = [x for x in state.get("log", []) if x.get("date") == today]
     lines = [f"💿 Dopamine Disk ({now:%I:%M %p})", f"আজ তৈরি হয়েছে: {len(done)}টা ({', '.join(x['slot'] for x in done) or 'এখনো কিছু না'})",
              "রোজ: দুপুর ১:৩০ ছবি, রাত ৮:৩০ রিল — অনুমোদনের জন্য এখানে আসবে।",
-             "নিজের ক্লিপ/ছবি পাঠান, ক্যাপশনে: বিষয় | সোর্স। নিজের ডিজাইন হলে শুরুতে ready, এখনই চাইলে now।"]
+             "নিজের বানানো ছবি/ভিডিও পাঠালে: ক্যাপশন লিখে অনুমোদনের জন্য পাঠাব (চাইলে সাথে এক লাইনে বিষয় লিখুন)।",
+             "কোনো ডিজাইন পছন্দ না হলে: নিজে বানিয়ে ওই পোস্টের ক্যাপশন মেসেজে Reply করে পাঠান — সেই ক্যাপশনেই পোস্ট হবে।",
+             "নিজের ক্যাপশনসহ হুবহু পোস্ট: শুরুতে ready (এখনই চাইলে now)। পুরোনো ক্লিপ টেমপ্লেটে বসাতে: template | বিষয় | সোর্স।"]
     return "\n".join(lines)
+
+
+def _post_remake(msg, media, caption):
+    """Your own remake of a suggested design, sent as a reply to its caption: post it with that caption."""
+    kind, f = media
+    if f.get("file_size", 0) > 20 * 1024 * 1024:
+        telegram.notify("⚠️ ফাইলটা ২০ MB-এর বেশি, ছোট করে আবার পাঠান।")
+        return
+    old = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+    try:
+        os.environ["FB_PAGE_ID"] = os.environ.get("DD_FB_PAGE_ID") or "1171773739352927"
+        os.environ["FB_PAGE_TOKEN"] = os.environ.get("DD_FB_PAGE_TOKEN", "")
+        telegram.notify("⏳ আপনার ডিজাইন আর আগের ক্যাপশন দিয়ে পোস্ট হচ্ছে...")
+        os.makedirs(OUT, exist_ok=True)
+        path = telegram.download(f["file_id"], os.path.join(OUT, f"remake_{msg.get('message_id')}" +
+                                                         (".jpg" if kind == "photo" else ".mp4")))
+        pid = facebook.publish_photo(path, caption) if kind == "photo" else facebook.publish_reel(path, caption, mode="publish")
+        pid = str(pid)
+        link = (f"https://www.facebook.com/{pid.split('_')[0]}/posts/{pid.split('_')[1]}" if "_" in pid
+                else f"https://www.facebook.com/reel/{pid}")
+        buttons = {"inline_keyboard": [[{"text": "🗑️ Dopamine Disk থেকে মুছে দিন", "callback_data": f"ddel|{pid}"[:64]}]]}
+        telegram._api("sendMessage", data={"chat_id": os.environ["TELEGRAM_CHAT_ID"],
+                                           "text": f"✅ পোস্ট হয়েছে: {link}", "reply_markup": json.dumps(buttons)})
+    except Exception as e:  # noqa: BLE001
+        telegram.notify(f"⚠️ পোস্ট করা যায়নি: {str(e)[:300]}")
+    finally:
+        os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"] = old[0] or "", old[1] or ""
 
 
 def _on_text(msg):
@@ -213,6 +242,10 @@ def _on_text(msg):
     elif (msg.get("document") or {}).get("mime_type", "").startswith(("video/", "image/")):
         doc = msg["document"]
         media = ("video" if doc["mime_type"].startswith("video/") else "photo", doc)
+    replied = (msg.get("reply_to_message") or {}).get("text") or ""
+    if media and "📝 ক্যাপশন:" in replied:
+        _post_remake(msg, media, replied.split("📝 ক্যাপশন:", 1)[-1].strip())
+        return
     if media:
         kind, f = media
         if f.get("file_size", 0) > 20 * 1024 * 1024:
@@ -220,7 +253,7 @@ def _on_text(msg):
                             "ছোট করে (২ মিনিটের কম বা কম কোয়ালিটিতে) আবার পাঠান।")
             return
         code = _dispatch_inputs("dopamine.yml", {"clip_file": f["file_id"], "clip_kind": kind, "clip_note": note[:900]})
-        telegram.notify("💿 Dopamine Disk: পেয়েছি! টেমপ্লেটে বসিয়ে পোস্ট বানানো হচ্ছে, ৩-৫ মিনিটে জানাব।"
+        telegram.notify("💿 পেয়েছি! ক্যাপশন লিখে অনুমোদনের জন্য পাঠাচ্ছি, ২-৪ মিনিট লাগবে।"
                         if code == 204 else f"⚠️ কাজ শুরু করা গেল না (HTTP {code})")
         return
     text = msg.get("text") or ""
