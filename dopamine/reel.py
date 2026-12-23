@@ -15,6 +15,8 @@ BOT = H - TOP - MID           # bottom band
 
 
 def overlay(card, path, when=None):
+    from standpost.textclean import clean_card
+    card = clean_card(dict(card))
     when = when or dt.date.today()
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     paper = _grain(Image.new("RGB", (W, TOP), (240, 229, 204)), 26)

@@ -453,6 +453,8 @@ def _editorial(card, item, path):
 
 
 def render(card, item, out_path):
+    from standpost.textclean import clean_card
+    card = clean_card(dict(card))
     item = item or {}
     kind, sport = item.get("kind"), item.get("sport")
     if kind in ("result", "upcoming") and sport == "football" and item.get("home"):

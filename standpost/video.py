@@ -692,6 +692,8 @@ def write_wav(path, samples):
 # ---------------- render ----------------
 
 def render(card, out_path, voice_path=None, voice_seconds=0.0, min_seconds=12.0):
+    from standpost.textclean import clean_card
+    card = clean_card(dict(card))
     reel = Reel(card)
     seconds = max(min_seconds, reel.end_t + 3.5, voice_seconds + 2.0)
     wav = out_path + ".wav"

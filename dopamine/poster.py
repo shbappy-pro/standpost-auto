@@ -149,6 +149,8 @@ def _tape(w=150, h=46, angle=0):
 
 
 def render(card, photo_path, out_path, when=None):
+    from standpost.textclean import clean_card
+    card = clean_card(dict(card))
     """Scrapbook page: the whole photo (never cropped) as a taped print, the words on the paper below it."""
     rnd = random.Random(card.get("headline", ""))
     canvas = _grain(Image.new("RGB", (W, H), PAPER), 30)
