@@ -125,7 +125,9 @@
   "fd-567385-result": "error",
   "news-skysports-d-in-england-test-squad-for-remainder-of-south-africa-series": "rejected",
   "fd-567384-result": "error",
-  "news-espncricinfo-1568119.html": "error"
+  "news-espncricinfo-1568119.html": "error",
+  "news-bbcsport-ck3rrl0jv0e3o": "error",
+  "news-espncricinfo-1568122.html": "rejected"
  },
  "log": [
   {
@@ -395,6 +397,12 @@
   {
    "id": "news-espncricinfo-1568119.html",
    "time": "2026-12-23T08:35:51.655546+00:00",
+   "posted": true,
+   "date": "2026-12-23"
+  },
+  {
+   "id": "news-bbcsport-ck3rrl0jv0e3o",
+   "time": "2026-12-23T09:36:07.128576+00:00",
    "posted": true,
    "date": "2026-12-23"
   }
