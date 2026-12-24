@@ -21,7 +21,7 @@ import subprocess
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, features
 
 W, H, FPS = 1080, 1920, 30
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,12 +166,50 @@ def background():
     return bg
 
 
-def cover(img):
-    """Scale + center-crop a picture to fill the 1080x1920 frame."""
+def cover(img, fx=0.5, fy=0.5):
+    """Scale + crop a picture to fill the 1080x1920 frame (fx, fy = which part to keep, 0..1)."""
     s = max(W / img.width, H / img.height)
     img = img.resize((int(img.width * s + 0.5), int(img.height * s + 0.5)), Image.LANCZOS)
-    x, y = (img.width - W) // 2, (img.height - H) // 2
+    x, y = int((img.width - W) * fx), int((img.height - H) * fy)
     return img.crop((x, y, x + W, y + H))
+
+
+# ---- cinematic look (story videos): film grade, vignette, grain ----
+def _curve(lo, hi, gamma):
+    return [max(0, min(255, int(lo + (hi - lo) * ((i / 255) ** gamma)))) for i in range(256)]
+
+
+GRADE_LUT = _curve(4, 250, 1.12) + _curve(8, 246, 1.0) + _curve(16, 238, 0.92)  # warm highlights, teal shadows
+
+
+def grade(img):
+    """Teal-and-amber film grade with a little extra contrast."""
+    from PIL import ImageEnhance
+    img = img.convert("RGB").point(GRADE_LUT)
+    return ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(1.08)).enhance(1.10)
+
+
+_VIG = None
+_GRAIN = []
+
+
+def cinematic_finish(fr, t):
+    """Vignette + moving film grain over the finished frame."""
+    global _VIG
+    if _VIG is None:
+        yy, xx = np.mgrid[0:H, 0:W]
+        r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+        a = np.clip((r - 0.55) / 0.6, 0, 1) ** 1.6 * 170
+        v = np.zeros((H, W, 4), np.uint8)
+        v[..., 3] = a.astype(np.uint8)
+        _VIG = Image.fromarray(v, "RGBA")
+        rng = np.random.default_rng(7)
+        for _ in range(6):
+            n = rng.normal(0, 6, (H // 2, W // 2)).clip(-30, 30).astype(np.int16)
+            _GRAIN.append(np.repeat(np.repeat(n, 2, 0), 2, 1)[..., None])
+    fr.alpha_composite(_VIG)
+    arr = np.asarray(fr.convert("RGB"), np.int16) + _GRAIN[int(t * 24) % len(_GRAIN)]
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
 
 class ClipReader:
@@ -221,13 +259,15 @@ class ClipReader:
             pass
 
 
-def photo_shade():
+def photo_shade(grid=True):
     """Dark gradient over photos (lighter at the top, darkest behind text) + brand grid."""
     a = np.concatenate([np.linspace(70, 20, 260), np.linspace(20, 60, 340), np.linspace(60, 215, 500),
                         np.full(H - 1100, 220.0)])
     sh = np.zeros((H, W, 4), np.uint8)
     sh[..., 3] = a[:, None].astype(np.uint8)
     img = Image.fromarray(sh, "RGBA")
+    if not grid:
+        return img
     d = ImageDraw.Draw(img)
     for x in range(0, W, 60):
         d.line([x, 0, x, H], fill=(255, 255, 255, 6))
@@ -377,12 +417,16 @@ class Reel:
         self.glow = glow_layer()
         self.photo = None
         self.clip = None
+        self.cine = bool(card.get("cinematic"))
         if card.get("video") and os.path.exists(card["video"]):
             self.photo = Image.new("RGB", (W, H), BG)  # placeholder: layout as a photo scene
-            self.shade = photo_shade()
+            self.shade = photo_shade(not self.cine)
         elif card.get("image") and os.path.exists(card["image"]):
-            self.photo = cover(Image.open(card["image"]).convert("RGB"))
-            self.shade = photo_shade()
+            fx, fy = card.get("focus", [0.5, 0.5])
+            self.photo = cover(ImageOps.exif_transpose(Image.open(card["image"])).convert("RGB"), fx, fy)
+            if self.cine:
+                self.photo = grade(self.photo)
+            self.shade = photo_shade(not self.cine)
         self.hdr = header(card.get("source"))
         self.logo = logo_box()
         self.sfx = []          # (time, kind) for the sound track
@@ -546,7 +590,8 @@ class Reel:
 
     def frame(self, t, duration, progress=None):
         if self.clip is not None:
-            fr = self.clip.next().convert("RGBA")
+            fr = self.clip.next()
+            fr = (grade(fr) if self.cine else fr).convert("RGBA")
             fr.alpha_composite(self.shade)
             p = clamp(t / 0.4)
             if p < 1:
@@ -554,13 +599,15 @@ class Reel:
         elif self.photo is not None:
             # Ken Burns: slow zoom in + slight drift
             z = 1.0 + 0.09 * clamp(t / max(duration, 1))
+            if self.card.get("hook"):  # punch-in: starts close, snaps back in the first half second
+                z += 0.22 * (1 - ease_out(clamp(t / 0.6)))
             cw, ch = W / z, H / z
             dx = (W - cw) / 2 + 18 * math.sin(t * 0.25)
             dy = (H - ch) / 2
             fr = self.photo.crop((int(dx), int(dy), int(dx + cw), int(dy + ch))).resize((W, H), Image.BILINEAR)
             fr = fr.convert("RGBA")
             fr.alpha_composite(self.shade)
-            p = clamp(t / 0.6)  # photo fades in from black
+            p = 1 if self.card.get("hook") else clamp(t / 0.6)  # photo fades in from black
             if p < 1:
                 fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, p)
         else:
@@ -580,6 +627,10 @@ class Reel:
         d.text(((W - fnt.getlength(foot)) / 2, 1848), foot, font=fnt, fill=MUTED)
         prog = clamp(t / duration) if progress is None else clamp(progress)
         d.rectangle([0, H - 10, int(W * prog), H], fill=GREEN)
+        if self.cine:
+            fr = cinematic_finish(fr, t)
+            if self.card.get("hook") and t < 0.18:  # white camera flash on the opening frame
+                fr = Image.blend(Image.new("RGBA", (W, H), (255, 255, 255, 255)), fr, t / 0.18)
         return fr
 
 

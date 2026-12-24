@@ -50,6 +50,18 @@ def render_story(story_path, out_path):
     work = out_path + "_parts"
     os.makedirs(work, exist_ok=True)
 
+    # record missing voice-overs once with ElevenLabs (or Gemini), so speed-ups only re-time them
+    for i, sc in enumerate(scenes):
+        if sc.get("voice") and not (sc.get("voice_file") and os.path.exists(sc["voice_file"])):
+            for name, fn in (("ElevenLabs", voice._elevenlabs), ("Gemini", voice._gemini)):
+                out = os.path.join(work, f"rec{i}.{'mp3' if name == 'ElevenLabs' else 'wav'}")
+                try:
+                    if fn(sc["voice"], out) and voice.duration(out) > 0.5:
+                        sc["voice_file"] = out
+                        print(f"  scene {i}: {name} voice")
+                        break
+                except Exception as e:  # noqa: BLE001
+                    print(f"  scene {i}: {name} failed:", e)
     # voice-over first: its length decides each scene's length
     recorded = all(sc.get("voice_file") for sc in scenes)
     rates = ("+0%", "+5%", "+10%", "+14%", "+18%", "+22%", "+26%") if recorded else ("+8%", "+16%", "+24%")
