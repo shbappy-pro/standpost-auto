@@ -154,7 +154,8 @@
   "news-bbcsport-ck0eenxq137jo": "rejected",
   "news-espncricinfo-1568231.html": "rejected",
   "news-bbcsport-cwd00g71kdk4o": "rejected",
-  "news-skysports-e-leicester-where-bad-decisions-made-the-impossible-possible": "rejected"
+  "news-skysports-e-leicester-where-bad-decisions-made-the-impossible-possible": "rejected",
+  "news-skysports-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow": "error"
  },
  "log": [
   {
@@ -448,6 +449,12 @@
   {
    "id": "news-bbcsport-c674480gm220o",
    "time": "2026-12-24T13:15:36.176750+00:00",
+   "posted": true,
+   "date": "2026-12-24"
+  },
+  {
+   "id": "news-skysports-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow",
+   "time": "2026-12-24T14:46:41.863625+00:00",
    "posted": true,
    "date": "2026-12-24"
   }
