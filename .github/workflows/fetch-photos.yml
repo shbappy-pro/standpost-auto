@@ -1,0 +1,40 @@
+name: Fetch free photos
+
+# Downloads freely licensed Wikimedia Commons photos for a story into the story-assets branch.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Folder name"
+        default: "messi"
+      queries:
+        description: "Searches, separated by |"
+        default: "Lionel Messi"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - name: Fetch
+        run: |
+          IFS='|' read -ra Q <<< "${{ github.event.inputs.queries }}"
+          python scripts/fetch_commons.py "/tmp/out/${{ github.event.inputs.name }}" "${Q[@]}"
+      - name: Push to story-assets
+        run: |
+          git config user.name "standpost-bot"
+          git config user.email "standpost-bot@users.noreply.github.com"
+          git fetch origin story-assets || true
+          git checkout -B story-assets origin/story-assets 2>/dev/null || git checkout --orphan story-assets
+          git rm -rq --cached . 2>/dev/null || true
+          rm -rf "photos/${{ github.event.inputs.name }}"; mkdir -p photos
+          cp -r "/tmp/out/${{ github.event.inputs.name }}" photos/
+          git add photos && git commit -qm "photos ${{ github.event.inputs.name }}" && git push -f origin story-assets
