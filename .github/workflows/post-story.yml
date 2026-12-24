@@ -1,0 +1,38 @@
+name: Post story video
+
+# Posts videos/<name>.mp4 from the renders branch as a Facebook reel (+ Instagram reel).
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Story name (messi, neymar, ronaldo...)"
+        required: true
+      schedule_unix:
+        description: "Optional unix time to schedule (empty = post now)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Get video
+        run: |
+          git fetch -q origin renders
+          git show "origin/renders:videos/${{ github.event.inputs.name }}.mp4" > /tmp/story.mp4
+          ls -la /tmp/story.mp4
+      - name: Post
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/post_story.py "${{ github.event.inputs.name }}" /tmp/story.mp4 "${{ github.event.inputs.schedule_unix }}"
