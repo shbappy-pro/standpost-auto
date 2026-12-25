@@ -157,7 +157,8 @@
   "news-skysports-e-leicester-where-bad-decisions-made-the-impossible-possible": "rejected",
   "news-skysports-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow": "error",
   "news-skysports-rica-eyeing-series-victory-after-year-of-complete-convulsion": "rejected",
-  "news-skysports-027-world-cup-after-joining-saracens-from-french-club-toulon": "rejected"
+  "news-skysports-027-world-cup-after-joining-saracens-from-french-club-toulon": "rejected",
+  "news-skysports-o-win-test-series-2-1-as-he-praises-joe-root-and-sonny-baker": "error"
  },
  "log": [
   {
@@ -459,6 +460,12 @@
    "time": "2026-12-24T14:46:41.863625+00:00",
    "posted": true,
    "date": "2026-12-24"
+  },
+  {
+   "id": "news-skysports-o-win-test-series-2-1-as-he-praises-joe-root-and-sonny-baker",
+   "time": "2026-12-25T07:01:09.591564+00:00",
+   "posted": true,
+   "date": "2026-12-25"
   }
  ],
  "tg_offset": 0,
