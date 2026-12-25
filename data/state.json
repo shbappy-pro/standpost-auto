@@ -163,7 +163,8 @@
   "news-espncricinfo-1568062.html": "rejected",
   "news-skysports-ots-side-target-test-series-win-at-centurion-from-boxing-day": "rejected",
   "news-espncricinfo-1568247.html": "rejected",
-  "news-skysports-led-out-of-rest-of-test-series-after-illness-and-eye-surgery": "rejected"
+  "news-skysports-led-out-of-rest-of-test-series-after-illness-and-eye-surgery": "rejected",
+  "news-bbcsport-c6jrr4rx7nxgo": "error"
  },
  "log": [
   {
@@ -469,6 +470,12 @@
   {
    "id": "news-skysports-o-win-test-series-2-1-as-he-praises-joe-root-and-sonny-baker",
    "time": "2026-12-25T07:01:09.591564+00:00",
+   "posted": true,
+   "date": "2026-12-25"
+  },
+  {
+   "id": "news-bbcsport-c6jrr4rx7nxgo",
+   "time": "2026-12-25T10:03:07.218717+00:00",
    "posted": true,
    "date": "2026-12-25"
   }
