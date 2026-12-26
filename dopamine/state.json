@@ -59,6 +59,12 @@
    "slot": "reel",
    "id": "review",
    "time": "2026-12-25T20:39:05.578028+06:00"
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "image",
+   "id": "review",
+   "time": "2026-12-26T13:41:50.089782+06:00"
   }
  ],
  "used_topics": [
@@ -71,7 +77,8 @@
   "fair",
   "camera-film",
   "launch",
-  "kite"
+  "kite",
+  "candy"
  ],
  "used_photos": [
   "File:Pelikan-Kolbenfüller u. Tintenglas 2006-07-26.jpg",
@@ -84,7 +91,8 @@
   "File:999 TSJ...35MM FILM (EXPLORE, 06-09-2026). - Flickr - Salty Lens (Jonny).jpg",
   "File:Ektachrome100ReversalFilmP3.jpg",
   "File:Kodak-Max-400-35mm-Film.jpg",
-  "File:Sadarghat Launch Tarminal.jpg"
+  "File:Sadarghat Launch Tarminal.jpg",
+  "File:A man selling cotton candy.jpg"
  ],
  "used_videos": [
   "366699",
