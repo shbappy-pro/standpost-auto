@@ -167,7 +167,8 @@
   "news-bbcsport-c6jrr4rx7nxgo": "error",
   "news-bbcsport-cq622m64gd85o": "rejected",
   "news-bbcsport-cx8ddj6vj82no": "rejected",
-  "news-skysports-dates-video-and-analysis-as-joe-roots-side-play-at-centurion": "rejected"
+  "news-skysports-dates-video-and-analysis-as-joe-roots-side-play-at-centurion": "rejected",
+  "news-skysports-c5870f6d-0468-5b42-8745-591a863c4a54": "error"
  },
  "log": [
   {
@@ -481,6 +482,12 @@
    "time": "2026-12-25T10:03:07.218717+00:00",
    "posted": true,
    "date": "2026-12-25"
+  },
+  {
+   "id": "news-skysports-c5870f6d-0468-5b42-8745-591a863c4a54",
+   "time": "2026-12-26T08:01:22.647343+00:00",
+   "posted": true,
+   "date": "2026-12-26"
   }
  ],
  "tg_offset": 0,
