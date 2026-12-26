@@ -173,7 +173,9 @@
   "news-bbcsport-cm4gg503g18yo": "rejected",
   "news-bbcsport-cmdx1w7r5p7wo": "rejected",
   "news-skysports-to-xabi-alonso-and-says-chelsea-will-return-to-top-in-future": "rejected",
-  "news-espncricinfo-1568350.html": "rejected"
+  "news-espncricinfo-1568350.html": "rejected",
+  "news-skysports-ts-four-wickets-england-make-blistering-start-to-second-test": "rejected",
+  "news-espncricinfo-1568362.html": "error"
  },
  "log": [
   {
@@ -497,6 +499,12 @@
   {
    "id": "fd-560710-upcoming",
    "time": "2026-12-26T09:02:23.492909+00:00",
+   "posted": true,
+   "date": "2026-12-26"
+  },
+  {
+   "id": "news-espncricinfo-1568362.html",
+   "time": "2026-12-26T10:27:56.002895+00:00",
    "posted": true,
    "date": "2026-12-26"
   }
