@@ -177,7 +177,12 @@
   "news-skysports-ts-four-wickets-england-make-blistering-start-to-second-test": "rejected",
   "news-espncricinfo-1568362.html": "error",
   "fd-560707-upcoming": "error",
-  "news-bbcsport-cx244n8z0m82o": "error"
+  "news-bbcsport-cx244n8z0m82o": "error",
+  "news-bbcsport-cqkgg1wm9ry3o": "error",
+  "news-skysports-st-news-rumours-and-gossip-live-updates-goals-and-highlights": "rejected",
+  "news-skysports-d-test-before-battling-temba-bavuma-fifty-and-joe-root-scare": "error",
+  "news-espncricinfo-1568384.html": "error",
+  "news-espncricinfo-1568395.html": "rejected"
  },
  "log": [
   {
@@ -521,6 +526,24 @@
    "time": "2026-12-26T13:43:13.439528+00:00",
    "posted": true,
    "date": "2026-12-26"
+  },
+  {
+   "id": "news-bbcsport-cqkgg1wm9ry3o",
+   "time": "2026-12-26T18:04:08.652404+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-skysports-d-test-before-battling-temba-bavuma-fifty-and-joe-root-scare",
+   "time": "2026-12-26T18:04:39.629419+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-espncricinfo-1568384.html",
+   "time": "2026-12-26T18:05:00.894749+00:00",
+   "posted": true,
+   "date": "2026-12-27"
   }
  ],
  "tg_offset": 0,
