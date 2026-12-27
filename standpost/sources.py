@@ -195,6 +195,13 @@ TRUSTED_RSS = {
     "The Guardian (football)": ("https://www.theguardian.com/football/rss", "football"),
     "The Guardian (cricket)": ("https://www.theguardian.com/sport/cricket/rss", "cricket"),
     "ESPNcricinfo": ("https://www.espncricinfo.com/rss/content/story/feeds/0.xml", "cricket"),
+    "Sky Sports (cricket)": ("https://www.skysports.com/rss/12341", "cricket"),
+    # added Dec 2026 as second sources, because The Guardian and ESPN news now refuse our requests (403)
+    "The Independent (football)": ("https://www.independent.co.uk/sport/football/rss", "football"),
+    "The Independent (cricket)": ("https://www.independent.co.uk/sport/cricket/rss", "cricket"),
+    "The Telegraph (football)": ("https://www.telegraph.co.uk/football/rss.xml", "football"),
+    "The Telegraph (cricket)": ("https://www.telegraph.co.uk/cricket/rss.xml", "cricket"),
+    "The Daily Star (sports)": ("https://www.thedailystar.net/sports/rss.xml", "cricket"),
 }
 
 
