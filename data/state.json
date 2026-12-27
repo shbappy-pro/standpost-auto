@@ -203,7 +203,11 @@
   "news-theindependent-onnarumma-man-city-goal-newcastle-gary-neville-b3108722.html": "rejected",
   "news-theindependent-joe-gomez-liverpool-hull-goal-iraola-b3108720.html": "error",
   "news-theindependent-ull-city-liverpool-premier-league-goals-result-b3108711.html": "error",
-  "news-thedailystar--sacrifice-worth-it-if-united-escape-drop-pochettino-4370716": "rejected"
+  "news-thedailystar--sacrifice-worth-it-if-united-escape-drop-pochettino-4370716": "rejected",
+  "news-thedailystar-l-amin-turns-34-he-still-the-best-pacer-stats-say-so-4371131": "rejected",
+  "news-thedailystar--london-club-scout-bangladeshi-origin-hockey-talents-4371011": "rejected",
+  "news-thedailystar-bff-renews-push-50000-capacity-stadium-purbachal-4371116": "rejected",
+  "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea": "2026-12-27T18:07:30.196113+00:00"
  },
  "log": [
   {
@@ -661,6 +665,12 @@
    "time": "2026-12-27T06:46:03.747999+00:00",
    "posted": true,
    "date": "2026-12-27"
+  },
+  {
+   "id": "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea",
+   "time": "2026-12-27T18:07:30.196113+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -684,7 +694,8 @@
   "fd-567385-result": "3-1",
   "fd-567384-result": "3-2",
   "fd-560710-result": "1-1",
-  "fd-560707-result": "1-2"
+  "fd-560707-result": "1-2",
+  "fd-560706-result": "1-3"
  },
  "pending": {},
  "recent_topics": [
@@ -789,6 +800,18 @@
     "maintains",
     "run",
     "unbeaten"
+   ]
+  },
+  {
+   "time": "2026-12-27T18:07:30.196166+00:00",
+   "title": "Joao Pedro and Palmer combine for Chelsea's second",
+   "words": [
+    "chelsea's",
+    "combine",
+    "joao",
+    "palmer",
+    "pedro",
+    "second"
    ]
   }
  ]
