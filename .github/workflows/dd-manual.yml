@@ -1,0 +1,24 @@
+name: Dopamine manual post
+
+# Sends dopamine/manual/<name>_post.jpg (or .mp4) + its caption to the Dopamine Disk bot for approval.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Name inside dopamine/manual (without extension)"
+        required: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Send for approval
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.DD_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/dd_manual.py "dopamine/manual/${{ github.event.inputs.name }}"
