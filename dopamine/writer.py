@@ -111,8 +111,14 @@ def _tidy(out):
     return out
 
 
+def _nfc(t):
+    import unicodedata
+    return unicodedata.normalize("NFC", t)
+
+
 def _cliche_count(out):
-    return len(CLICHES.findall(" ".join(str(out.get(k, "")) for k in ("headline", "sub", "caption", "narration"))))
+    text = _nfc(" ".join(str(out.get(k, "")) for k in ("headline", "sub", "caption", "narration")))
+    return len(re.findall(_nfc(CLICHES.pattern), text))
 
 
 def _ask(key, parts, temp):
