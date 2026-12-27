@@ -192,7 +192,19 @@
   "news-thedailystar-iraola-fumes-over-gomez-row-after-liverpool-draw-4370706": "error",
   "news-thedailystar-ity-beat-newcastle-close-arsenal-liverpool-held-hull-4370666": "rejected",
   "news-bbcsport-cke89lll3pqzo": "error",
-  "news-bbcsport-cxr5g111v2dlo": "error"
+  "news-bbcsport-cxr5g111v2dlo": "error",
+  "fd-560710-result": "error",
+  "fd-560707-result": "error",
+  "news-bbcsport-cv366e94dpn1o": "rejected",
+  "news-bbcsport-ck9ddp7pgdj0o": "error",
+  "news-bbcsport-c5rmmng3m09lo": "error",
+  "news-bbcsport-cmn55rd2pvp2o": "rejected",
+  "news-bbcsport-c6lyygm9drw9o": "error",
+  "news-skysports-newcastle-1-2-manchester-city-premier-league-highlights": "error",
+  "news-theindependent-onnarumma-man-city-goal-newcastle-gary-neville-b3108722.html": "rejected",
+  "news-theindependent-joe-gomez-liverpool-hull-goal-iraola-b3108720.html": "error",
+  "news-theindependent-ull-city-liverpool-premier-league-goals-result-b3108711.html": "error",
+  "news-thedailystar--sacrifice-worth-it-if-united-escape-drop-pochettino-4370716": "rejected"
  },
  "log": [
   {
@@ -600,6 +612,54 @@
   {
    "id": "news-bbcsport-cxr5g111v2dlo",
    "time": "2026-12-27T06:20:16.502351+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "fd-560710-result",
+   "time": "2026-12-27T06:43:53.311251+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "fd-560707-result",
+   "time": "2026-12-27T06:44:16.211606+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-ck9ddp7pgdj0o",
+   "time": "2026-12-27T06:44:34.040490+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-c5rmmng3m09lo",
+   "time": "2026-12-27T06:44:53.208283+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-c6lyygm9drw9o",
+   "time": "2026-12-27T06:45:12.342305+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-skysports-newcastle-1-2-manchester-city-premier-league-highlights",
+   "time": "2026-12-27T06:45:30.704916+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-theindependent-joe-gomez-liverpool-hull-goal-iraola-b3108720.html",
+   "time": "2026-12-27T06:45:45.680223+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-theindependent-ull-city-liverpool-premier-league-goals-result-b3108711.html",
+   "time": "2026-12-27T06:46:03.747999+00:00",
    "posted": true,
    "date": "2026-12-27"
   }
