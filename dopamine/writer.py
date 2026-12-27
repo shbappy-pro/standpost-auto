@@ -68,9 +68,12 @@ EDITOR = """তুমি একজন কড়া বাংলা সম্প�
    আজও বেঁচে আছে, অন্যরকম অনুভূতি, ভাষায় প্রকাশ করা যায় না, ফিরে আসবে না, হারিয়ে গেল, নস্টালজিয়ায় ডুবে, মন ছুঁয়ে যায়, অসাধারণ।
 ৩. বাস্তবে অসম্ভব বা অযৌক্তিক কথা ধরো আর ঠিক করো: যে জিনিসের গন্ধ/শব্দ/স্বাদ হয় না তার গন্ধ/শব্দ/স্বাদ (যেমন "নাগরদোলার ঘ্রাণ" ভুল,
    "নাগরদোলার ক্যাঁচক্যাঁচ" ঠিক), ভুল সময়ের জিনিস, বা বাংলাদেশে যা হতো না।
+   জিনিসের গঠনও ঠিক হতে হবে: যেমন কুপিতে কাঁচের চিমনি থাকে না (হারিকেনে থাকে), ৯০-এর পাড়ার অফিসে সাধারণত এসি নয়, ফ্যান।
+   caption, sub আর narration একে অপরের সাথে মিলবে, কোথাও উল্টো কথা থাকবে না।
+   বাংলা অক্ষরে লেখা ইংরেজি শব্দের ভুল বানান ঠিক করো বা বাংলা বসাও (যেমন "পিনপড্রপ নীরবতা" নয়, "পিনপতন নীরবতা")।
 ৪. "মনে পড়ে?", "মনে আছে?" ধরনের একঘেয়ে শেষ বা প্রশ্ন থাকলে বিষয়ের সাথে নির্দিষ্ট, সহজে উত্তর দেওয়া যায় এমন প্রশ্নে বদলাও।
 ৫. BRIEF-এ নেই এমন কোনো তারিখ, সাল, দাম, সংখ্যা, নাম বা ঘটনা থাকলে সেই অংশ মুছে দাও বা প্রশ্নে বদলে দাও।
-৬. যা ঠিক আছে তা বদলাবে না। দৈর্ঘ্য প্রায় একই রাখবে। headline থেকে highlight হুবহু থাকতে হবে।
+৬. caption-এ "• " দিয়ে শুরু হওয়া লাইন থাকলে সেগুলো রাখবে। যা ঠিক আছে তা বদলাবে না। দৈর্ঘ্য প্রায় একই রাখবে। headline থেকে highlight হুবহু থাকতে হবে।
 ৭. হ্যাশট্যাগ শুধু ইংরেজি।
 একই কী-সহ শুধু সংশোধিত JSON ফেরত দাও।"""
 
@@ -156,16 +159,19 @@ def write(topic=None, fact=None, clip_note=None, image=None, fmt=None):
                 print("  editor pass skipped:", str(e)[:100])
             out = _tidy(out)
             out["format"] = fmt
-            n = _cliche_count(out)
+            n = _cliche_count(out) + (2 if fmt == "checklist" and "•" not in out["caption"] else 0)
             print(f"  writer: format={fmt}, clichés={n}")
-            if best is None or n < _cliche_count(best):
+            if best is None or n < best.get("_score", 99):
+                out["_score"] = n
                 best = out
             if n == 0:
+                out.pop("_score", None)
                 return out
         except Exception as e:  # noqa: BLE001
             err = e
             print("  writer retry:", str(e)[:120])
     if best:
+        best.pop("_score", None)
         return best
     print("  writer fallback:", err)
     t = (fact and f"{fact['year']} সালের আজকের দিন") or (clip_note and clip_note["text"]) or topic["topic"]
