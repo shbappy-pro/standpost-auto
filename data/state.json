@@ -182,7 +182,17 @@
   "news-skysports-st-news-rumours-and-gossip-live-updates-goals-and-highlights": "rejected",
   "news-skysports-d-test-before-battling-temba-bavuma-fifty-and-joe-root-scare": "error",
   "news-espncricinfo-1568384.html": "error",
-  "news-espncricinfo-1568395.html": "rejected"
+  "news-espncricinfo-1568395.html": "rejected",
+  "fd-560706-upcoming": "error",
+  "news-bbcsport-cmzxxd5jvzkxo": "error",
+  "news-theindependent-e-man-city-score-doku-donnaruma-murphy-haaland-b3108731.html": "error",
+  "news-thedailystar-s-isnt-normal-raphinha-chasing-messis-la-liga-record-4370756": "rejected",
+  "news-bbcsport-cxj00r620qvjo": "error",
+  "news-skysports-doni-iraola-frustrated-at-injury-incident-that-cost-reds-win": "error",
+  "news-thedailystar-iraola-fumes-over-gomez-row-after-liverpool-draw-4370706": "error",
+  "news-thedailystar-ity-beat-newcastle-close-arsenal-liverpool-held-hull-4370666": "rejected",
+  "news-bbcsport-cke89lll3pqzo": "error",
+  "news-bbcsport-cxr5g111v2dlo": "error"
  },
  "log": [
   {
@@ -544,6 +554,54 @@
    "time": "2026-12-26T18:05:00.894749+00:00",
    "posted": true,
    "date": "2026-12-27"
+  },
+  {
+   "id": "fd-560706-upcoming",
+   "time": "2026-12-27T06:15:04.616046+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-cmzxxd5jvzkxo",
+   "time": "2026-12-27T06:15:56.209811+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-theindependent-e-man-city-score-doku-donnaruma-murphy-haaland-b3108731.html",
+   "time": "2026-12-27T06:17:25.120739+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-cxj00r620qvjo",
+   "time": "2026-12-27T06:18:06.397821+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-skysports-doni-iraola-frustrated-at-injury-incident-that-cost-reds-win",
+   "time": "2026-12-27T06:18:56.119368+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-thedailystar-iraola-fumes-over-gomez-row-after-liverpool-draw-4370706",
+   "time": "2026-12-27T06:19:11.678005+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-cke89lll3pqzo",
+   "time": "2026-12-27T06:19:57.431532+00:00",
+   "posted": true,
+   "date": "2026-12-27"
+  },
+  {
+   "id": "news-bbcsport-cxr5g111v2dlo",
+   "time": "2026-12-27T06:20:16.502351+00:00",
+   "posted": true,
+   "date": "2026-12-27"
   }
  ],
  "tg_offset": 0,
@@ -565,7 +623,9 @@
   "fd-567383-result": "2-5",
   "fd-567387-result": "3-4",
   "fd-567385-result": "3-1",
-  "fd-567384-result": "3-2"
+  "fd-567384-result": "3-2",
+  "fd-560710-result": "1-1",
+  "fd-560707-result": "1-2"
  },
  "pending": {}
 }
