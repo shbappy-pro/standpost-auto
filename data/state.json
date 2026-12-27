@@ -207,7 +207,9 @@
   "news-thedailystar--london-club-scout-bangladeshi-origin-hockey-talents-4371011": "rejected",
   "news-thedailystar-bff-renews-push-50000-capacity-stadium-purbachal-4371116": "rejected",
   "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea": "2026-12-27T18:07:30.196113+00:00",
-  "fd-560706-result": "2026-12-27T19:08:17.604307+00:00"
+  "fd-560706-result": "2026-12-27T19:08:17.604307+00:00",
+  "fd-560703-result": "duplicate",
+  "news-bbcsport-cwm221j3nvvjo": "2026-12-27T19:59:46.188370+00:00"
  },
  "log": [
   {
@@ -677,6 +679,12 @@
    "time": "2026-12-27T19:08:17.604307+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-bbcsport-cwm221j3nvvjo",
+   "time": "2026-12-27T19:59:46.188370+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -827,6 +835,22 @@
     "chelsea",
     "city",
     "coventry"
+   ]
+  },
+  {
+   "time": "2026-12-27T19:59:46.188416+00:00",
+   "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
+   "words": [
+    "did",
+    "fpl",
+    "joao",
+    "lethal",
+    "pedro",
+    "predict",
+    "returns",
+    "reveal",
+    "rogers",
+    "style"
    ]
   }
  ]
