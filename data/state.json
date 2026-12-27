@@ -687,5 +687,110 @@
   "fd-560710-result": "1-1",
   "fd-560707-result": "1-2"
  },
- "pending": {}
+ "pending": {},
+ "recent_topics": [
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Hull City v Liverpool",
+   "words": [
+    "city",
+    "hull",
+    "liverpool"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Newcastle United v Manchester City",
+   "words": [
+    "city",
+    "manchester",
+    "newcastle",
+    "united"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Donnarumma needs to be taken out of Man City team - Rooney",
+   "words": [
+    "city",
+    "donnarumma",
+    "man",
+    "needs",
+    "rooney",
+    "taken",
+    "team"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Is the injury time out law flawed?",
+   "words": [
+    "flawed",
+    "injury",
+    "law",
+    "time"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Hull assistant head coach Holden 'surprised' ref blew whistle in Gomez incident",
+   "words": [
+    "assistant",
+    "blew",
+    "coach",
+    "gomez",
+    "head",
+    "holden",
+    "hull",
+    "incident",
+    "ref",
+    "surprised",
+    "whistle"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Doku brilliance helps Man City overcome Donnarumma error to beat Newcastle",
+   "words": [
+    "beat",
+    "brilliance",
+    "city",
+    "doku",
+    "donnarumma",
+    "error",
+    "helps",
+    "man",
+    "newcastle",
+    "overcome"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Assistant referee apologised over Joe Gomez controversy in Liverpool draw",
+   "words": [
+    "apologised",
+    "assistant",
+    "controversy",
+    "draw",
+    "gomez",
+    "joe",
+    "liverpool",
+    "referee"
+   ]
+  },
+  {
+   "time": "2026-12-27T06:50:00+00:00",
+   "title": "Liverpool left frustrated as draw maintains Hull's unbeaten run",
+   "words": [
+    "draw",
+    "frustrated",
+    "hull's",
+    "left",
+    "liverpool",
+    "maintains",
+    "run",
+    "unbeaten"
+   ]
+  }
+ ]
 }
