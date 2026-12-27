@@ -71,6 +71,12 @@
    "slot": "reel",
    "id": "review",
    "time": "2026-12-26T21:24:05.396410+06:00"
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "image",
+   "id": "review",
+   "time": "2026-12-27T14:26:14.279058+06:00"
   }
  ],
  "used_topics": [
@@ -85,7 +91,8 @@
   "launch",
   "kite",
   "candy",
-  "comics"
+  "comics",
+  "radio"
  ],
  "used_photos": [
   "File:Pelikan-Kolbenfüller u. Tintenglas 2006-07-26.jpg",
@@ -99,7 +106,8 @@
   "File:Ektachrome100ReversalFilmP3.jpg",
   "File:Kodak-Max-400-35mm-Film.jpg",
   "File:Sadarghat Launch Tarminal.jpg",
-  "File:A man selling cotton candy.jpg"
+  "File:A man selling cotton candy.jpg",
+  "File:Vintage National Panasonic Model R-8 Transistor Radio, AM Band, 6 Transistors, Made In Japan (22396428645).jpg"
  ],
  "used_videos": [
   "366699",
