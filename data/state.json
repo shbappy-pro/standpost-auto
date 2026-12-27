@@ -206,7 +206,8 @@
   "news-thedailystar-l-amin-turns-34-he-still-the-best-pacer-stats-say-so-4371131": "rejected",
   "news-thedailystar--london-club-scout-bangladeshi-origin-hockey-talents-4371011": "rejected",
   "news-thedailystar-bff-renews-push-50000-capacity-stadium-purbachal-4371116": "rejected",
-  "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea": "2026-12-27T18:07:30.196113+00:00"
+  "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea": "2026-12-27T18:07:30.196113+00:00",
+  "fd-560706-result": "2026-12-27T19:08:17.604307+00:00"
  },
  "log": [
   {
@@ -670,6 +671,12 @@
    "time": "2026-12-27T18:07:30.196113+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "fd-560706-result",
+   "time": "2026-12-27T19:08:17.604307+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -811,6 +818,15 @@
     "palmer",
     "pedro",
     "second"
+   ]
+  },
+  {
+   "time": "2026-12-27T19:08:17.604351+00:00",
+   "title": "Coventry City v Chelsea",
+   "words": [
+    "chelsea",
+    "city",
+    "coventry"
    ]
   }
  ]
