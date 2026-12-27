@@ -1,0 +1,36 @@
+name: Delete Facebook posts
+
+# Deletes the listed Stand Post Facebook posts (ids separated by spaces). Run only on purpose.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Post ids, space separated (page_post or just the post part)"
+        required: true
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Delete
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          python - <<'PY'
+          import os
+          from standpost import facebook
+          page = os.environ["FB_PAGE_ID"]
+          for i in os.environ["IDS"].split():
+              pid = i if "_" in i else f"{page}_{i}"
+              try:
+                  print(i, facebook.delete_post(pid))
+              except Exception as e:
+                  print(i, "FAILED", e)
+          PY
