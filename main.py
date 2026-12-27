@@ -362,9 +362,18 @@ def run(args):
 
 
 def make_one(it, cfg, state, args):
-    from standpost import poster, telegram, verify, video, voice
+    from standpost import poster, telegram, verify, video, voice  # noqa: F401
     title = it.get("title") or (it.get("home", {}).get("name", "") + " v " + it.get("away", {}).get("name", ""))
     print(f"\n>> {it['kind']} {it['id']}  {title}")
+
+    # ---- check 0: same story already posted in the last 18 hours? (match result + 3 news pieces on it) ----
+    mine = verify._keywords(title)
+    cutoff = (now_utc() - dt.timedelta(hours=18)).isoformat()
+    for old in state.get("recent_topics", []):
+        if old["time"] > cutoff and mine and len(mine & set(old["words"])) >= max(2, 0.5 * min(len(mine), len(old["words"]))):
+            print(f"  same story already posted ({old['title'][:60]}) - skip")
+            state["posted"][it["id"]] = "duplicate"
+            return 0
 
     # ---- check 1: is the information itself confirmed? ----
     if args.fixtures and it["kind"] in ("result", "upcoming"):
@@ -473,6 +482,8 @@ def make_one(it, cfg, state, args):
         vid = facebook.publish_photo(media, caption)
     print(f"  Facebook post id: {vid}")
     mark_posted(state, it["id"], True)
+    state.setdefault("recent_topics", []).append({"time": now_utc().isoformat(), "title": title, "words": sorted(mine)})
+    state["recent_topics"] = state["recent_topics"][-40:]
     report = list(report or [])
     try:  # from here on the post is live: nothing below may undo the count
         if cfg.get("instagram_crosspost", True):
