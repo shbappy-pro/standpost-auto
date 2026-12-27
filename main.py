@@ -42,16 +42,21 @@ def now_utc():
 
 
 def parse_time(s):
+    """Any timestamp string -> timezone-aware UTC datetime (naive ones are taken as UTC), or None."""
     if not s:
         return None
+    t = None
     try:
-        return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
     except ValueError:
         try:
             from email.utils import parsedate_to_datetime
-            return parsedate_to_datetime(s)
+            t = parsedate_to_datetime(s)
         except Exception:  # noqa: BLE001
             return None
+    if t is None:
+        return None
+    return t.replace(tzinfo=dt.timezone.utc) if t.tzinfo is None else t.astimezone(dt.timezone.utc)
 
 
 # ---------------- collecting candidates ----------------
