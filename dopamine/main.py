@@ -151,6 +151,7 @@ def run_image(state, rnd, today, dry):
     with open(out.rsplit(".", 1)[0] + ".txt", "w", encoding="utf-8") as fh:
         fh.write(cap)
     if dry:
+        print("----- CAPTION -----\n" + cap + "\n----- CARD -----\n" + json.dumps({k: copy.get(k) for k in ("headline", "sub", "question", "narration", "format")}, ensure_ascii=False))
         return out, cap
     if load(CFG, {}).get("approval", True):
         send_for_review(out, raw, copy, cap, "image")
@@ -209,6 +210,7 @@ def run_reel(state, rnd, today, dry):
     with open(out.rsplit(".", 1)[0] + ".txt", "w", encoding="utf-8") as fh:
         fh.write(cap)
     if dry:
+        print("----- CAPTION -----\n" + cap + "\n----- CARD -----\n" + json.dumps({k: copy.get(k) for k in ("headline", "sub", "question", "narration", "format")}, ensure_ascii=False))
         return out, cap
     if load(CFG, {}).get("approval", True):
         send_for_review(out, footage if footage.endswith(".jpg") else None, copy, cap, "reel")
