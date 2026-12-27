@@ -124,7 +124,7 @@ def make_image_post(state, rnd, today):
             src = f"উইকিপিডিয়া: {fact['url']}" if fact.get("url") else ""
             return copy, ph, src
     topics = load(os.path.join(HERE, "topics.json"), [])
-    recent = state.get("used_topics", [])[-25:]
+    recent = state.get("used_topics", [])[-50:]
     for t in rnd.sample(topics, len(topics)):
         if t["id"] in recent:
             continue
@@ -163,7 +163,7 @@ def run_image(state, rnd, today, dry):
 
 def run_reel(state, rnd, today, dry):
     topics = load(os.path.join(HERE, "topics.json"), [])
-    recent = state.get("used_topics", [])[-25:]
+    recent = state.get("used_topics", [])[-50:]
     footage, credit, t = None, "", None
     cands = [x for x in rnd.sample(topics, len(topics)) if x["id"] not in recent]
     for t in cands[:5]:  # real video first
