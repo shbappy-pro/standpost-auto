@@ -86,7 +86,7 @@ def _keywords(text):
 SOFT = re.compile(r"^(why|what|how|who|is |are |can |should |could |will |the big|analysis|opinion|verdict|ratings|"
                   r"player ratings|talking points|explained|quiz|podcast|watch|video|highlights|live|latest|"
                   r"scorecard|gossip|transfer news|paper talk|predictions?)\b|[\'\u2018\u2019\"].*[\'\u2018\u2019\"] ?[-\u2013\u2014:]|\?|"
-                  r"\b(live updates|rumou?rs|gossip|as it happened|in pictures)\b|\blatest\s*:", re.I)
+                  r"\b(live updates|rumou?rs|gossip|as it happened|in pictures)\b|\blatest\s*:|\s[-\u2013\u2014]\s*(even\s)?[A-Z][\w'.]+(\s[A-Z][\w'.]+)?(\s+says.*)?$", re.I)
 
 
 def corroborate(item, all_news, cfg):

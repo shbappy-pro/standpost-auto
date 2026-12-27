@@ -344,6 +344,7 @@ def run(args):
     fresh.sort(key=lambda i: i.get("score_rank", 0), reverse=True)
     print(f"Found {len(items)} items, {len(fresh)} new.")
 
+    # force skips quiet hours and daily limits, but never posts more than one run's worth at once
     limit = args.limit or min(cfg.get("max_posts_per_run", 2), left_today if not args.force else 99)
     done = 0
     for it in fresh[:12]:
@@ -472,14 +473,18 @@ def make_one(it, cfg, state, args):
         vid = facebook.publish_photo(media, caption)
     print(f"  Facebook post id: {vid}")
     mark_posted(state, it["id"], True)
-    if cfg.get("instagram_crosspost", True):
-        from standpost import instagram
-        ig_line = instagram.crosspost(media, caption, is_reel)
-        if ig_line:
-            print("  " + ig_line)
-            report = (report or "") + "\n" + ig_line
-    if telegram.enabled():
-        telegram.send_posted(vid, title, report, is_reel)
+    report = list(report or [])
+    try:  # from here on the post is live: nothing below may undo the count
+        if cfg.get("instagram_crosspost", True):
+            from standpost import instagram
+            ig_line = instagram.crosspost(media, caption, is_reel)
+            if ig_line:
+                print("  " + ig_line)
+                report.append(ig_line)
+        if telegram.enabled():
+            telegram.send_posted(vid, title, report, is_reel)
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
     return 1
 
 
