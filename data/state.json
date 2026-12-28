@@ -216,7 +216,8 @@
   "news-bbcsport-cmn00ygz8y07o": "rejected",
   "news-bbcsport-ck86634eg437o": "2026-12-28T05:41:45.970796+00:00",
   "news-bbcsport-cqn44m149vjro": "2026-12-28T06:27:14.335859+00:00",
-  "news-bbcsport-cqrkkej1kjmro": "2026-12-28T07:21:30.657243+00:00"
+  "news-bbcsport-cqrkkej1kjmro": "2026-12-28T07:21:30.657243+00:00",
+  "news-theindependent-stal-palace-score-result-havertz-disasi-dowman-b3108885.html": "2026-12-28T08:21:58.044865+00:00"
  },
  "log": [
   {
@@ -728,6 +729,12 @@
    "time": "2026-12-28T07:21:30.657243+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-theindependent-stal-palace-score-result-havertz-disasi-dowman-b3108885.html",
+   "time": "2026-12-28T08:21:58.044865+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -984,6 +991,23 @@
     "needs",
     "unhappy",
     "var"
+   ]
+  },
+  {
+   "time": "2026-12-28T08:21:58.044896+00:00",
+   "title": "More quality in the final third, you say? Arteta’s Arsenal come unstuck at Crystal Palace",
+   "words": [
+    "arsenal",
+    "arteta",
+    "come",
+    "crystal",
+    "final",
+    "more",
+    "palace",
+    "quality",
+    "third",
+    "unstuck",
+    "you"
    ]
   }
  ]
