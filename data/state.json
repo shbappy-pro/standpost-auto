@@ -222,7 +222,10 @@
   "news-skysports-rica-in-cape-town-as-selectors-seek-cover-amid-illness-fears": "duplicate",
   "news-espncricinfo-1568630.html": "duplicate",
   "news-espncricinfo-1568558.html": "2026-12-28T10:24:46.856765+00:00",
-  "news-espncricinfo-1568645.html": "2026-12-28T11:23:15.994881+00:00"
+  "news-espncricinfo-1568645.html": "2026-12-28T11:23:15.994881+00:00",
+  "news-theindependent-ca-england-second-test-david-bedingham-century-b3109057.html": "duplicate",
+  "news-theindependent-jack-leach-england-south-africa-third-test-b3109035.html": "duplicate",
+  "news-theindependent-uth-africa-gus-atkinson-joe-root-kagiso-rabada-b3108867.html": "2026-12-28T12:21:39.257612+00:00"
  },
  "log": [
   {
@@ -758,6 +761,12 @@
    "time": "2026-12-28T11:23:15.994881+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-theindependent-uth-africa-gus-atkinson-joe-root-kagiso-rabada-b3108867.html",
+   "time": "2026-12-28T12:21:39.257612+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -1068,6 +1077,22 @@
     "commanding",
     "drives",
     "position",
+    "south"
+   ]
+  },
+  {
+   "time": "2026-12-28T12:21:39.257656+00:00",
+   "title": "South Africa apologise after Aiden Markram’s bat hits England fan at Centurion",
+   "words": [
+    "africa",
+    "aiden",
+    "apologise",
+    "bat",
+    "centurion",
+    "england",
+    "fan",
+    "hits",
+    "markram",
     "south"
    ]
   }
