@@ -83,6 +83,12 @@
    "slot": "reel",
    "id": "review",
    "time": "2026-12-27T20:46:17.963038+06:00"
+  },
+  {
+   "date": "2026-12-28",
+   "slot": "image",
+   "id": "review",
+   "time": "2026-12-28T14:07:57.103566+06:00"
   }
  ],
  "used_topics": [
@@ -99,7 +105,8 @@
   "candy",
   "comics",
   "radio",
-  "nokia-snake"
+  "nokia-snake",
+  "btv-antenna"
  ],
  "used_photos": [
   "File:Pelikan-Kolbenfüller u. Tintenglas 2006-07-26.jpg",
@@ -118,7 +125,8 @@
   "File:Nokia 3310 - Front.jpg",
   "File:Nokia 3310 mobile phone.jpg",
   "File:Nokia 3310 phone.jpg",
-  "File:Nokia 3310.JPG"
+  "File:Nokia 3310.JPG",
+  "File:Rabbit ear dipole antenna rooftop elevated.jpg"
  ],
  "used_videos": [
   "366699",
