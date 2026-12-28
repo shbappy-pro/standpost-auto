@@ -207,7 +207,10 @@
   "news-skysports-goal-j-pedro-56-coventry-0-2-chelsea": "2026-12-27T18:07:30.196113+00:00",
   "fd-560706-result": "2026-12-27T19:08:17.604307+00:00",
   "fd-560703-result": "duplicate",
-  "news-bbcsport-cwm221j3nvvjo": "2026-12-27T19:59:46.188370+00:00"
+  "news-bbcsport-cwm221j3nvvjo": "2026-12-27T19:59:46.188370+00:00",
+  "fd-560704-result": "rejected",
+  "news-thedailystar-not-just-players-fitness-the-system-needs-upgrade-4371101": "rejected",
+  "news-bbcsport-c3n0lwww9nkno": "2026-12-28T03:11:31.052875+00:00"
  },
  "log": [
   {
@@ -683,6 +686,12 @@
    "time": "2026-12-27T19:59:46.188370+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-bbcsport-c3n0lwww9nkno",
+   "time": "2026-12-28T03:11:31.052875+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -849,6 +858,20 @@
     "reveal",
     "rogers",
     "style"
+   ]
+  },
+  {
+   "time": "2026-12-28T03:11:31.052947+00:00",
+   "title": "Disasi header earns Palace deserved draw against Arsenal",
+   "words": [
+    "against",
+    "arsenal",
+    "deserved",
+    "disasi",
+    "draw",
+    "earns",
+    "header",
+    "palace"
    ]
   }
  ]
