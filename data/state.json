@@ -217,7 +217,8 @@
   "news-bbcsport-ck86634eg437o": "2026-12-28T05:41:45.970796+00:00",
   "news-bbcsport-cqn44m149vjro": "2026-12-28T06:27:14.335859+00:00",
   "news-bbcsport-cqrkkej1kjmro": "2026-12-28T07:21:30.657243+00:00",
-  "news-theindependent-stal-palace-score-result-havertz-disasi-dowman-b3108885.html": "2026-12-28T08:21:58.044865+00:00"
+  "news-theindependent-stal-palace-score-result-havertz-disasi-dowman-b3108885.html": "2026-12-28T08:21:58.044865+00:00",
+  "news-bbcsport-crkggxpkk2l2o": "2026-12-28T09:22:44.963464+00:00"
  },
  "log": [
   {
@@ -735,6 +736,12 @@
    "time": "2026-12-28T08:21:58.044865+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-bbcsport-crkggxpkk2l2o",
+   "time": "2026-12-28T09:22:44.963464+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -1008,6 +1015,18 @@
     "third",
     "unstuck",
     "you"
+   ]
+  },
+  {
+   "time": "2026-12-28T09:22:44.963510+00:00",
+   "title": "England call up spinner Leach for third Test",
+   "words": [
+    "call",
+    "england",
+    "leach",
+    "spinner",
+    "test",
+    "third"
    ]
   }
  ]
