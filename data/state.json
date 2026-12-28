@@ -218,7 +218,10 @@
   "news-bbcsport-cqn44m149vjro": "2026-12-28T06:27:14.335859+00:00",
   "news-bbcsport-cqrkkej1kjmro": "2026-12-28T07:21:30.657243+00:00",
   "news-theindependent-stal-palace-score-result-havertz-disasi-dowman-b3108885.html": "2026-12-28T08:21:58.044865+00:00",
-  "news-bbcsport-crkggxpkk2l2o": "2026-12-28T09:22:44.963464+00:00"
+  "news-bbcsport-crkggxpkk2l2o": "2026-12-28T09:22:44.963464+00:00",
+  "news-skysports-rica-in-cape-town-as-selectors-seek-cover-amid-illness-fears": "duplicate",
+  "news-espncricinfo-1568630.html": "duplicate",
+  "news-espncricinfo-1568558.html": "2026-12-28T10:24:46.856765+00:00"
  },
  "log": [
   {
@@ -742,6 +745,12 @@
    "time": "2026-12-28T09:22:44.963464+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-espncricinfo-1568558.html",
+   "time": "2026-12-28T10:24:46.856765+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -1027,6 +1036,19 @@
     "spinner",
     "test",
     "third"
+   ]
+  },
+  {
+   "time": "2026-12-28T10:24:46.856815+00:00",
+   "title": "Markram issues apology after accidentally hitting fan with bat",
+   "words": [
+    "accidentally",
+    "apology",
+    "bat",
+    "fan",
+    "hitting",
+    "issues",
+    "markram"
    ]
   }
  ]
