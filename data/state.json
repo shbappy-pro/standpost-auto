@@ -223,7 +223,10 @@
   "news-espncricinfo-1568645.html": "2026-12-28T11:23:15.994881+00:00",
   "news-theindependent-ca-england-second-test-david-bedingham-century-b3109057.html": "duplicate",
   "news-theindependent-jack-leach-england-south-africa-third-test-b3109035.html": "duplicate",
-  "news-theindependent-uth-africa-gus-atkinson-joe-root-kagiso-rabada-b3108867.html": "2026-12-28T12:21:39.257612+00:00"
+  "news-theindependent-uth-africa-gus-atkinson-joe-root-kagiso-rabada-b3108867.html": "2026-12-28T12:21:39.257612+00:00",
+  "news-bbcsport-c8kggyk2q14do": "rejected",
+  "news-thedailystar-urs-drs-fury-walk-drama-seven-rings-win-over-fortune-4372076": "rejected",
+  "news-bbcsport-cqx22p5z2161o": "2026-12-28T18:07:51.632851+00:00"
  },
  "log": [
   {
@@ -765,6 +768,12 @@
    "time": "2026-12-28T12:21:39.257612+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-bbcsport-cqx22p5z2161o",
+   "time": "2026-12-28T18:07:51.632851+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1092,6 +1101,18 @@
     "hits",
     "markram",
     "south"
+   ]
+  },
+  {
+   "time": "2026-12-28T18:07:51.632896+00:00",
+   "title": "Brilliant Bedingham leaves England needing history",
+   "words": [
+    "bedingham",
+    "brilliant",
+    "england",
+    "history",
+    "leaves",
+    "needing"
    ]
   }
  ]
