@@ -18,7 +18,6 @@
   "news-bbcsport-crn800443g1yo": "rejected",
   "news-bbcsport-c8vg22q2z269o": "rejected",
   "news-bbcsport-c9m2jjklrxe6o": "rejected",
-  "news-skysports-ton-play-man-city-liverpool-draw-crystal-palace-in-last-four": "2026-12-18T07:18:05.990964+00:00",
   "news-skysports-579049": "rejected",
   "fd-565894-upcoming": "2026-12-18T13:58:55.241353+00:00",
   "fd-558486-upcoming": "2026-12-18T14:00:05.822909+00:00",
@@ -216,7 +215,8 @@
   "news-bbcsport-cq233n1l1j0zo": "2026-12-28T04:56:17.145898+00:00",
   "news-bbcsport-cmn00ygz8y07o": "rejected",
   "news-bbcsport-ck86634eg437o": "2026-12-28T05:41:45.970796+00:00",
-  "news-bbcsport-cqn44m149vjro": "2026-12-28T06:27:14.335859+00:00"
+  "news-bbcsport-cqn44m149vjro": "2026-12-28T06:27:14.335859+00:00",
+  "news-bbcsport-cqrkkej1kjmro": "2026-12-28T07:21:30.657243+00:00"
  },
  "log": [
   {
@@ -722,6 +722,12 @@
    "time": "2026-12-28T06:27:14.335859+00:00",
    "posted": true,
    "date": "2026-12-28"
+  },
+  {
+   "id": "news-bbcsport-cqrkkej1kjmro",
+   "time": "2026-12-28T07:21:30.657243+00:00",
+   "posted": true,
+   "date": "2026-12-28"
   }
  ],
  "tg_offset": 0,
@@ -962,6 +968,22 @@
     "wait",
     "year",
     "yet"
+   ]
+  },
+  {
+   "time": "2026-12-28T07:21:30.657289+00:00",
+   "title": "'VAR needs more cameras' - Frank unhappy but was Havertz goal handball?",
+   "words": [
+    "but",
+    "cameras",
+    "frank",
+    "goal",
+    "handball",
+    "havertz",
+    "more",
+    "needs",
+    "unhappy",
+    "var"
    ]
   }
  ]
