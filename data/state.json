@@ -253,7 +253,9 @@
   "news-espncricinfo-1568801.html": "rejected",
   "news-thedailystar-frames-year-short-brilliance-4372936": "rejected",
   "news-thedailystar-sses-four-no-relief-yet-rishad-and-hobart-hurricanes-4372941": "rejected",
-  "news-bbcsport-c90kkgz05eg3o": "2026-12-29T18:12:32.984302+00:00"
+  "news-bbcsport-c90kkgz05eg3o": "2026-12-29T18:12:32.984302+00:00",
+  "news-bbcsport-cvgll0125xnxo": "rejected",
+  "news-bbcsport-cjzxxk2y4gx7o": "2026-12-29T19:02:46.069366+00:00"
  },
  "log": [
   {
@@ -885,6 +887,12 @@
    "time": "2026-12-29T18:12:32.984302+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-bbcsport-cjzxxk2y4gx7o",
+   "time": "2026-12-29T19:02:46.069366+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -1394,6 +1402,19 @@
     "mistake",
     "quiet",
     "stay"
+   ]
+  },
+  {
+   "time": "2026-12-29T19:02:46.069409+00:00",
+   "title": "A collective top-order disappointment - SA-England player ratings",
+   "words": [
+    "collective",
+    "disappointment",
+    "england",
+    "order",
+    "player",
+    "ratings",
+    "top"
    ]
   }
  ]
