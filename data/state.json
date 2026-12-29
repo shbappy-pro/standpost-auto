@@ -230,7 +230,8 @@
   "news-bbcsport-c61kkmd94lmmo": "2026-12-28T19:43:38.907259+00:00",
   "news-thedailystar-o-feels-pressure-the-road-1000-mbappe-hails-his-idol-4372436": "rejected",
   "news-skysports-y-as-england-face-defeat-in-second-test-against-south-africa": "2026-12-29T03:10:23.941704+00:00",
-  "news-thedailystar-s-182-south-africa-dominate-2nd-test-against-england-4372196": "2026-12-29T03:56:34.600383+00:00"
+  "news-thedailystar-s-182-south-africa-dominate-2nd-test-against-england-4372196": "2026-12-29T03:56:34.600383+00:00",
+  "news-thedailystar--speed-could-have-helped-me-score-2000-goals-ronaldo-4372476": "rejected"
  },
  "log": [
   {
@@ -826,7 +827,10 @@
   "fd-567384-result": "3-2",
   "fd-560710-result": "1-1",
   "fd-560707-result": "1-2",
-  "fd-560706-result": "1-3"
+  "fd-560706-result": "1-3",
+  "fd-567399-result": "0-2",
+  "fd-567398-result": "1-1",
+  "fd-567394-result": "3-1"
  },
  "pending": {},
  "recent_topics": [
