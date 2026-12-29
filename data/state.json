@@ -244,7 +244,8 @@
   "news-espncricinfo-1568752.html": "rejected",
   "news-theindependent--ronaldo-goals-target-ballon-dor-career-latest-b3109459.html": "rejected",
   "news-skysports-england-lose-top-three-in-25-mins-all-over-them-like-a-rash": "2026-12-29T10:07:53.924435+00:00",
-  "news-bbcsport-c9vggeynkmn2o": "2026-12-29T11:09:06.098808+00:00"
+  "news-bbcsport-c9vggeynkmn2o": "2026-12-29T11:09:06.098808+00:00",
+  "fd-560720-upcoming": "2026-12-29T12:00:24.352755+00:00"
  },
  "log": [
   {
@@ -852,6 +853,12 @@
    "time": "2026-12-29T11:09:06.098808+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "fd-560720-upcoming",
+   "time": "2026-12-29T12:00:24.352755+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1313,6 +1320,15 @@
     "liverpool",
     "wanting",
     "world"
+   ]
+  },
+  {
+   "time": "2026-12-29T12:00:24.352797+00:00",
+   "title": "Everton v Manchester City",
+   "words": [
+    "city",
+    "everton",
+    "manchester"
    ]
   }
  ]
