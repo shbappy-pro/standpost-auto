@@ -249,7 +249,11 @@
   "fd-567397-upcoming": "duplicate",
   "news-bbcsport-c3lyyd8g4v44o": "2026-12-29T13:05:50.980172+00:00",
   "news-thedailystar-political-tensions-wont-affect-cricketing-ties-india-4372886": "rejected",
-  "news-bbcsport-cq2dd4551l01o": "2026-12-29T14:01:40.189616+00:00"
+  "news-bbcsport-cq2dd4551l01o": "2026-12-29T14:01:40.189616+00:00",
+  "news-espncricinfo-1568801.html": "rejected",
+  "news-thedailystar-frames-year-short-brilliance-4372936": "rejected",
+  "news-thedailystar-sses-four-no-relief-yet-rishad-and-hobart-hurricanes-4372941": "rejected",
+  "news-bbcsport-c90kkgz05eg3o": "2026-12-29T18:12:32.984302+00:00"
  },
  "log": [
   {
@@ -875,6 +879,12 @@
    "time": "2026-12-29T14:01:40.189616+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-bbcsport-c90kkgz05eg3o",
+   "time": "2026-12-29T18:12:32.984302+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -1371,6 +1381,19 @@
     "huge",
     "second",
     "test"
+   ]
+  },
+  {
+   "time": "2026-12-29T18:12:32.984353+00:00",
+   "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+   "words": [
+    "apologises",
+    "chelsea",
+    "fans",
+    "fofana",
+    "mistake",
+    "quiet",
+    "stay"
    ]
   }
  ]
