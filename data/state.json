@@ -229,7 +229,8 @@
   "news-skysports-anding-385-run-lead-over-england-on-third-day-of-second-test": "2026-12-28T18:57:16.241735+00:00",
   "news-bbcsport-c61kkmd94lmmo": "2026-12-28T19:43:38.907259+00:00",
   "news-thedailystar-o-feels-pressure-the-road-1000-mbappe-hails-his-idol-4372436": "rejected",
-  "news-skysports-y-as-england-face-defeat-in-second-test-against-south-africa": "2026-12-29T03:10:23.941704+00:00"
+  "news-skysports-y-as-england-face-defeat-in-second-test-against-south-africa": "2026-12-29T03:10:23.941704+00:00",
+  "news-thedailystar-s-182-south-africa-dominate-2nd-test-against-england-4372196": "2026-12-29T03:56:34.600383+00:00"
  },
  "log": [
   {
@@ -795,6 +796,12 @@
    "time": "2026-12-29T03:10:23.941704+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-thedailystar-s-182-south-africa-dominate-2nd-test-against-england-4372196",
+   "time": "2026-12-29T03:56:34.600383+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1176,6 +1183,11 @@
     "time",
     "under"
    ]
+  },
+  {
+   "time": "2026-12-29T03:56:34.600430+00:00",
+   "title": " v ",
+   "words": []
   }
  ]
 }
