@@ -242,7 +242,8 @@
   "news-theindependent-nd-south-africa-bedingham-third-test-day-three-b3109227.html": "duplicate",
   "news-thedailystar-xasperated-modern-tactical-theories-opines-dino-zoff-4372641": "rejected",
   "news-espncricinfo-1568752.html": "rejected",
-  "news-theindependent--ronaldo-goals-target-ballon-dor-career-latest-b3109459.html": "rejected"
+  "news-theindependent--ronaldo-goals-target-ballon-dor-career-latest-b3109459.html": "rejected",
+  "news-skysports-england-lose-top-three-in-25-mins-all-over-them-like-a-rash": "2026-12-29T10:07:53.924435+00:00"
  },
  "log": [
   {
@@ -838,6 +839,12 @@
    "time": "2026-12-29T07:35:03.066094+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-skysports-england-lose-top-three-in-25-mins-all-over-them-like-a-rash",
+   "time": "2026-12-29T10:07:53.924435+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1271,6 +1278,21 @@
     "they",
     "trescothick",
     "urges"
+   ]
+  },
+  {
+   "time": "2026-12-29T10:07:53.924482+00:00",
+   "title": "'All over them like a RASH' - England lose top three in 25 mins!",
+   "words": [
+    "all",
+    "england",
+    "like",
+    "lose",
+    "mins",
+    "rash",
+    "them",
+    "three",
+    "top"
    ]
   }
  ]
