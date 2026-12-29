@@ -234,7 +234,9 @@
   "news-thedailystar--speed-could-have-helped-me-score-2000-goals-ronaldo-4372476": "rejected",
   "fd-567399-result": "2026-12-29T04:57:31.542964+00:00",
   "news-thedailystar-maresca-tells-man-city-beware-upset-everton-4372486": "rejected",
-  "fd-567398-result": "2026-12-29T05:49:16.542936+00:00"
+  "fd-567398-result": "2026-12-29T05:49:16.542936+00:00",
+  "news-thedailystar-cristiano-ronaldo-urges-world-leaders-stop-the-war-4372501": "rejected",
+  "fd-567394-result": "2026-12-29T06:35:38.383156+00:00"
  },
  "log": [
   {
@@ -818,6 +820,12 @@
    "time": "2026-12-29T05:49:16.542936+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "fd-567394-result",
+   "time": "2026-12-29T06:35:38.383156+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1225,6 +1233,14 @@
     "arouca",
     "gil",
     "vicente"
+   ]
+  },
+  {
+   "time": "2026-12-29T06:35:38.383202+00:00",
+   "title": "Porto v CD Nacional",
+   "words": [
+    "nacional",
+    "porto"
    ]
   }
  ]
