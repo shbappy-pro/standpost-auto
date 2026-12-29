@@ -232,7 +232,9 @@
   "news-skysports-y-as-england-face-defeat-in-second-test-against-south-africa": "2026-12-29T03:10:23.941704+00:00",
   "news-thedailystar-s-182-south-africa-dominate-2nd-test-against-england-4372196": "2026-12-29T03:56:34.600383+00:00",
   "news-thedailystar--speed-could-have-helped-me-score-2000-goals-ronaldo-4372476": "rejected",
-  "fd-567399-result": "2026-12-29T04:57:31.542964+00:00"
+  "fd-567399-result": "2026-12-29T04:57:31.542964+00:00",
+  "news-thedailystar-maresca-tells-man-city-beware-upset-everton-4372486": "rejected",
+  "fd-567398-result": "2026-12-29T05:49:16.542936+00:00"
  },
  "log": [
   {
@@ -810,6 +812,12 @@
    "time": "2026-12-29T04:57:31.542964+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "fd-567398-result",
+   "time": "2026-12-29T05:49:16.542936+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1208,6 +1216,15 @@
     "clube",
     "marítimo",
     "sporting"
+   ]
+  },
+  {
+   "time": "2026-12-29T05:49:16.542979+00:00",
+   "title": "Gil Vicente v Arouca",
+   "words": [
+    "arouca",
+    "gil",
+    "vicente"
    ]
   }
  ]
