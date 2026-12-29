@@ -236,7 +236,9 @@
   "news-thedailystar-maresca-tells-man-city-beware-upset-everton-4372486": "rejected",
   "fd-567398-result": "2026-12-29T05:49:16.542936+00:00",
   "news-thedailystar-cristiano-ronaldo-urges-world-leaders-stop-the-war-4372501": "rejected",
-  "fd-567394-result": "2026-12-29T06:35:38.383156+00:00"
+  "fd-567394-result": "2026-12-29T06:35:38.383156+00:00",
+  "news-theindependent-transfers-january-arsenal-man-utd-preview-news-b3106954.html": "rejected",
+  "news-theindependent-land-marcus-trescothick-india-edgbaston-durham-b3109242.html": "2026-12-29T07:35:03.066094+00:00"
  },
  "log": [
   {
@@ -826,6 +828,12 @@
    "time": "2026-12-29T06:35:38.383156+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-theindependent-land-marcus-trescothick-india-edgbaston-durham-b3109242.html",
+   "time": "2026-12-29T07:35:03.066094+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1241,6 +1249,24 @@
    "words": [
     "nacional",
     "porto"
+   ]
+  },
+  {
+   "time": "2026-12-29T07:35:03.066149+00:00",
+   "title": "Marcus Trescothick urges England to believe they can pull off record Test chase",
+   "words": [
+    "believe",
+    "can",
+    "chase",
+    "england",
+    "marcus",
+    "off",
+    "pull",
+    "record",
+    "test",
+    "they",
+    "trescothick",
+    "urges"
    ]
   }
  ]
