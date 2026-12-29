@@ -24,7 +24,6 @@
   "news-bbcsport-cm70221j90ypo": "rejected",
   "news-bbcsport-cm4gnnn93nzgo": "rejected",
   "news-bbcsport-cmewvvdgnk5ko": "rejected",
-  "fd-560696-upcoming": "2026-12-19T13:04:28.783535+00:00",
   "fd-564791-upcoming": "rejected",
   "fd-560700-upcoming": "2026-12-19T13:07:36.329277+00:00",
   "fd-560696-result": "rejected",
@@ -245,7 +244,11 @@
   "news-theindependent--ronaldo-goals-target-ballon-dor-career-latest-b3109459.html": "rejected",
   "news-skysports-england-lose-top-three-in-25-mins-all-over-them-like-a-rash": "2026-12-29T10:07:53.924435+00:00",
   "news-bbcsport-c9vggeynkmn2o": "2026-12-29T11:09:06.098808+00:00",
-  "fd-560720-upcoming": "2026-12-29T12:00:24.352755+00:00"
+  "fd-560720-upcoming": "2026-12-29T12:00:24.352755+00:00",
+  "news-thedailystar-llah-mushfiqur-sanctioned-breaching-bcb-code-conduct-4372831": "rejected",
+  "news-thedailystar-eyond-the-goals-cristiano-ronaldos-humanitarian-side-4372781": "rejected",
+  "fd-567397-upcoming": "duplicate",
+  "news-bbcsport-c3lyyd8g4v44o": "2026-12-29T13:05:50.980172+00:00"
  },
  "log": [
   {
@@ -859,6 +862,12 @@
    "time": "2026-12-29T12:00:24.352755+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-bbcsport-c3lyyd8g4v44o",
+   "time": "2026-12-29T13:05:50.980172+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1329,6 +1338,20 @@
     "city",
     "everton",
     "manchester"
+   ]
+  },
+  {
+   "time": "2026-12-29T13:05:50.980222+00:00",
+   "title": "Pogba urges legends to stop 'killing' Man Utd in media",
+   "words": [
+    "killing",
+    "legends",
+    "man",
+    "media",
+    "pogba",
+    "stop",
+    "urges",
+    "utd"
    ]
   }
  ]
