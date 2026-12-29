@@ -247,7 +247,9 @@
   "news-thedailystar-llah-mushfiqur-sanctioned-breaching-bcb-code-conduct-4372831": "rejected",
   "news-thedailystar-eyond-the-goals-cristiano-ronaldos-humanitarian-side-4372781": "rejected",
   "fd-567397-upcoming": "duplicate",
-  "news-bbcsport-c3lyyd8g4v44o": "2026-12-29T13:05:50.980172+00:00"
+  "news-bbcsport-c3lyyd8g4v44o": "2026-12-29T13:05:50.980172+00:00",
+  "news-thedailystar-political-tensions-wont-affect-cricketing-ties-india-4372886": "rejected",
+  "news-bbcsport-cq2dd4551l01o": "2026-12-29T14:01:40.189616+00:00"
  },
  "log": [
   {
@@ -867,6 +869,12 @@
    "time": "2026-12-29T13:05:50.980172+00:00",
    "posted": true,
    "date": "2026-12-29"
+  },
+  {
+   "id": "news-bbcsport-cq2dd4551l01o",
+   "time": "2026-12-29T14:01:40.189616+00:00",
+   "posted": true,
+   "date": "2026-12-29"
   }
  ],
  "tg_offset": 0,
@@ -1351,6 +1359,18 @@
     "stop",
     "urges",
     "utd"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:01:40.189661+00:00",
+   "title": "England crumble to huge defeat in second Test",
+   "words": [
+    "crumble",
+    "defeat",
+    "england",
+    "huge",
+    "second",
+    "test"
    ]
   }
  ]
