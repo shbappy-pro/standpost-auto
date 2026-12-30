@@ -272,7 +272,8 @@
   "fd-560716-result": "2026-12-30T06:02:51.685512+00:00",
   "fd-562044-result": "2026-12-30T06:48:35.160123+00:00",
   "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00",
-  "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00"
+  "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00",
+  "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle": "2026-12-30T09:51:32.217273+00:00"
  },
  "log": [
   {
@@ -958,6 +959,12 @@
    "time": "2026-12-30T08:50:58.610250+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle",
+   "time": "2026-12-30T09:51:32.217273+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -994,20 +1001,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Assistant referee apologised over Joe Gomez controversy in Liverpool draw",
-   "words": [
-    "apologised",
-    "assistant",
-    "controversy",
-    "draw",
-    "gomez",
-    "joe",
-    "liverpool",
-    "referee"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Liverpool left frustrated as draw maintains Hull's unbeaten run",
@@ -1498,6 +1491,19 @@
     "fatal",
     "missing",
     "santos"
+   ]
+  },
+  {
+   "time": "2026-12-30T09:51:32.217316+00:00",
+   "title": "England player ratings vs SA: Brook struggles as Atkinson impresses",
+   "words": [
+    "atkinson",
+    "brook",
+    "england",
+    "impresses",
+    "player",
+    "ratings",
+    "struggles"
    ]
   }
  ]
