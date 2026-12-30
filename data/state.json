@@ -38,13 +38,9 @@
   "news-skysports-575843": "rejected",
   "news-skysports-goal-b-fernandes-52-arsenal-3-2-manchester-utd": "rejected",
   "news-skysports-goal-b-fernandes-pen-arsenal-2-1-manchester-utd": "rejected",
-  "news-skysports-goal-p-hincapie-32-arsenal-2-0-manchester-utd": "2026-12-20T18:03:39.929975+00:00",
   "news-skysports-goal-c-tzolis-7-arsenal-1-0-manchester-utd": "rejected",
   "news-bbcsport-ckx22e43vdl7o": "rejected",
   "news-bbcsport-c5kgg2nlpw38o": "rejected",
-  "news-bbcsport-cmkggw12wrzpo": "2026-12-20T18:04:22.063155+00:00",
-  "fd-564795-result": "2026-12-20T18:08:36.650790+00:00",
-  "news-skysports-away-after-brilliant-victory-over-south-africa-in-first-test": "2026-12-20T18:09:04.405770+00:00",
   "news-bbcsport-ckj00827ge0do": "rejected",
   "fd-560697-result": "rejected",
   "fd-560693-result": "2026-12-20T18:23:53.326057+00:00",
@@ -277,7 +273,9 @@
   "fd-560714-upcoming": "rejected",
   "news-theindependent-eper-diogenes-missing-speedboat-fatal-accident-b3109980.html": "duplicate",
   "news-bbcsport-crz66p11d6j8o": "rejected",
-  "news-bbcsport-c9gkkmln345po": "2026-12-30T12:45:04.430882+00:00"
+  "news-bbcsport-c9gkkmln345po": "2026-12-30T12:45:04.430882+00:00",
+  "news-thedailystar-bcb-observes-khaleda-zias-first-death-anniversary-4373826": "rejected",
+  "news-thedailystar-os-goalkeeper-diogenes-dies-boating-accident-aged-25-4373756": "2026-12-30T18:11:16.840207+00:00"
  },
  "log": [
   {
@@ -987,6 +985,12 @@
    "time": "2026-12-30T12:45:04.430882+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-thedailystar-os-goalkeeper-diogenes-dies-boating-accident-aged-25-4373756",
+   "time": "2026-12-30T18:11:16.840207+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1023,22 +1027,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T19:59:46.188416+00:00",
-   "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
-   "words": [
-    "did",
-    "fpl",
-    "joao",
-    "lethal",
-    "pedro",
-    "predict",
-    "returns",
-    "reveal",
-    "rogers",
-    "style"
-   ]
-  },
   {
    "time": "2026-12-28T03:11:31.052947+00:00",
    "title": "Disasi header earns Palace deserved draw against Arsenal",
@@ -1521,6 +1509,11 @@
     "order",
     "root"
    ]
+  },
+  {
+   "time": "2026-12-30T18:11:16.840259+00:00",
+   "title": " v ",
+   "words": []
   }
  ]
 }
