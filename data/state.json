@@ -273,7 +273,11 @@
   "news-bbcsport-crz66p11d6j8o": "rejected",
   "news-bbcsport-c9gkkmln345po": "2026-12-30T12:45:04.430882+00:00",
   "news-thedailystar-bcb-observes-khaleda-zias-first-death-anniversary-4373826": "rejected",
-  "news-thedailystar-os-goalkeeper-diogenes-dies-boating-accident-aged-25-4373756": "2026-12-30T18:11:16.840207+00:00"
+  "news-thedailystar-os-goalkeeper-diogenes-dies-boating-accident-aged-25-4373756": "2026-12-30T18:11:16.840207+00:00",
+  "news-skysports-559618": "duplicate",
+  "news-theindependent-bukayo-saka-arsenal-team-news-fulham-b3110300.html": "duplicate",
+  "news-thedailystar-phies-and-eight-shy-1000-four-years-ronaldo-al-nassr-4373806": "rejected",
+  "news-skysports-559620": "2026-12-30T19:10:54.157298+00:00"
  },
  "log": [
   {
@@ -989,6 +993,12 @@
    "time": "2026-12-30T18:11:16.840207+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-skysports-559620",
+   "time": "2026-12-30T19:10:54.157298+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1025,20 +1035,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T03:11:31.052947+00:00",
-   "title": "Disasi header earns Palace deserved draw against Arsenal",
-   "words": [
-    "against",
-    "arsenal",
-    "deserved",
-    "disasi",
-    "draw",
-    "earns",
-    "header",
-    "palace"
-   ]
-  },
   {
    "time": "2026-12-28T04:10:46.700022+00:00",
    "title": "Rashford scores stunner as Man Utd beat Forest",
@@ -1512,6 +1508,21 @@
    "time": "2026-12-30T18:11:16.840259+00:00",
    "title": " v ",
    "words": []
+  },
+  {
+   "time": "2026-12-30T19:10:54.157348+00:00",
+   "title": "Joao Pedro on bench, Ezenwata a shock starter in Ipswich vs Chelsea LIVE!",
+   "words": [
+    "bench",
+    "chelsea",
+    "ezenwata",
+    "ipswich",
+    "joao",
+    "live",
+    "pedro",
+    "shock",
+    "starter"
+   ]
   }
  ]
 }
