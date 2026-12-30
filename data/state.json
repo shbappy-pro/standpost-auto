@@ -275,7 +275,12 @@
   "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00",
   "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle": "2026-12-30T09:51:32.217273+00:00",
   "fd-560712-upcoming": "2026-12-30T10:44:38.601957+00:00",
-  "fd-560717-upcoming": "2026-12-30T11:44:05.448354+00:00"
+  "fd-560717-upcoming": "2026-12-30T11:44:05.448354+00:00",
+  "fd-560718-upcoming": "rejected",
+  "fd-560714-upcoming": "rejected",
+  "news-theindependent-eper-diogenes-missing-speedboat-fatal-accident-b3109980.html": "duplicate",
+  "news-bbcsport-crz66p11d6j8o": "rejected",
+  "news-bbcsport-c9gkkmln345po": "2026-12-30T12:45:04.430882+00:00"
  },
  "log": [
   {
@@ -979,6 +984,12 @@
    "time": "2026-12-30T11:44:05.448354+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-bbcsport-c9gkkmln345po",
+   "time": "2026-12-30T12:45:04.430882+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -1015,15 +1026,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T19:08:17.604351+00:00",
-   "title": "Coventry City v Chelsea",
-   "words": [
-    "chelsea",
-    "city",
-    "coventry"
-   ]
-  },
   {
    "time": "2026-12-27T19:59:46.188416+00:00",
    "title": "'Lethal' Joao Pedro returns in style - did Rogers predict it with FPL reveal?",
@@ -1509,6 +1511,18 @@
     "manchester",
     "sunderland",
     "united"
+   ]
+  },
+  {
+   "time": "2026-12-30T12:45:04.430927+00:00",
+   "title": "England to discuss moving Root & Brook up order",
+   "words": [
+    "brook",
+    "discuss",
+    "england",
+    "moving",
+    "order",
+    "root"
    ]
   }
  ]
