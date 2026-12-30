@@ -271,7 +271,8 @@
   "news-thedailystar-my-medicine-dangerous-neighbourhood-lautaro-martinez-4373386": "rejected",
   "fd-560716-result": "2026-12-30T06:02:51.685512+00:00",
   "fd-562044-result": "2026-12-30T06:48:35.160123+00:00",
-  "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00"
+  "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00",
+  "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00"
  },
  "log": [
   {
@@ -951,6 +952,12 @@
    "time": "2026-12-30T07:49:00.357252+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-bbcsport-cvn004j7yxego",
+   "time": "2026-12-30T08:50:58.610250+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -987,22 +994,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Doku brilliance helps Man City overcome Donnarumma error to beat Newcastle",
-   "words": [
-    "beat",
-    "brilliance",
-    "city",
-    "doku",
-    "donnarumma",
-    "error",
-    "helps",
-    "man",
-    "newcastle",
-    "overcome"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Assistant referee apologised over Joe Gomez controversy in Liverpool draw",
@@ -1495,6 +1486,18 @@
     "setbacks",
     "thriving",
     "van"
+   ]
+  },
+  {
+   "time": "2026-12-30T08:50:58.610300+00:00",
+   "title": "Santos' Diogenes missing after fatal boat accident",
+   "words": [
+    "accident",
+    "boat",
+    "diogenes",
+    "fatal",
+    "missing",
+    "santos"
    ]
   }
  ]
