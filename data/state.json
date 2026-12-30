@@ -259,7 +259,15 @@
   "fd-560720-result": "duplicate",
   "news-bbcsport-cw2334r01velo": "rejected",
   "news-thedailystar-esca-drops-donnarumma-city-stumble-everton-stalemate-4373286": "2026-12-30T03:09:27.758342+00:00",
-  "fd-567397-result": "2026-12-30T04:09:52.882924+00:00"
+  "fd-567397-result": "2026-12-30T04:09:52.882924+00:00",
+  "news-thedailystar-im-need-wins-international-tournament-nepal-4373361": "rejected",
+  "news-thedailystar-goalkeeper-diogenes-missing-after-speedboat-accident-4373346": "rejected",
+  "news-bbcsport-cm3vvwn7z75wo": "rejected",
+  "news-bbcsport-cmx28rrryqqeo": "duplicate",
+  "news-skysports-everton-0-0-man-city-premier-league-highlights": "duplicate",
+  "news-skysports-559617": "duplicate",
+  "news-theindependent-everton-man-city-result-score-premier-league-b3109749.html": "duplicate",
+  "news-theindependent-tottenham-brighton-score-result-omar-marmoush-b3109818.html": "rejected"
  },
  "log": [
   {
@@ -943,7 +951,11 @@
   "fd-567399-result": "0-2",
   "fd-567398-result": "1-1",
   "fd-567394-result": "3-1",
-  "fd-567397-result": "3-1"
+  "fd-567397-result": "3-1",
+  "fd-560719-result": "1-1",
+  "fd-560716-result": "0-5",
+  "fd-562044-result": "0-1",
+  "fd-567393-result": "2-2"
  },
  "pending": {},
  "recent_topics": [
