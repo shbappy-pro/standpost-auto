@@ -271,7 +271,8 @@
   "fd-560719-result": "2026-12-30T05:17:05.643201+00:00",
   "news-thedailystar-bangladeshs-year-without-sporting-hero-4373391": "rejected",
   "news-thedailystar-my-medicine-dangerous-neighbourhood-lautaro-martinez-4373386": "rejected",
-  "fd-560716-result": "2026-12-30T06:02:51.685512+00:00"
+  "fd-560716-result": "2026-12-30T06:02:51.685512+00:00",
+  "fd-562044-result": "2026-12-30T06:48:35.160123+00:00"
  },
  "log": [
   {
@@ -939,6 +940,12 @@
    "time": "2026-12-30T06:02:51.685512+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-562044-result",
+   "time": "2026-12-30T06:48:35.160123+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -975,16 +982,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Is the injury time out law flawed?",
-   "words": [
-    "flawed",
-    "injury",
-    "law",
-    "time"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Hull assistant head coach Holden 'surprised' ref blew whistle in Gomez incident",
@@ -1488,6 +1485,15 @@
     "hull",
     "leeds",
     "united"
+   ]
+  },
+  {
+   "time": "2026-12-30T06:48:35.160165+00:00",
+   "title": "Wrexham v Blackburn Rovers",
+   "words": [
+    "blackburn",
+    "rovers",
+    "wrexham"
    ]
   }
  ]
