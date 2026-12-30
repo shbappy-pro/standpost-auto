@@ -107,6 +107,12 @@
    "slot": "reel",
    "id": "review",
    "time": "2026-12-29T21:10:04.804205+06:00"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "image",
+   "id": "review",
+   "time": "2026-12-30T14:12:09.547475+06:00"
   }
  ],
  "used_topics": [
@@ -127,7 +133,8 @@
   "btv-antenna",
   "wristwatch",
   "ice-lolly",
-  "tiffin-carrier"
+  "tiffin-carrier",
+  "gramophone"
  ],
  "used_photos": [
   "File:Pelikan-Kolbenfüller u. Tintenglas 2006-07-26.jpg",
@@ -151,7 +158,8 @@
   "File:Street food(1).jpg",
   "File:Henkelmann hg.jpg",
   "File:Henkelmann-teile hg.jpg",
-  "File:Henkelmänner.jpg"
+  "File:Henkelmänner.jpg",
+  "File:Fonógrafo manual portátil.jpg"
  ],
  "used_videos": [
   "366699",
