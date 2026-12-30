@@ -272,7 +272,8 @@
   "news-thedailystar-bangladeshs-year-without-sporting-hero-4373391": "rejected",
   "news-thedailystar-my-medicine-dangerous-neighbourhood-lautaro-martinez-4373386": "rejected",
   "fd-560716-result": "2026-12-30T06:02:51.685512+00:00",
-  "fd-562044-result": "2026-12-30T06:48:35.160123+00:00"
+  "fd-562044-result": "2026-12-30T06:48:35.160123+00:00",
+  "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00"
  },
  "log": [
   {
@@ -946,6 +947,12 @@
    "time": "2026-12-30T06:48:35.160123+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-bbcsport-c5m2l0xj87yno",
+   "time": "2026-12-30T07:49:00.357252+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -982,23 +989,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Hull assistant head coach Holden 'surprised' ref blew whistle in Gomez incident",
-   "words": [
-    "assistant",
-    "blew",
-    "coach",
-    "gomez",
-    "head",
-    "holden",
-    "hull",
-    "incident",
-    "ref",
-    "surprised",
-    "whistle"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Doku brilliance helps Man City overcome Donnarumma error to beat Newcastle",
@@ -1494,6 +1484,19 @@
     "blackburn",
     "rovers",
     "wrexham"
+   ]
+  },
+  {
+   "time": "2026-12-30T07:49:00.357294+00:00",
+   "title": "The 'next Van Dijk' thriving after Barca & Chelsea setbacks",
+   "words": [
+    "barca",
+    "chelsea",
+    "dijk",
+    "next",
+    "setbacks",
+    "thriving",
+    "van"
    ]
   }
  ]
