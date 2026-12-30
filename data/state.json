@@ -273,7 +273,8 @@
   "fd-562044-result": "2026-12-30T06:48:35.160123+00:00",
   "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00",
   "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00",
-  "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle": "2026-12-30T09:51:32.217273+00:00"
+  "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle": "2026-12-30T09:51:32.217273+00:00",
+  "fd-560712-upcoming": "2026-12-30T10:44:38.601957+00:00"
  },
  "log": [
   {
@@ -965,6 +966,12 @@
    "time": "2026-12-30T09:51:32.217273+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-560712-upcoming",
+   "time": "2026-12-30T10:44:38.601957+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -1001,20 +1008,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Liverpool left frustrated as draw maintains Hull's unbeaten run",
-   "words": [
-    "draw",
-    "frustrated",
-    "hull's",
-    "left",
-    "liverpool",
-    "maintains",
-    "run",
-    "unbeaten"
-   ]
-  },
   {
    "time": "2026-12-27T18:07:30.196166+00:00",
    "title": "Joao Pedro and Palmer combine for Chelsea's second",
@@ -1504,6 +1497,14 @@
     "player",
     "ratings",
     "struggles"
+   ]
+  },
+  {
+   "time": "2026-12-30T10:44:38.602006+00:00",
+   "title": "Fulham v Arsenal",
+   "words": [
+    "arsenal",
+    "fulham"
    ]
   }
  ]
