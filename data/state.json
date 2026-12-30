@@ -267,7 +267,8 @@
   "news-skysports-everton-0-0-man-city-premier-league-highlights": "duplicate",
   "news-skysports-559617": "duplicate",
   "news-theindependent-everton-man-city-result-score-premier-league-b3109749.html": "duplicate",
-  "news-theindependent-tottenham-brighton-score-result-omar-marmoush-b3109818.html": "rejected"
+  "news-theindependent-tottenham-brighton-score-result-omar-marmoush-b3109818.html": "rejected",
+  "fd-560719-result": "2026-12-30T05:17:05.643201+00:00"
  },
  "log": [
   {
@@ -923,6 +924,12 @@
    "time": "2026-12-30T04:09:52.882924+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-560719-result",
+   "time": "2026-12-30T05:17:05.643201+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -959,16 +966,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Newcastle United v Manchester City",
-   "words": [
-    "city",
-    "manchester",
-    "newcastle",
-    "united"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Donnarumma needs to be taken out of Man City team - Rooney",
@@ -1474,6 +1471,17 @@
     "portugal",
     "sport",
     "sporting"
+   ]
+  },
+  {
+   "time": "2026-12-30T05:17:05.643243+00:00",
+   "title": "Tottenham Hotspur v Brighton & Hove Albion",
+   "words": [
+    "albion",
+    "brighton",
+    "hotspur",
+    "hove",
+    "tottenham"
    ]
   }
  ]
