@@ -274,7 +274,8 @@
   "news-bbcsport-c5m2l0xj87yno": "2026-12-30T07:49:00.357252+00:00",
   "news-bbcsport-cvn004j7yxego": "2026-12-30T08:50:58.610250+00:00",
   "news-skysports-harry-brooks-concerning-form-continues-as-top-order-struggle": "2026-12-30T09:51:32.217273+00:00",
-  "fd-560712-upcoming": "2026-12-30T10:44:38.601957+00:00"
+  "fd-560712-upcoming": "2026-12-30T10:44:38.601957+00:00",
+  "fd-560717-upcoming": "2026-12-30T11:44:05.448354+00:00"
  },
  "log": [
   {
@@ -972,6 +973,12 @@
    "time": "2026-12-30T10:44:38.601957+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-560717-upcoming",
+   "time": "2026-12-30T11:44:05.448354+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -1008,18 +1015,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T18:07:30.196166+00:00",
-   "title": "Joao Pedro and Palmer combine for Chelsea's second",
-   "words": [
-    "chelsea's",
-    "combine",
-    "joao",
-    "palmer",
-    "pedro",
-    "second"
-   ]
-  },
   {
    "time": "2026-12-27T19:08:17.604351+00:00",
    "title": "Coventry City v Chelsea",
@@ -1505,6 +1500,15 @@
    "words": [
     "arsenal",
     "fulham"
+   ]
+  },
+  {
+   "time": "2026-12-30T11:44:05.448396+00:00",
+   "title": "Manchester United v Sunderland",
+   "words": [
+    "manchester",
+    "sunderland",
+    "united"
    ]
   }
  ]
