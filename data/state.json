@@ -255,7 +255,10 @@
   "news-bbcsport-c90kkgz05eg3o": "2026-12-29T18:12:32.984302+00:00",
   "news-bbcsport-cvgll0125xnxo": "rejected",
   "news-bbcsport-cjzxxk2y4gx7o": "2026-12-29T19:02:46.069366+00:00",
-  "news-bbcsport-cmy44l71k8ezo": "2026-12-29T19:57:28.291035+00:00"
+  "news-bbcsport-cmy44l71k8ezo": "2026-12-29T19:57:28.291035+00:00",
+  "fd-560720-result": "duplicate",
+  "news-bbcsport-cw2334r01velo": "rejected",
+  "news-thedailystar-esca-drops-donnarumma-city-stumble-everton-stalemate-4373286": "2026-12-30T03:09:27.758342+00:00"
  },
  "log": [
   {
@@ -899,6 +902,12 @@
    "time": "2026-12-29T19:57:28.291035+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "news-thedailystar-esca-drops-donnarumma-city-stumble-everton-stalemate-4373286",
+   "time": "2026-12-30T03:09:27.758342+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -926,7 +935,8 @@
   "fd-560706-result": "1-3",
   "fd-567399-result": "0-2",
   "fd-567398-result": "1-1",
-  "fd-567394-result": "3-1"
+  "fd-567394-result": "3-1",
+  "fd-567397-result": "3-1"
  },
  "pending": {},
  "recent_topics": [
@@ -1438,6 +1448,11 @@
     "time",
     "top"
    ]
+  },
+  {
+   "time": "2026-12-30T03:09:27.758392+00:00",
+   "title": " v ",
+   "words": []
   }
  ]
 }
