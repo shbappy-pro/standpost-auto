@@ -258,7 +258,8 @@
   "news-bbcsport-cmy44l71k8ezo": "2026-12-29T19:57:28.291035+00:00",
   "fd-560720-result": "duplicate",
   "news-bbcsport-cw2334r01velo": "rejected",
-  "news-thedailystar-esca-drops-donnarumma-city-stumble-everton-stalemate-4373286": "2026-12-30T03:09:27.758342+00:00"
+  "news-thedailystar-esca-drops-donnarumma-city-stumble-everton-stalemate-4373286": "2026-12-30T03:09:27.758342+00:00",
+  "fd-567397-result": "2026-12-30T04:09:52.882924+00:00"
  },
  "log": [
   {
@@ -908,6 +909,12 @@
    "time": "2026-12-30T03:09:27.758342+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-567397-result",
+   "time": "2026-12-30T04:09:52.882924+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -940,15 +947,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Hull City v Liverpool",
-   "words": [
-    "city",
-    "hull",
-    "liverpool"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Newcastle United v Manchester City",
@@ -1453,6 +1451,18 @@
    "time": "2026-12-30T03:09:27.758392+00:00",
    "title": " v ",
    "words": []
+  },
+  {
+   "time": "2026-12-30T04:09:52.882969+00:00",
+   "title": "Sport Lisboa e Benfica v Sporting Clube de Portugal",
+   "words": [
+    "benfica",
+    "clube",
+    "lisboa",
+    "portugal",
+    "sport",
+    "sporting"
+   ]
   }
  ]
 }
