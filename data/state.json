@@ -268,7 +268,10 @@
   "news-skysports-559617": "duplicate",
   "news-theindependent-everton-man-city-result-score-premier-league-b3109749.html": "duplicate",
   "news-theindependent-tottenham-brighton-score-result-omar-marmoush-b3109818.html": "rejected",
-  "fd-560719-result": "2026-12-30T05:17:05.643201+00:00"
+  "fd-560719-result": "2026-12-30T05:17:05.643201+00:00",
+  "news-thedailystar-bangladeshs-year-without-sporting-hero-4373391": "rejected",
+  "news-thedailystar-my-medicine-dangerous-neighbourhood-lautaro-martinez-4373386": "rejected",
+  "fd-560716-result": "2026-12-30T06:02:51.685512+00:00"
  },
  "log": [
   {
@@ -930,6 +933,12 @@
    "time": "2026-12-30T05:17:05.643201+00:00",
    "posted": true,
    "date": "2026-12-30"
+  },
+  {
+   "id": "fd-560716-result",
+   "time": "2026-12-30T06:02:51.685512+00:00",
+   "posted": true,
+   "date": "2026-12-30"
   }
  ],
  "tg_offset": 0,
@@ -966,19 +975,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-27T06:50:00+00:00",
-   "title": "Donnarumma needs to be taken out of Man City team - Rooney",
-   "words": [
-    "city",
-    "donnarumma",
-    "man",
-    "needs",
-    "rooney",
-    "taken",
-    "team"
-   ]
-  },
   {
    "time": "2026-12-27T06:50:00+00:00",
    "title": "Is the injury time out law flawed?",
@@ -1482,6 +1478,16 @@
     "hotspur",
     "hove",
     "tottenham"
+   ]
+  },
+  {
+   "time": "2026-12-30T06:02:51.685552+00:00",
+   "title": "Hull City v Leeds United",
+   "words": [
+    "city",
+    "hull",
+    "leeds",
+    "united"
    ]
   }
  ]
