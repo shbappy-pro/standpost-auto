@@ -293,7 +293,9 @@
   "news-thedailystar-r-sadness-napoli-fans-hang-banner-slamming-de-bruyne-4374421": "rejected",
   "fd-560713-result": "2026-12-31T09:26:37.808926+00:00",
   "news-bbcsport-cjlyyzd6nl5lo": "rejected",
-  "news-skysports--let-england-midfielder-go-in-january-despite-lack-of-action": "2026-12-31T10:27:20.818858+00:00"
+  "news-skysports--let-england-midfielder-go-in-january-despite-lack-of-action": "2026-12-31T10:27:20.818858+00:00",
+  "news-skysports-ut-jamie-carragher-still-concerned-about-andoni-iraolas-side": "duplicate",
+  "news-skysports-ergency-surgery-on-christmas-eve-during-tour-of-south-africa": "2026-12-31T11:26:47.005901+00:00"
  },
  "log": [
   {
@@ -1075,6 +1077,12 @@
    "time": "2026-12-31T10:27:20.818858+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-skysports-ergency-surgery-on-christmas-eve-during-tour-of-south-africa",
+   "time": "2026-12-31T11:26:47.005901+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1115,18 +1123,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T18:07:51.632896+00:00",
-   "title": "Brilliant Bedingham leaves England needing history",
-   "words": [
-    "bedingham",
-    "brilliant",
-    "england",
-    "history",
-    "leaves",
-    "needing"
-   ]
-  },
   {
    "time": "2026-12-28T18:57:16.241775+00:00",
    "title": "Bedingham's monster knock spurs South Africa to big lead over England",
@@ -1574,6 +1570,20 @@
     "part",
     "plans",
     "skelly"
+   ]
+  },
+  {
+   "time": "2026-12-31T11:26:47.005950+00:00",
+   "title": "Tribe reveals he was at risk of losing some sight before emergency surgery",
+   "words": [
+    "emergency",
+    "losing",
+    "reveals",
+    "risk",
+    "sight",
+    "some",
+    "surgery",
+    "tribe"
    ]
   }
  ]
