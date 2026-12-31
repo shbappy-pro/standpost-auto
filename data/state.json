@@ -281,7 +281,8 @@
   "fd-560712-result": "duplicate",
   "fd-560717-result": "duplicate",
   "fd-560718-result": "duplicate",
-  "news-bbcsport-p0pwqjvv": "2026-12-31T03:08:30.337921+00:00"
+  "news-bbcsport-p0pwqjvv": "2026-12-31T03:08:30.337921+00:00",
+  "fd-560714-result": "2026-12-31T04:00:30.893052+00:00"
  },
  "log": [
   {
@@ -1015,6 +1016,12 @@
    "time": "2026-12-31T03:08:30.337921+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "fd-560714-result",
+   "time": "2026-12-31T04:00:30.893052+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1052,23 +1059,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T05:41:45.970839+00:00",
-   "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
-   "words": [
-    "arsenal",
-    "clean",
-    "clubs",
-    "giving",
-    "hope",
-    "keep",
-    "nine",
-    "other",
-    "sheets",
-    "two",
-    "wins"
-   ]
-  },
   {
    "time": "2026-12-28T06:27:14.335899+00:00",
    "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
@@ -1539,6 +1529,15 @@
     "sunderland",
     "utd",
     "wins"
+   ]
+  },
+  {
+   "time": "2026-12-31T04:00:30.893098+00:00",
+   "title": "Aston Villa v Liverpool",
+   "words": [
+    "aston",
+    "liverpool",
+    "villa"
    ]
   }
  ]
