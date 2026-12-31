@@ -277,7 +277,11 @@
   "news-thedailystar-phies-and-eight-shy-1000-four-years-ronaldo-al-nassr-4373806": "rejected",
   "news-skysports-559620": "2026-12-30T19:10:54.157298+00:00",
   "news-skysports-559614": "rejected",
-  "news-skysports-st-match-vs-south-africa-with-harry-brook-jumping-up-to-no-4": "2026-12-30T19:57:57.027197+00:00"
+  "news-skysports-st-match-vs-south-africa-with-harry-brook-jumping-up-to-no-4": "2026-12-30T19:57:57.027197+00:00",
+  "fd-560712-result": "duplicate",
+  "fd-560717-result": "duplicate",
+  "fd-560718-result": "duplicate",
+  "news-bbcsport-p0pwqjvv": "2026-12-31T03:08:30.337921+00:00"
  },
  "log": [
   {
@@ -1005,6 +1009,12 @@
    "time": "2026-12-30T19:57:57.027197+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-bbcsport-p0pwqjvv",
+   "time": "2026-12-31T03:08:30.337921+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1037,22 +1047,11 @@
   "fd-560719-result": "1-1",
   "fd-560716-result": "0-5",
   "fd-562044-result": "0-1",
-  "fd-567393-result": "2-2"
+  "fd-567393-result": "2-2",
+  "fd-560714-result": "2-5"
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T04:56:17.145962+00:00",
-   "title": "Should Arsenal's goal have been ruled out for handball?",
-   "words": [
-    "arsenal's",
-    "been",
-    "goal",
-    "handball",
-    "ruled",
-    "should"
-   ]
-  },
   {
    "time": "2026-12-28T05:41:45.970839+00:00",
    "title": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
@@ -1528,6 +1527,18 @@
     "root",
     "test",
     "town"
+   ]
+  },
+  {
+   "time": "2026-12-31T03:08:30.337962+00:00",
+   "title": "Man Utd beat Sunderland for back-to-back wins",
+   "words": [
+    "back",
+    "beat",
+    "man",
+    "sunderland",
+    "utd",
+    "wins"
    ]
   }
  ]
