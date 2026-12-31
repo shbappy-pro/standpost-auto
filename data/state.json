@@ -282,7 +282,8 @@
   "fd-560717-result": "duplicate",
   "fd-560718-result": "duplicate",
   "news-bbcsport-p0pwqjvv": "2026-12-31T03:08:30.337921+00:00",
-  "fd-560714-result": "2026-12-31T04:00:30.893052+00:00"
+  "fd-560714-result": "2026-12-31T04:00:30.893052+00:00",
+  "news-espncricinfo-1569770.html": "2026-12-31T04:46:44.534890+00:00"
  },
  "log": [
   {
@@ -1022,6 +1023,12 @@
    "time": "2026-12-31T04:00:30.893052+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-espncricinfo-1569770.html",
+   "time": "2026-12-31T04:46:44.534890+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1059,24 +1066,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T06:27:14.335899+00:00",
-   "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
-   "words": [
-    "but",
-    "corner",
-    "ends",
-    "goal",
-    "man",
-    "rashford",
-    "turned",
-    "two",
-    "utd",
-    "wait",
-    "year",
-    "yet"
-   ]
-  },
   {
    "time": "2026-12-28T07:21:30.657289+00:00",
    "title": "'VAR needs more cameras' - Frank unhappy but was Havertz goal handball?",
@@ -1538,6 +1527,20 @@
     "aston",
     "liverpool",
     "villa"
+   ]
+  },
+  {
+   "time": "2026-12-31T04:46:44.534947+00:00",
+   "title": "Sir Kane Williamson: Former NZ captain set to receive knighthood",
+   "words": [
+    "captain",
+    "former",
+    "kane",
+    "knighthood",
+    "receive",
+    "set",
+    "sir",
+    "williamson"
    ]
   }
  ]
