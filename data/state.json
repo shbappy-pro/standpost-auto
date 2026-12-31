@@ -287,7 +287,8 @@
   "news-theindependent-hizaram-ezenwata-chelsea-who-is-premier-league-b3110336.html": "2026-12-31T05:47:24.693044+00:00",
   "news-bbcsport-cxlyldde3g24o": "duplicate",
   "news-bbcsport-crkgv00eq2z2o": "duplicate",
-  "news-bbcsport-c5gm3eeepypro": "2026-12-31T06:49:02.820288+00:00"
+  "news-bbcsport-c5gm3eeepypro": "2026-12-31T06:49:02.820288+00:00",
+  "fd-560721-result": "2026-12-31T07:48:52.056391+00:00"
  },
  "log": [
   {
@@ -1045,6 +1046,12 @@
    "time": "2026-12-31T06:49:02.820288+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "fd-560721-result",
+   "time": "2026-12-31T07:48:52.056391+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1085,18 +1092,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T09:22:44.963510+00:00",
-   "title": "England call up spinner Leach for third Test",
-   "words": [
-    "call",
-    "england",
-    "leach",
-    "spinner",
-    "test",
-    "third"
-   ]
-  },
   {
    "time": "2026-12-28T10:24:46.856815+00:00",
    "title": "Markram issues apology after accidentally hitting fan with bat",
@@ -1554,6 +1549,15 @@
     "fulham",
     "lead",
     "top"
+   ]
+  },
+  {
+   "time": "2026-12-31T07:48:52.056433+00:00",
+   "title": "Crystal Palace v Bournemouth",
+   "words": [
+    "bournemouth",
+    "crystal",
+    "palace"
    ]
   }
  ]
