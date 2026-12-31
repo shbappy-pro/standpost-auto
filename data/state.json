@@ -289,7 +289,9 @@
   "news-bbcsport-crkgv00eq2z2o": "duplicate",
   "news-bbcsport-c5gm3eeepypro": "2026-12-31T06:49:02.820288+00:00",
   "fd-560721-result": "2026-12-31T07:48:52.056391+00:00",
-  "fd-560715-result": "2026-12-31T08:35:16.525501+00:00"
+  "fd-560715-result": "2026-12-31T08:35:16.525501+00:00",
+  "news-thedailystar-r-sadness-napoli-fans-hang-banner-slamming-de-bruyne-4374421": "rejected",
+  "fd-560713-result": "2026-12-31T09:26:37.808926+00:00"
  },
  "log": [
   {
@@ -1059,6 +1061,12 @@
    "time": "2026-12-31T08:35:16.525501+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "fd-560713-result",
+   "time": "2026-12-31T09:26:37.808926+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1099,19 +1107,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T11:23:15.994921+00:00",
-   "title": "Bedingham century drives South Africa into commanding position",
-   "words": [
-    "africa",
-    "bedingham",
-    "century",
-    "commanding",
-    "drives",
-    "position",
-    "south"
-   ]
-  },
   {
    "time": "2026-12-28T12:21:39.257656+00:00",
    "title": "South Africa apologise after Aiden Markram’s bat hits England fan at Centurion",
@@ -1562,6 +1557,15 @@
     "newcastle",
     "nottingham",
     "united"
+   ]
+  },
+  {
+   "time": "2026-12-31T09:26:37.808967+00:00",
+   "title": "Coventry City v Brentford",
+   "words": [
+    "brentford",
+    "city",
+    "coventry"
    ]
   }
  ]
