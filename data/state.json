@@ -291,7 +291,9 @@
   "fd-560721-result": "2026-12-31T07:48:52.056391+00:00",
   "fd-560715-result": "2026-12-31T08:35:16.525501+00:00",
   "news-thedailystar-r-sadness-napoli-fans-hang-banner-slamming-de-bruyne-4374421": "rejected",
-  "fd-560713-result": "2026-12-31T09:26:37.808926+00:00"
+  "fd-560713-result": "2026-12-31T09:26:37.808926+00:00",
+  "news-bbcsport-cjlyyzd6nl5lo": "rejected",
+  "news-skysports--let-england-midfielder-go-in-january-despite-lack-of-action": "2026-12-31T10:27:20.818858+00:00"
  },
  "log": [
   {
@@ -1067,6 +1069,12 @@
    "time": "2026-12-31T09:26:37.808926+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-skysports--let-england-midfielder-go-in-january-despite-lack-of-action",
+   "time": "2026-12-31T10:27:20.818858+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1107,22 +1115,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T12:21:39.257656+00:00",
-   "title": "South Africa apologise after Aiden Markram’s bat hits England fan at Centurion",
-   "words": [
-    "africa",
-    "aiden",
-    "apologise",
-    "bat",
-    "centurion",
-    "england",
-    "fan",
-    "hits",
-    "markram",
-    "south"
-   ]
-  },
   {
    "time": "2026-12-28T18:07:51.632896+00:00",
    "title": "Brilliant Bedingham leaves England needing history",
@@ -1566,6 +1558,22 @@
     "brentford",
     "city",
     "coventry"
+   ]
+  },
+  {
+   "time": "2026-12-31T10:27:20.818905+00:00",
+   "title": "'He's part of my plans' - Arteta will not let Lewis-Skelly leave Arsenal",
+   "words": [
+    "arsenal",
+    "arteta",
+    "he's",
+    "leave",
+    "let",
+    "lewis",
+    "not",
+    "part",
+    "plans",
+    "skelly"
    ]
   }
  ]
