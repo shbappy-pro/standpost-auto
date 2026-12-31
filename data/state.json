@@ -288,7 +288,8 @@
   "news-bbcsport-cxlyldde3g24o": "duplicate",
   "news-bbcsport-crkgv00eq2z2o": "duplicate",
   "news-bbcsport-c5gm3eeepypro": "2026-12-31T06:49:02.820288+00:00",
-  "fd-560721-result": "2026-12-31T07:48:52.056391+00:00"
+  "fd-560721-result": "2026-12-31T07:48:52.056391+00:00",
+  "fd-560715-result": "2026-12-31T08:35:16.525501+00:00"
  },
  "log": [
   {
@@ -1052,6 +1053,12 @@
    "time": "2026-12-31T07:48:52.056391+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "fd-560715-result",
+   "time": "2026-12-31T08:35:16.525501+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1092,19 +1099,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T10:24:46.856815+00:00",
-   "title": "Markram issues apology after accidentally hitting fan with bat",
-   "words": [
-    "accidentally",
-    "apology",
-    "bat",
-    "fan",
-    "hitting",
-    "issues",
-    "markram"
-   ]
-  },
   {
    "time": "2026-12-28T11:23:15.994921+00:00",
    "title": "Bedingham century drives South Africa into commanding position",
@@ -1558,6 +1552,16 @@
     "bournemouth",
     "crystal",
     "palace"
+   ]
+  },
+  {
+   "time": "2026-12-31T08:35:16.525546+00:00",
+   "title": "Newcastle United v Nottingham Forest",
+   "words": [
+    "forest",
+    "newcastle",
+    "nottingham",
+    "united"
    ]
   }
  ]
