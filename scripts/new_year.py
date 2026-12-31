@@ -1,0 +1,38 @@
+"""New Year 2027 posts.
+  schedule_fb : schedule The Stand Post + Dopamine Disk Facebook photos for 00:00 Bangladesh time
+  post_now    : post The Stand Post to Instagram at midnight (cron)"""
+import json
+import os
+import sys
+import time
+
+import requests
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from standpost import instagram  # noqa: E402
+from standpost.facebook import GRAPH  # noqa: E402
+
+AT = 1798740000  # 2027-01-01 00:00 Asia/Dhaka
+CAP = json.load(open("data/newyear/captions.json", encoding="utf-8"))
+mode = sys.argv[1]
+
+
+def schedule(page, token, img, caption):
+    with open(img, "rb") as fh:
+        r = requests.post(f"{GRAPH}/{page}/photos", timeout=120, files={"source": fh},
+                          data={"caption": caption, "published": "false", "scheduled_publish_time": AT,
+                                "unpublished_content_type": "SCHEDULED", "access_token": token})
+    print(page, "scheduled:", r.status_code, r.text[:300])
+    return r.ok
+
+
+if mode == "schedule_fb":
+    a = schedule(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "data/newyear/standpost_ny2027.jpg", CAP["standpost"])
+    b = schedule(os.environ["DD_FB_PAGE_ID"], os.environ["DD_FB_PAGE_TOKEN"], "data/newyear/dopamine_ny2027.jpg", CAP["dopamine"])
+    sys.exit(0 if a and b else 1)
+elif mode == "post_now":
+    wait = AT - time.time()
+    if wait > 0:
+        print(f"waiting {wait/60:.1f} min until midnight")
+        time.sleep(wait)
+    print("instagram:", instagram.publish_photo("data/newyear/standpost_ny2027.jpg", CAP["standpost"]))
