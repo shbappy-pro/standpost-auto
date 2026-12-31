@@ -1,7 +1,7 @@
 name: New Year 2027 posts
 
 # One-off. Manual run (schedule_fb) schedules The Stand Post + Dopamine Disk Facebook photos.
-# The cron run (23:35 Dhaka, Dec 31) waits until midnight and posts The Stand Post to Instagram.
+# The cron run (23:35 Dhaka, Dec 31) waits until midnight, posts Dopamine Disk (FB) and The Stand Post (Instagram).
 # Delete this file after New Year.
 on:
   schedule:

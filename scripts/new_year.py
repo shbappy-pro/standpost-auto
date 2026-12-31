@@ -27,12 +27,24 @@ def schedule(page, token, img, caption):
 
 
 if mode == "schedule_fb":
-    a = schedule(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "data/newyear/standpost_ny2027.jpg", CAP["standpost"])
-    b = schedule(os.environ["DD_FB_PAGE_ID"], os.environ["DD_FB_PAGE_TOKEN"], "data/newyear/dopamine_ny2027.jpg", CAP["dopamine"])
-    sys.exit(0 if a and b else 1)
+    # already done on Dec 31 (Stand Post post 122160845583345498); Dopamine Disk posts at midnight instead
+    sys.exit(0 if schedule(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "data/newyear/standpost_ny2027.jpg",
+                           CAP["standpost"]) else 1)
 elif mode == "post_now":
     wait = AT - time.time()
     if wait > 0:
         print(f"waiting {wait/60:.1f} min until midnight")
         time.sleep(wait)
-    print("instagram:", instagram.publish_photo("data/newyear/standpost_ny2027.jpg", CAP["standpost"]))
+    ok = True
+    # Dopamine Disk's app can't schedule (#3), so it publishes right at midnight instead
+    with open("data/newyear/dopamine_ny2027.jpg", "rb") as fh:
+        r = requests.post(f"{GRAPH}/{os.environ['DD_FB_PAGE_ID']}/photos", timeout=120, files={"source": fh},
+                          data={"caption": CAP["dopamine"], "published": "true", "access_token": os.environ["DD_FB_PAGE_TOKEN"]})
+    print("dopamine facebook:", r.status_code, r.text[:200])
+    ok &= r.ok
+    try:
+        print("instagram:", instagram.publish_photo("data/newyear/standpost_ny2027.jpg", CAP["standpost"]))
+    except Exception as e:  # noqa: BLE001
+        ok = False
+        print("instagram FAILED:", e)
+    sys.exit(0 if ok else 1)
