@@ -295,7 +295,9 @@
   "news-bbcsport-cjlyyzd6nl5lo": "rejected",
   "news-skysports--let-england-midfielder-go-in-january-despite-lack-of-action": "2026-12-31T10:27:20.818858+00:00",
   "news-skysports-ut-jamie-carragher-still-concerned-about-andoni-iraolas-side": "duplicate",
-  "news-skysports-ergency-surgery-on-christmas-eve-during-tour-of-south-africa": "2026-12-31T11:26:47.005901+00:00"
+  "news-skysports-ergency-surgery-on-christmas-eve-during-tour-of-south-africa": "2026-12-31T11:26:47.005901+00:00",
+  "news-theindependent-kobbie-mainoo-man-utd-stats-games-b3110621.html": "rejected",
+  "news-bbcsport-crq55z5j50vjo": "2026-12-31T12:28:18.611793+00:00"
  },
  "log": [
   {
@@ -1083,6 +1085,12 @@
    "time": "2026-12-31T11:26:47.005901+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-bbcsport-crq55z5j50vjo",
+   "time": "2026-12-31T12:28:18.611793+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1123,21 +1131,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T18:57:16.241775+00:00",
-   "title": "Bedingham's monster knock spurs South Africa to big lead over England",
-   "words": [
-    "africa",
-    "bedingham's",
-    "big",
-    "england",
-    "knock",
-    "lead",
-    "monster",
-    "south",
-    "spurs"
-   ]
-  },
   {
    "time": "2026-12-28T19:43:38.907307+00:00",
    "title": "Stokesian Sonny shows he can handle the heat",
@@ -1584,6 +1577,18 @@
     "some",
     "surgery",
     "tribe"
+   ]
+  },
+  {
+   "time": "2026-12-31T12:28:18.611842+00:00",
+   "title": "Arsenal's Dowman signs first professional contract",
+   "words": [
+    "arsenal's",
+    "contract",
+    "dowman",
+    "first",
+    "professional",
+    "signs"
    ]
   }
  ]
