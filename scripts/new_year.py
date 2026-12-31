@@ -30,7 +30,7 @@ if mode == "schedule_fb":
     # already done on Dec 31 (Stand Post post 122160845583345498); Dopamine Disk posts at midnight instead
     sys.exit(0 if schedule(os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"], "data/newyear/standpost_ny2027.jpg",
                            CAP["standpost"]) else 1)
-elif mode == "post_now":
+elif mode in ("post_now", "dd_only"):
     wait = AT - time.time()
     if wait > 0:
         print(f"waiting {wait/60:.1f} min until midnight")
@@ -42,6 +42,8 @@ elif mode == "post_now":
                           data={"caption": CAP["dopamine"], "published": "true", "access_token": os.environ["DD_FB_PAGE_TOKEN"]})
     print("dopamine facebook:", r.status_code, r.text[:200])
     ok &= r.ok
+    if mode == "dd_only":
+        sys.exit(0 if ok else 1)
     try:
         print("instagram:", instagram.publish_photo("data/newyear/standpost_ny2027.jpg", CAP["standpost"]))
     except Exception as e:  # noqa: BLE001

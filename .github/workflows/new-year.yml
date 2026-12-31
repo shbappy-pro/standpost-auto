@@ -26,6 +26,6 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          DD_FB_PAGE_ID: ${{ secrets.DD_FB_PAGE_ID }}
+          DD_FB_PAGE_ID: "1171773739352927"
           DD_FB_PAGE_TOKEN: ${{ secrets.DD_FB_PAGE_TOKEN }}
         run: python scripts/new_year.py "${{ github.event.inputs.mode || 'post_now' }}"
