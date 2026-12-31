@@ -297,7 +297,9 @@
   "news-thedailystar-bur-rahman-shahin-made-boas-acting-secretary-general-4374581": "rejected",
   "news-thedailystar-s-football-league-opens-goalfest-old-concerns-remain-4374561": "rejected",
   "news-bbcsport-cjy566g6ggvro": "rejected",
-  "news-skysports-gree-deal-with-manchester-united-to-sign-16-year-old-starlet": "2026-12-31T18:08:39.871515+00:00"
+  "news-skysports-gree-deal-with-manchester-united-to-sign-16-year-old-starlet": "2026-12-31T18:08:39.871515+00:00",
+  "news-skysports-ns-first-professional-contract-with-gunners-after-turning-17": "duplicate",
+  "news-skysports-apse-and-reflects-on-lack-of-accountability-in-own-captaincy": "2026-12-31T19:09:07.168706+00:00"
  },
  "log": [
   {
@@ -1097,6 +1099,12 @@
    "time": "2026-12-31T18:08:39.871515+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-skysports-apse-and-reflects-on-lack-of-accountability-in-own-captaincy",
+   "time": "2026-12-31T19:09:07.168706+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1137,20 +1145,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T03:10:23.941749+00:00",
-   "title": "Athers: Root and Fleming's tactics 'under scrutiny' for first time",
-   "words": [
-    "athers",
-    "first",
-    "fleming's",
-    "root",
-    "scrutiny",
-    "tactics",
-    "time",
-    "under"
-   ]
-  },
   {
    "time": "2026-12-29T03:56:34.600430+00:00",
    "title": " v ",
@@ -1599,6 +1593,20 @@
     "sign",
     "utd",
     "year"
+   ]
+  },
+  {
+   "time": "2026-12-31T19:09:07.168752+00:00",
+   "title": "Stokes urges England to react after 'disastrous' South Africa collapse",
+   "words": [
+    "africa",
+    "collapse",
+    "disastrous",
+    "england",
+    "react",
+    "south",
+    "stokes",
+    "urges"
    ]
   }
  ]
