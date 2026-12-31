@@ -284,7 +284,10 @@
   "news-bbcsport-p0pwqjvv": "2026-12-31T03:08:30.337921+00:00",
   "fd-560714-result": "2026-12-31T04:00:30.893052+00:00",
   "news-espncricinfo-1569770.html": "2026-12-31T04:46:44.534890+00:00",
-  "news-theindependent-hizaram-ezenwata-chelsea-who-is-premier-league-b3110336.html": "2026-12-31T05:47:24.693044+00:00"
+  "news-theindependent-hizaram-ezenwata-chelsea-who-is-premier-league-b3110336.html": "2026-12-31T05:47:24.693044+00:00",
+  "news-bbcsport-cxlyldde3g24o": "duplicate",
+  "news-bbcsport-crkgv00eq2z2o": "duplicate",
+  "news-bbcsport-c5gm3eeepypro": "2026-12-31T06:49:02.820288+00:00"
  },
  "log": [
   {
@@ -1036,6 +1039,12 @@
    "time": "2026-12-31T05:47:24.693044+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-bbcsport-c5gm3eeepypro",
+   "time": "2026-12-31T06:49:02.820288+00:00",
+   "posted": true,
+   "date": "2026-12-31"
   }
  ],
  "tg_offset": 0,
@@ -1069,27 +1078,13 @@
   "fd-560716-result": "0-5",
   "fd-562044-result": "0-1",
   "fd-567393-result": "2-2",
-  "fd-560714-result": "2-5"
+  "fd-560714-result": "2-5",
+  "fd-560713-result": "1-3",
+  "fd-560715-result": "2-2",
+  "fd-560721-result": "0-2"
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T08:21:58.044896+00:00",
-   "title": "More quality in the final third, you say? Arteta’s Arsenal come unstuck at Crystal Palace",
-   "words": [
-    "arsenal",
-    "arteta",
-    "come",
-    "crystal",
-    "final",
-    "more",
-    "palace",
-    "quality",
-    "third",
-    "unstuck",
-    "you"
-   ]
-  },
   {
    "time": "2026-12-28T09:22:44.963510+00:00",
    "title": "England call up spinner Leach for third Test",
@@ -1545,6 +1540,20 @@
     "striker",
     "who",
     "year"
+   ]
+  },
+  {
+   "time": "2026-12-31T06:49:02.820329+00:00",
+   "title": "Arsenal extend lead at the top after fighting back to beat Fulham",
+   "words": [
+    "arsenal",
+    "back",
+    "beat",
+    "extend",
+    "fighting",
+    "fulham",
+    "lead",
+    "top"
    ]
   }
  ]
