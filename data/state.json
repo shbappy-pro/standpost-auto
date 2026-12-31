@@ -57,7 +57,6 @@
   "news-skysports-tel-fully-supports-british-players-wanting-to-play-for-india": "rejected",
   "news-skysports-wsl-news-transfers-rumours-gossip-and-womens-football-latest": "rejected",
   "news-skysports--they-seek-to-turn-failing-womens-super-league-season-around": "rejected",
-  "news-espncricinfo-1567916.html": "2026-12-21T18:08:28.765421+00:00",
   "news-skysports-559598": "rejected",
   "news-espncricinfo-1567936.html": "rejected",
   "fd-560701-result": "rejected",
@@ -294,7 +293,11 @@
   "news-skysports-ut-jamie-carragher-still-concerned-about-andoni-iraolas-side": "duplicate",
   "news-skysports-ergency-surgery-on-christmas-eve-during-tour-of-south-africa": "2026-12-31T11:26:47.005901+00:00",
   "news-theindependent-kobbie-mainoo-man-utd-stats-games-b3110621.html": "rejected",
-  "news-bbcsport-crq55z5j50vjo": "2026-12-31T12:28:18.611793+00:00"
+  "news-bbcsport-crq55z5j50vjo": "2026-12-31T12:28:18.611793+00:00",
+  "news-thedailystar-bur-rahman-shahin-made-boas-acting-secretary-general-4374581": "rejected",
+  "news-thedailystar-s-football-league-opens-goalfest-old-concerns-remain-4374561": "rejected",
+  "news-bbcsport-cjy566g6ggvro": "rejected",
+  "news-skysports-gree-deal-with-manchester-united-to-sign-16-year-old-starlet": "2026-12-31T18:08:39.871515+00:00"
  },
  "log": [
   {
@@ -1088,6 +1091,12 @@
    "time": "2026-12-31T12:28:18.611793+00:00",
    "posted": true,
    "date": "2026-12-31"
+  },
+  {
+   "id": "news-skysports-gree-deal-with-manchester-united-to-sign-16-year-old-starlet",
+   "time": "2026-12-31T18:08:39.871515+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1128,18 +1137,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-28T19:43:38.907307+00:00",
-   "title": "Stokesian Sonny shows he can handle the heat",
-   "words": [
-    "can",
-    "handle",
-    "heat",
-    "shows",
-    "sonny",
-    "stokesian"
-   ]
-  },
   {
    "time": "2026-12-29T03:10:23.941749+00:00",
    "title": "Athers: Root and Fleming's tactics 'under scrutiny' for first time",
@@ -1586,6 +1583,22 @@
     "first",
     "professional",
     "signs"
+   ]
+  },
+  {
+   "time": "2026-12-31T18:08:39.871556+00:00",
+   "title": "Real Madrid agree deal with Man Utd to sign 16-year-old JJ Gabriel",
+   "words": [
+    "agree",
+    "deal",
+    "gabriel",
+    "madrid",
+    "man",
+    "old",
+    "real",
+    "sign",
+    "utd",
+    "year"
    ]
   }
  ]
