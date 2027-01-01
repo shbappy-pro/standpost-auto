@@ -75,7 +75,6 @@
   "news-bbcsport-ck0jjwgley8do": "rejected",
   "news-skysports-real-concerns-and-are-not-nfl-powerhouses-says-neil-reynolds": "rejected",
   "news-skysports-senal-bottom-of-the-pile-in-sky-sports-wsl-mid-season-grades": "rejected",
-  "news-skysports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games": "2026-12-22T16:30:29.253920+00:00",
   "news-skysports--targets-as-united-consider-january-move-for-al-ahli-forward": "rejected",
   "news-bbcsport-c63rrl4p4zlyo": "rejected",
   "news-skysports-cord-womens-goalscorer-rejoins-on-three-and-a-half-year-deal": "2026-12-22T17:21:46.281383+00:00",
@@ -312,7 +311,8 @@
   "news-theindependent-ben-stokes-england-mark-wood-stephen-fleming-b3111084.html": "rejected",
   "news-thedailystar-cash-king-stokes-backs-psls-big-money-overseas-deals-4375301": "rejected",
   "news-skysports-harry-brook-ahead-of-series-deciding-third-test-in-cape-town": "2027-01-01T15:21:24.512564+00:00",
-  "news-thedailystar-bcb-sets-aside-december-bpl-4375311": "rejected"
+  "news-thedailystar-bcb-sets-aside-december-bpl-4375311": "rejected",
+  "news-espncricinfo-1570035.html": "2027-01-01T16:37:36.149648+00:00"
  },
  "log": [
   {
@@ -1142,6 +1142,12 @@
    "time": "2027-01-01T15:21:24.512564+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-espncricinfo-1570035.html",
+   "time": "2027-01-01T16:37:36.149648+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1182,24 +1188,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T07:35:03.066149+00:00",
-   "title": "Marcus Trescothick urges England to believe they can pull off record Test chase",
-   "words": [
-    "believe",
-    "can",
-    "chase",
-    "england",
-    "marcus",
-    "off",
-    "pull",
-    "record",
-    "test",
-    "they",
-    "trescothick",
-    "urges"
-   ]
-  },
   {
    "time": "2026-12-29T10:07:53.924482+00:00",
    "title": "'All over them like a RASH' - England lose top three in 25 mins!",
@@ -1671,6 +1659,20 @@
     "tougher",
     "want",
     "we"
+   ]
+  },
+  {
+   "time": "2027-01-01T16:37:36.149690+00:00",
+   "title": "Atkinson ready to shoulder load as England approach series summit",
+   "words": [
+    "approach",
+    "atkinson",
+    "england",
+    "load",
+    "ready",
+    "series",
+    "shoulder",
+    "summit"
    ]
   }
  ]
