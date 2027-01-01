@@ -300,7 +300,8 @@
   "news-thedailystar-cricketers-face-packed-calendar-plenty-prove-4375061": "rejected",
   "news-thedailystar-eal-madrids-endrick-facing-surgery-after-foot-injury-4375096": "rejected",
   "news-theindependent-r-news-live-man-utd-arsenal-liverpool-rashfrod-b3110543.html": "rejected",
-  "news-thedailystar-arts-new-year-wicket-renegades-suffer-one-run-defeat-4375151": "rejected"
+  "news-thedailystar-arts-new-year-wicket-renegades-suffer-one-run-defeat-4375151": "rejected",
+  "news-espncricinfo-1569832.html": "2027-01-01T10:19:45.870327+00:00"
  },
  "log": [
   {
@@ -1106,6 +1107,12 @@
    "time": "2026-12-31T19:09:07.168706+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-espncricinfo-1569832.html",
+   "time": "2027-01-01T10:19:45.870327+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1146,11 +1153,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T03:56:34.600430+00:00",
-   "title": " v ",
-   "words": []
-  },
   {
    "time": "2026-12-29T04:57:31.543007+00:00",
    "title": "CS Marítimo v Sporting Clube de Braga",
@@ -1608,6 +1610,21 @@
     "south",
     "stokes",
     "urges"
+   ]
+  },
+  {
+   "time": "2027-01-01T10:19:45.870372+00:00",
+   "title": "England set to pick Liam Patterson-White for Cape Town decider",
+   "words": [
+    "cape",
+    "decider",
+    "england",
+    "liam",
+    "patterson",
+    "pick",
+    "set",
+    "town",
+    "white"
    ]
   }
  ]
