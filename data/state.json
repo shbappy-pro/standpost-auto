@@ -301,7 +301,8 @@
   "news-thedailystar-eal-madrids-endrick-facing-surgery-after-foot-injury-4375096": "rejected",
   "news-theindependent-r-news-live-man-utd-arsenal-liverpool-rashfrod-b3110543.html": "rejected",
   "news-thedailystar-arts-new-year-wicket-renegades-suffer-one-run-defeat-4375151": "rejected",
-  "news-espncricinfo-1569832.html": "2027-01-01T10:19:45.870327+00:00"
+  "news-espncricinfo-1569832.html": "2027-01-01T10:19:45.870327+00:00",
+  "news-skysports-hams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup": "2027-01-01T11:11:35.579266+00:00"
  },
  "log": [
   {
@@ -1113,6 +1114,12 @@
    "time": "2027-01-01T10:19:45.870327+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-skysports-hams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup",
+   "time": "2027-01-01T11:11:35.579266+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1153,16 +1160,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T04:57:31.543007+00:00",
-   "title": "CS Marítimo v Sporting Clube de Braga",
-   "words": [
-    "braga",
-    "clube",
-    "marítimo",
-    "sporting"
-   ]
-  },
   {
    "time": "2026-12-29T05:49:16.542979+00:00",
    "title": "Gil Vicente v Arouca",
@@ -1625,6 +1622,21 @@
     "set",
     "town",
     "white"
+   ]
+  },
+  {
+   "time": "2027-01-01T11:11:35.579358+00:00",
+   "title": "England to host Ireland, France and Italy ahead of 2027 Rugby World Cup",
+   "words": [
+    "ahead",
+    "cup",
+    "england",
+    "france",
+    "host",
+    "ireland",
+    "italy",
+    "rugby",
+    "world"
    ]
   }
  ]
