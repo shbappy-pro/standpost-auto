@@ -310,7 +310,8 @@
   "news-theindependent-chelsea-news-wesley-fofana-interview-b3111063.html": "rejected",
   "news-thedailystar-ladesh-army-sweep-federation-cup-table-tennis-titles-4375281": "rejected",
   "news-theindependent-ben-stokes-england-mark-wood-stephen-fleming-b3111084.html": "rejected",
-  "news-thedailystar-cash-king-stokes-backs-psls-big-money-overseas-deals-4375301": "rejected"
+  "news-thedailystar-cash-king-stokes-backs-psls-big-money-overseas-deals-4375301": "rejected",
+  "news-skysports-harry-brook-ahead-of-series-deciding-third-test-in-cape-town": "2027-01-01T15:21:24.512564+00:00"
  },
  "log": [
   {
@@ -1134,6 +1135,12 @@
    "time": "2027-01-01T12:28:06.172109+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-skysports-harry-brook-ahead-of-series-deciding-third-test-in-cape-town",
+   "time": "2027-01-01T15:21:24.512564+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1174,14 +1181,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T06:35:38.383202+00:00",
-   "title": "Porto v CD Nacional",
-   "words": [
-    "nacional",
-    "porto"
-   ]
-  },
   {
    "time": "2026-12-29T07:35:03.066149+00:00",
    "title": "Marcus Trescothick urges England to believe they can pull off record Test chase",
@@ -1656,6 +1655,21 @@
     "sherpas",
     "strain",
     "take"
+   ]
+  },
+  {
+   "time": "2027-01-01T15:21:24.512612+00:00",
+   "title": "Duckett backs Brook ahead of England-SA decider: 'We want to be tougher'",
+   "words": [
+    "ahead",
+    "backs",
+    "brook",
+    "decider",
+    "duckett",
+    "england",
+    "tougher",
+    "want",
+    "we"
    ]
   }
  ]
