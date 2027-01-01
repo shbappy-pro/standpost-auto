@@ -302,7 +302,9 @@
   "news-thedailystar-arts-new-year-wicket-renegades-suffer-one-run-defeat-4375151": "rejected",
   "news-espncricinfo-1569832.html": "2027-01-01T10:19:45.870327+00:00",
   "news-skysports-hams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup": "2027-01-01T11:11:35.579266+00:00",
-  "news-theindependent-harrison-neal-fleetwood-terminated-contract-b3111004.html": "rejected"
+  "news-theindependent-harrison-neal-fleetwood-terminated-contract-b3111004.html": "rejected",
+  "news-bbcsport-cqz00drllv9ro": "duplicate",
+  "news-theindependent--england-jamie-smith-south-africa-jofra-archer-b3111040.html": "2027-01-01T12:28:06.172109+00:00"
  },
  "log": [
   {
@@ -1120,6 +1122,12 @@
    "time": "2027-01-01T11:11:35.579266+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-theindependent--england-jamie-smith-south-africa-jofra-archer-b3111040.html",
+   "time": "2027-01-01T12:28:06.172109+00:00",
+   "posted": true,
+   "date": "2027-01-01"
   }
  ],
  "tg_offset": 0,
@@ -1160,15 +1168,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T05:49:16.542979+00:00",
-   "title": "Gil Vicente v Arouca",
-   "words": [
-    "arouca",
-    "gil",
-    "vicente"
-   ]
-  },
   {
    "time": "2026-12-29T06:35:38.383202+00:00",
    "title": "Porto v CD Nacional",
@@ -1637,6 +1636,20 @@
     "italy",
     "rugby",
     "world"
+   ]
+  },
+  {
+   "time": "2027-01-01T12:28:06.172164+00:00",
+   "title": "Gus Atkinson and England’s ‘sherpas’ ready to take batting strain",
+   "words": [
+    "atkinson",
+    "batting",
+    "england",
+    "gus",
+    "ready",
+    "sherpas",
+    "strain",
+    "take"
    ]
   }
  ]
