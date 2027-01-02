@@ -327,7 +327,8 @@
   "fd-560727-upcoming": "2027-01-02T06:52:22.216453+00:00",
   "news-bbcsport-cq9881xjl9l4o": "rejected",
   "news-bbcsport-ckpqqe77nnepo": "2027-01-02T07:52:34.981184+00:00",
-  "news-skysports-itain-at-united-cup-before-arthur-fery-earns-6-0-6-0-victory": "2027-01-02T08:38:56.728350+00:00"
+  "news-skysports-itain-at-united-cup-before-arthur-fery-earns-6-0-6-0-victory": "2027-01-02T08:38:56.728350+00:00",
+  "news-espncricinfo-1570064.html": "2027-01-02T09:40:26.191525+00:00"
  },
  "log": [
   {
@@ -1217,6 +1218,12 @@
    "time": "2027-01-02T08:38:56.728350+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "news-espncricinfo-1570064.html",
+   "time": "2027-01-02T09:40:26.191525+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1269,18 +1276,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-30T04:09:52.882969+00:00",
-   "title": "Sport Lisboa e Benfica v Sporting Clube de Portugal",
-   "words": [
-    "benfica",
-    "clube",
-    "lisboa",
-    "portugal",
-    "sport",
-    "sporting"
-   ]
-  },
   {
    "time": "2026-12-30T05:17:05.643243+00:00",
    "title": "Tottenham Hotspur v Brighton & Hove Albion",
@@ -1740,6 +1735,20 @@
     "sweep",
     "united",
     "winning"
+   ]
+  },
+  {
+   "time": "2027-01-02T09:40:26.191568+00:00",
+   "title": "Rohit's 300th ODI to kick off Zimbabwe's historic tour of India",
+   "words": [
+    "historic",
+    "india",
+    "kick",
+    "odi",
+    "off",
+    "rohit's",
+    "tour",
+    "zimbabwe's"
    ]
   }
  ]
