@@ -320,7 +320,9 @@
   "news-thedailystar-nder-one-or-two-spinners-decisive-third-england-test-4375591": "2027-01-02T02:58:40.809038+00:00",
   "news-thedailystar-bcbs-big-bpl-test-4375341": "rejected",
   "fd-560730-upcoming": "2027-01-02T03:44:04.869982+00:00",
-  "news-thedailystar--backs-foden-play-key-role-despite-reduced-game-time-4375596": "rejected"
+  "news-thedailystar--backs-foden-play-key-role-despite-reduced-game-time-4375596": "rejected",
+  "news-thedailystar-united-face-brighton-test-liverpool-eye-second-spot-4375601": "rejected",
+  "fd-562052-result": "2027-01-02T05:07:45.836417+00:00"
  },
  "log": [
   {
@@ -1180,6 +1182,12 @@
    "time": "2027-01-02T03:44:04.869982+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-562052-result",
+   "time": "2027-01-02T05:07:45.836417+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1232,18 +1240,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T14:01:40.189661+00:00",
-   "title": "England crumble to huge defeat in second Test",
-   "words": [
-    "crumble",
-    "defeat",
-    "england",
-    "huge",
-    "second",
-    "test"
-   ]
-  },
   {
    "time": "2026-12-29T18:12:32.984353+00:00",
    "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
@@ -1708,6 +1704,15 @@
     "brighton",
     "hove",
     "manchester",
+    "united"
+   ]
+  },
+  {
+   "time": "2027-01-02T05:07:45.836461+00:00",
+   "title": "Burnley v Sheffield United",
+   "words": [
+    "burnley",
+    "sheffield",
     "united"
    ]
   }
