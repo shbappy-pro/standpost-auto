@@ -324,7 +324,9 @@
   "news-thedailystar-united-face-brighton-test-liverpool-eye-second-spot-4375601": "rejected",
   "fd-562052-result": "2027-01-02T05:07:45.836417+00:00",
   "fd-560725-upcoming": "2027-01-02T06:00:55.675159+00:00",
-  "fd-560727-upcoming": "2027-01-02T06:52:22.216453+00:00"
+  "fd-560727-upcoming": "2027-01-02T06:52:22.216453+00:00",
+  "news-bbcsport-cq9881xjl9l4o": "rejected",
+  "news-bbcsport-ckpqqe77nnepo": "2027-01-02T07:52:34.981184+00:00"
  },
  "log": [
   {
@@ -1202,6 +1204,12 @@
    "time": "2027-01-02T06:52:22.216453+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "news-bbcsport-ckpqqe77nnepo",
+   "time": "2027-01-02T07:52:34.981184+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1254,22 +1262,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T19:57:28.291073+00:00",
-   "title": "Fleming is a coach, not a magician - he needs time to fix England's top seven",
-   "words": [
-    "coach",
-    "england's",
-    "fix",
-    "fleming",
-    "magician",
-    "needs",
-    "not",
-    "seven",
-    "time",
-    "top"
-   ]
-  },
   {
    "time": "2026-12-30T03:09:27.758392+00:00",
    "title": " v ",
@@ -1720,6 +1712,18 @@
     "city",
     "coventry",
     "liverpool"
+   ]
+  },
+  {
+   "time": "2027-01-02T07:52:34.981225+00:00",
+   "title": "The sidearm men - meet England's secret weapons",
+   "words": [
+    "england's",
+    "meet",
+    "men",
+    "secret",
+    "sidearm",
+    "weapons"
    ]
   }
  ]
