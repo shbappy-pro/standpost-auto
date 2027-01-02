@@ -322,7 +322,8 @@
   "fd-560730-upcoming": "2027-01-02T03:44:04.869982+00:00",
   "news-thedailystar--backs-foden-play-key-role-despite-reduced-game-time-4375596": "rejected",
   "news-thedailystar-united-face-brighton-test-liverpool-eye-second-spot-4375601": "rejected",
-  "fd-562052-result": "2027-01-02T05:07:45.836417+00:00"
+  "fd-562052-result": "2027-01-02T05:07:45.836417+00:00",
+  "fd-560725-upcoming": "2027-01-02T06:00:55.675159+00:00"
  },
  "log": [
   {
@@ -1188,6 +1189,12 @@
    "time": "2027-01-02T05:07:45.836417+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-560725-upcoming",
+   "time": "2027-01-02T06:00:55.675159+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1240,19 +1247,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T18:12:32.984353+00:00",
-   "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
-   "words": [
-    "apologises",
-    "chelsea",
-    "fans",
-    "fofana",
-    "mistake",
-    "quiet",
-    "stay"
-   ]
-  },
   {
    "time": "2026-12-29T19:02:46.069409+00:00",
    "title": "A collective top-order disappointment - SA-England player ratings",
@@ -1714,6 +1708,15 @@
     "burnley",
     "sheffield",
     "united"
+   ]
+  },
+  {
+   "time": "2027-01-02T06:00:55.675203+00:00",
+   "title": "Arsenal v Ipswich Town",
+   "words": [
+    "arsenal",
+    "ipswich",
+    "town"
    ]
   }
  ]
