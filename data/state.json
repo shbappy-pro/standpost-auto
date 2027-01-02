@@ -313,7 +313,8 @@
   "news-thedailystar-bcb-sets-aside-december-bpl-4375311": "rejected",
   "news-espncricinfo-1570035.html": "2027-01-01T16:37:36.149648+00:00",
   "news-thedailystar-free-entry-ends-d3-trophy-t20-moves-playoffs-4375381": "rejected",
-  "news-thedailystar-ort-term-fixes-poch-lays-down-january-transfer-terms-4375401": "rejected"
+  "news-thedailystar-ort-term-fixes-poch-lays-down-january-transfer-terms-4375401": "rejected",
+  "news-bbcsport-cm200xdy25yzo": "2027-01-02T01:12:52.352700+00:00"
  },
  "log": [
   {
@@ -1149,6 +1150,12 @@
    "time": "2027-01-01T16:37:36.149648+00:00",
    "posted": true,
    "date": "2027-01-01"
+  },
+  {
+   "id": "news-bbcsport-cm200xdy25yzo",
+   "time": "2027-01-02T01:12:52.352700+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1189,21 +1196,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T10:07:53.924482+00:00",
-   "title": "'All over them like a RASH' - England lose top three in 25 mins!",
-   "words": [
-    "all",
-    "england",
-    "like",
-    "lose",
-    "mins",
-    "rash",
-    "them",
-    "three",
-    "top"
-   ]
-  },
   {
    "time": "2026-12-29T11:09:06.098854+00:00",
    "title": "Konate on Liverpool exit and wanting to become best in the world",
@@ -1674,6 +1666,18 @@
     "series",
     "shoulder",
     "summit"
+   ]
+  },
+  {
+   "time": "2027-01-02T01:12:52.352764+00:00",
+   "title": "Key man Rice is Arsenal's 'thermostat', says Arteta",
+   "words": [
+    "arsenal's",
+    "arteta",
+    "key",
+    "man",
+    "rice",
+    "thermostat"
    ]
   }
  ]
