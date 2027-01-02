@@ -317,7 +317,9 @@
   "news-bbcsport-cm200xdy25yzo": "2027-01-02T01:12:52.352700+00:00",
   "news-skysports-559629": "2027-01-02T02:12:37.497558+00:00",
   "fd-560724-result": "duplicate",
-  "news-thedailystar-nder-one-or-two-spinners-decisive-third-england-test-4375591": "2027-01-02T02:58:40.809038+00:00"
+  "news-thedailystar-nder-one-or-two-spinners-decisive-third-england-test-4375591": "2027-01-02T02:58:40.809038+00:00",
+  "news-thedailystar-bcbs-big-bpl-test-4375341": "rejected",
+  "fd-560730-upcoming": "2027-01-02T03:44:04.869982+00:00"
  },
  "log": [
   {
@@ -1171,6 +1173,12 @@
    "time": "2027-01-02T02:58:40.809038+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-560730-upcoming",
+   "time": "2027-01-02T03:44:04.869982+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1212,20 +1220,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T13:05:50.980222+00:00",
-   "title": "Pogba urges legends to stop 'killing' Man Utd in media",
-   "words": [
-    "killing",
-    "legends",
-    "man",
-    "media",
-    "pogba",
-    "stop",
-    "urges",
-    "utd"
-   ]
-  },
   {
    "time": "2026-12-29T14:01:40.189661+00:00",
    "title": "England crumble to huge defeat in second Test",
@@ -1693,6 +1687,17 @@
    "time": "2027-01-02T02:58:40.809077+00:00",
    "title": " v ",
    "words": []
+  },
+  {
+   "time": "2027-01-02T03:44:04.870074+00:00",
+   "title": "Brighton & Hove Albion v Manchester United",
+   "words": [
+    "albion",
+    "brighton",
+    "hove",
+    "manchester",
+    "united"
+   ]
   }
  ]
 }
