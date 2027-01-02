@@ -315,7 +315,9 @@
   "news-thedailystar-free-entry-ends-d3-trophy-t20-moves-playoffs-4375381": "rejected",
   "news-thedailystar-ort-term-fixes-poch-lays-down-january-transfer-terms-4375401": "rejected",
   "news-bbcsport-cm200xdy25yzo": "2027-01-02T01:12:52.352700+00:00",
-  "news-skysports-559629": "2027-01-02T02:12:37.497558+00:00"
+  "news-skysports-559629": "2027-01-02T02:12:37.497558+00:00",
+  "fd-560724-result": "duplicate",
+  "news-thedailystar-nder-one-or-two-spinners-decisive-third-england-test-4375591": "2027-01-02T02:58:40.809038+00:00"
  },
  "log": [
   {
@@ -1163,6 +1165,12 @@
    "time": "2027-01-02T02:12:37.497558+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "news-thedailystar-nder-one-or-two-spinners-decisive-third-england-test-4375591",
+   "time": "2027-01-02T02:58:40.809038+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1204,15 +1212,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T12:00:24.352797+00:00",
-   "title": "Everton v Manchester City",
-   "words": [
-    "city",
-    "everton",
-    "manchester"
-   ]
-  },
   {
    "time": "2026-12-29T13:05:50.980222+00:00",
    "title": "Pogba urges legends to stop 'killing' Man Utd in media",
@@ -1689,6 +1688,11 @@
     "poor",
     "shines"
    ]
+  },
+  {
+   "time": "2027-01-02T02:58:40.809077+00:00",
+   "title": " v ",
+   "words": []
   }
  ]
 }
