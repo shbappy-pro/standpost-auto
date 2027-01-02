@@ -331,7 +331,8 @@
   "news-espncricinfo-1570064.html": "2027-01-02T09:40:26.191525+00:00",
   "news-theindependent-r-news-live-man-utd-arsenal-liverpool-rashfrod-b3111255.html": "rejected",
   "news-theindependent-ghton-man-utd-live-stream-score-premier-league-b3111089.html": "rejected",
-  "news-thedailystar-land-the-ipl-specialists-sharpening-englands-batters-4375771": "rejected"
+  "news-thedailystar-land-the-ipl-specialists-sharpening-englands-batters-4375771": "rejected",
+  "fd-558475-upcoming": "2027-01-02T10:55:03.597866+00:00"
  },
  "log": [
   {
@@ -1227,6 +1228,12 @@
    "time": "2027-01-02T09:40:26.191525+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-558475-upcoming",
+   "time": "2027-01-02T10:55:03.597866+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1279,17 +1286,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-30T05:17:05.643243+00:00",
-   "title": "Tottenham Hotspur v Brighton & Hove Albion",
-   "words": [
-    "albion",
-    "brighton",
-    "hotspur",
-    "hove",
-    "tottenham"
-   ]
-  },
   {
    "time": "2026-12-30T06:02:51.685552+00:00",
    "title": "Hull City v Leeds United",
@@ -1752,6 +1748,14 @@
     "rohit's",
     "tour",
     "zimbabwe's"
+   ]
+  },
+  {
+   "time": "2027-01-02T10:55:03.597915+00:00",
+   "title": "Monza v Milan",
+   "words": [
+    "milan",
+    "monza"
    ]
   }
  ]
