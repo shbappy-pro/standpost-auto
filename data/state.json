@@ -332,7 +332,8 @@
   "news-theindependent-r-news-live-man-utd-arsenal-liverpool-rashfrod-b3111255.html": "rejected",
   "news-theindependent-ghton-man-utd-live-stream-score-premier-league-b3111089.html": "rejected",
   "news-thedailystar-land-the-ipl-specialists-sharpening-englands-batters-4375771": "rejected",
-  "fd-558475-upcoming": "2027-01-02T10:55:03.597866+00:00"
+  "fd-558475-upcoming": "2027-01-02T10:55:03.597866+00:00",
+  "fd-564805-upcoming": "2027-01-02T11:56:04.499633+00:00"
  },
  "log": [
   {
@@ -1234,6 +1235,12 @@
    "time": "2027-01-02T10:55:03.597866+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-564805-upcoming",
+   "time": "2027-01-02T11:56:04.499633+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1286,16 +1293,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-30T06:02:51.685552+00:00",
-   "title": "Hull City v Leeds United",
-   "words": [
-    "city",
-    "hull",
-    "leeds",
-    "united"
-   ]
-  },
   {
    "time": "2026-12-30T06:48:35.160165+00:00",
    "title": "Wrexham v Blackburn Rovers",
@@ -1756,6 +1753,15 @@
    "words": [
     "milan",
     "monza"
+   ]
+  },
+  {
+   "time": "2027-01-02T11:56:04.499686+00:00",
+   "title": "RCD Espanyol de Barcelona v Barcelona",
+   "words": [
+    "barcelona",
+    "espanyol",
+    "rcd"
    ]
   }
  ]
