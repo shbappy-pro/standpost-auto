@@ -323,7 +323,8 @@
   "news-thedailystar--backs-foden-play-key-role-despite-reduced-game-time-4375596": "rejected",
   "news-thedailystar-united-face-brighton-test-liverpool-eye-second-spot-4375601": "rejected",
   "fd-562052-result": "2027-01-02T05:07:45.836417+00:00",
-  "fd-560725-upcoming": "2027-01-02T06:00:55.675159+00:00"
+  "fd-560725-upcoming": "2027-01-02T06:00:55.675159+00:00",
+  "fd-560727-upcoming": "2027-01-02T06:52:22.216453+00:00"
  },
  "log": [
   {
@@ -1195,6 +1196,12 @@
    "time": "2027-01-02T06:00:55.675159+00:00",
    "posted": true,
    "date": "2027-01-02"
+  },
+  {
+   "id": "fd-560727-upcoming",
+   "time": "2027-01-02T06:52:22.216453+00:00",
+   "posted": true,
+   "date": "2027-01-02"
   }
  ],
  "tg_offset": 0,
@@ -1247,19 +1254,6 @@
  },
  "pending": {},
  "recent_topics": [
-  {
-   "time": "2026-12-29T19:02:46.069409+00:00",
-   "title": "A collective top-order disappointment - SA-England player ratings",
-   "words": [
-    "collective",
-    "disappointment",
-    "england",
-    "order",
-    "player",
-    "ratings",
-    "top"
-   ]
-  },
   {
    "time": "2026-12-29T19:57:28.291073+00:00",
    "title": "Fleming is a coach, not a magician - he needs time to fix England's top seven",
@@ -1717,6 +1711,15 @@
     "arsenal",
     "ipswich",
     "town"
+   ]
+  },
+  {
+   "time": "2027-01-02T06:52:22.216500+00:00",
+   "title": "Liverpool v Coventry City",
+   "words": [
+    "city",
+    "coventry",
+    "liverpool"
    ]
   }
  ]
